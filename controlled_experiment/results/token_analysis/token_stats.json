@@ -1,0 +1,1326 @@
+{
+  "input_integrity": {
+    "arm_A_subset_of_3k_render": true,
+    "arm_A_subset_of_arm_B": true,
+    "arm_B_subset_of_7k_render": true,
+    "origin_counts": {
+      "new": 4000,
+      "original": 3000
+    },
+    "original_rows_of_7k_identical_to_3k_render": true,
+    "validation_disjoint_from_arms": true,
+    "validation_subset_of_3k_render": true
+  },
+  "input_row_counts": {
+    "prepare_original_3k.jsonl": 3000,
+    "prepare_release_7k.jsonl": 7000,
+    "train_A_3k.jsonl": 2684,
+    "train_B_7k.jsonl": 6267,
+    "validation.jsonl": 300
+  },
+  "input_sha256": {
+    "prepare_original_3k.jsonl": "7f1e9a8cfff24ea75b14e42dca668ba35b1c5b66bee12fdd345091287472b945",
+    "prepare_release_7k.jsonl": "2dde3ce42bfe52cda108965f802e8bcb2ba7e61afc7a8ec89656ae3c6446804d",
+    "row_origin.tsv": "0bd864e3a6f431f0c515d0c6d09b4ff5e5ad9b552dc17929b91a2723c54cad4c",
+    "train_A_3k.jsonl": "af79981c10e721d4ef3860022b3e21cc9b3eae20fb807a6f0948da7ec48c26ec",
+    "train_B_7k.jsonl": "e8b66d9bed0c2bc909f4eec8a6a17e542219966a3943a493cf198f9dd4800141",
+    "validation.jsonl": "194139cd735c4987dca6dc46dc46799e683d20fc18803b655f2293390018045b"
+  },
+  "original_script": "original_training/scripts/train_lora.py::tokenize_and_mask (verbatim copy)",
+  "per_group_result_digest_sha256": {
+    "arm_A": "f1a55a537088810b19bd2429d20ca0296bb3a5111deae3a898ec51d9a4ad4218",
+    "arm_B": "da178dd22209caa76ca4f2d33a0a97929b27166306a9c17df014fd7e9b087dc5",
+    "combined_7k": "6da76011c1f80b882e6196c1b0d4a91b610fa67686ae1966611c01a693960f34",
+    "new_4k": "91c90427906dbdd809e49967831884a13e55041de8dc27710f330de515aef02d",
+    "original_3k": "651bedfc751afffd1fd89d94cd0e44bf623690f447cb13ce8ac1334a226edc20",
+    "validation": "3e694c5d332b55ba2efb055f518742c92e837253d0c16e2bd7f9ed3c9ee1c4a6"
+  },
+  "results": {
+    "arm_A": {
+      "all": {
+        "any_truncated": 967,
+        "classes": {
+          "complete": 1717,
+          "fully_masked_template_cut": 830,
+          "partial": 137
+        },
+        "complete_pct": 63.97,
+        "fully_masked_pct": 30.92,
+        "n": 2684,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.1,
+        "prompt_len_untruncated": {
+          "max": 27891,
+          "mean": 1864.81,
+          "median": 1132,
+          "p90": 4849,
+          "p99": 7132
+        },
+        "retained_per_example": {
+          "max": 722,
+          "mean": 83.83,
+          "median": 47,
+          "p90": 231,
+          "p99": 414
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1303.78,
+          "median": 1328,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 28038,
+          "mean": 2103.84,
+          "median": 1328,
+          "p90": 5336,
+          "p99": 7816
+        },
+        "supervised_tokens_full_target": 641557,
+        "supervised_tokens_lost_to_truncation": 416551,
+        "supervised_tokens_retained": 225006,
+        "target_len_untruncated": {
+          "max": 2789,
+          "mean": 239.03,
+          "median": 162,
+          "p90": 561,
+          "p99": 988
+        }
+      },
+      "create": {
+        "any_truncated": 282,
+        "classes": {
+          "complete": 614,
+          "fully_masked_template_cut": 240,
+          "partial": 42
+        },
+        "complete_pct": 68.53,
+        "fully_masked_pct": 26.79,
+        "n": 896,
+        "partial_lost_1_token": 0,
+        "partial_pct": 4.69,
+        "prompt_len_untruncated": {
+          "max": 8296,
+          "mean": 1684.91,
+          "median": 997,
+          "p90": 4479,
+          "p99": 6820
+        },
+        "retained_per_example": {
+          "max": 720,
+          "mean": 94.83,
+          "median": 55,
+          "p90": 259,
+          "p99": 454
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1249.02,
+          "median": 1170,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 9859,
+          "mean": 1913.85,
+          "median": 1170,
+          "p90": 4968,
+          "p99": 7199
+        },
+        "supervised_tokens_full_target": 205130,
+        "supervised_tokens_lost_to_truncation": 120161,
+        "supervised_tokens_retained": 84969,
+        "target_len_untruncated": {
+          "max": 2789,
+          "mean": 228.94,
+          "median": 155,
+          "p90": 496,
+          "p99": 885
+        }
+      },
+      "fix": {
+        "any_truncated": 381,
+        "classes": {
+          "complete": 515,
+          "fully_masked_template_cut": 333,
+          "partial": 48
+        },
+        "complete_pct": 57.48,
+        "fully_masked_pct": 37.17,
+        "n": 896,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.36,
+        "prompt_len_untruncated": {
+          "max": 27891,
+          "mean": 2158.74,
+          "median": 1403,
+          "p90": 5294,
+          "p99": 7798
+        },
+        "retained_per_example": {
+          "max": 501,
+          "mean": 74.12,
+          "median": 43,
+          "p90": 209,
+          "p99": 356
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1402.93,
+          "median": 1594,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 28038,
+          "mean": 2419.28,
+          "median": 1594,
+          "p90": 5876,
+          "p99": 8536
+        },
+        "supervised_tokens_full_target": 233444,
+        "supervised_tokens_lost_to_truncation": 167036,
+        "supervised_tokens_retained": 66408,
+        "target_len_untruncated": {
+          "max": 1744,
+          "mean": 260.54,
+          "median": 190,
+          "p90": 603,
+          "p99": 1015
+        }
+      },
+      "modify": {
+        "any_truncated": 304,
+        "classes": {
+          "complete": 588,
+          "fully_masked_template_cut": 257,
+          "partial": 47
+        },
+        "complete_pct": 65.92,
+        "fully_masked_pct": 28.81,
+        "n": 892,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.27,
+        "prompt_len_untruncated": {
+          "max": 9287,
+          "mean": 1750.29,
+          "median": 1044,
+          "p90": 4601,
+          "p99": 6741
+        },
+        "retained_per_example": {
+          "max": 722,
+          "mean": 82.54,
+          "median": 45,
+          "p90": 234,
+          "p99": 406
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1259.21,
+          "median": 1225,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 12069,
+          "mean": 1977.85,
+          "median": 1225,
+          "p90": 5092,
+          "p99": 7458
+        },
+        "supervised_tokens_full_target": 202983,
+        "supervised_tokens_lost_to_truncation": 129354,
+        "supervised_tokens_retained": 73629,
+        "target_len_untruncated": {
+          "max": 2782,
+          "mean": 227.56,
+          "median": 143,
+          "p90": 551,
+          "p99": 982
+        }
+      }
+    },
+    "arm_B": {
+      "all": {
+        "any_truncated": 1830,
+        "classes": {
+          "complete": 4437,
+          "fully_masked_no_target_tokens": 3,
+          "fully_masked_template_cut": 1502,
+          "partial": 325
+        },
+        "complete_pct": 70.8,
+        "fully_masked_pct": 24.01,
+        "n": 6267,
+        "partial_lost_1_token": 2,
+        "partial_pct": 5.19,
+        "prompt_len_untruncated": {
+          "max": 27891,
+          "mean": 1517.73,
+          "median": 991,
+          "p90": 3539,
+          "p99": 6505
+        },
+        "retained_per_example": {
+          "max": 934,
+          "mean": 89.1,
+          "median": 56,
+          "p90": 226,
+          "p99": 395
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1228.93,
+          "median": 1136,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 28038,
+          "mean": 1718.15,
+          "median": 1136,
+          "p90": 3943,
+          "p99": 7016
+        },
+        "supervised_tokens_full_target": 1256071,
+        "supervised_tokens_lost_to_truncation": 697667,
+        "supervised_tokens_retained": 558404,
+        "target_len_untruncated": {
+          "max": 2842,
+          "mean": 200.43,
+          "median": 132,
+          "p90": 453,
+          "p99": 881
+        }
+      },
+      "create": {
+        "any_truncated": 462,
+        "classes": {
+          "complete": 1620,
+          "fully_masked_template_cut": 375,
+          "partial": 87
+        },
+        "complete_pct": 77.81,
+        "fully_masked_pct": 18.01,
+        "n": 2082,
+        "partial_lost_1_token": 1,
+        "partial_pct": 4.18,
+        "prompt_len_untruncated": {
+          "max": 8296,
+          "mean": 1294.56,
+          "median": 809,
+          "p90": 2971,
+          "p99": 6326
+        },
+        "retained_per_example": {
+          "max": 934,
+          "mean": 97.4,
+          "median": 61,
+          "p90": 245,
+          "p99": 415
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1118.7,
+          "median": 947,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 9859,
+          "mean": 1474.8,
+          "median": 947,
+          "p90": 3318,
+          "p99": 6636
+        },
+        "supervised_tokens_full_target": 375265,
+        "supervised_tokens_lost_to_truncation": 172487,
+        "supervised_tokens_retained": 202778,
+        "target_len_untruncated": {
+          "max": 2789,
+          "mean": 180.24,
+          "median": 114,
+          "p90": 406,
+          "p99": 838
+        }
+      },
+      "fix": {
+        "any_truncated": 753,
+        "classes": {
+          "complete": 1346,
+          "fully_masked_no_target_tokens": 3,
+          "fully_masked_template_cut": 619,
+          "partial": 131
+        },
+        "complete_pct": 64.13,
+        "fully_masked_pct": 29.63,
+        "n": 2099,
+        "partial_lost_1_token": 1,
+        "partial_pct": 6.24,
+        "prompt_len_untruncated": {
+          "max": 27891,
+          "mean": 1744.83,
+          "median": 1184,
+          "p90": 3812,
+          "p99": 6876
+        },
+        "retained_per_example": {
+          "max": 662,
+          "mean": 82.68,
+          "median": 54,
+          "p90": 214,
+          "p99": 366
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1344.76,
+          "median": 1362,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 28038,
+          "mean": 1964.21,
+          "median": 1362,
+          "p90": 4272,
+          "p99": 7459
+        },
+        "supervised_tokens_full_target": 460473,
+        "supervised_tokens_lost_to_truncation": 286918,
+        "supervised_tokens_retained": 173555,
+        "target_len_untruncated": {
+          "max": 2684,
+          "mean": 219.38,
+          "median": 155,
+          "p90": 481,
+          "p99": 886
+        }
+      },
+      "modify": {
+        "any_truncated": 615,
+        "classes": {
+          "complete": 1471,
+          "fully_masked_template_cut": 508,
+          "partial": 107
+        },
+        "complete_pct": 70.52,
+        "fully_masked_pct": 24.35,
+        "n": 2086,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.13,
+        "prompt_len_untruncated": {
+          "max": 9287,
+          "mean": 1511.94,
+          "median": 980,
+          "p90": 3621,
+          "p99": 6108
+        },
+        "retained_per_example": {
+          "max": 866,
+          "mean": 87.28,
+          "median": 52,
+          "p90": 229,
+          "p99": 394
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1222.39,
+          "median": 1115,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 12069,
+          "mean": 1713.45,
+          "median": 1115,
+          "p90": 4054,
+          "p99": 6703
+        },
+        "supervised_tokens_full_target": 420333,
+        "supervised_tokens_lost_to_truncation": 238262,
+        "supervised_tokens_retained": 182071,
+        "target_len_untruncated": {
+          "max": 2842,
+          "mean": 201.5,
+          "median": 127,
+          "p90": 462,
+          "p99": 886
+        }
+      }
+    },
+    "combined_7k": {
+      "all": {
+        "any_truncated": 2055,
+        "classes": {
+          "complete": 4945,
+          "fully_masked_no_target_tokens": 3,
+          "fully_masked_template_cut": 1675,
+          "partial": 377
+        },
+        "complete_pct": 70.64,
+        "fully_masked_pct": 23.97,
+        "n": 7000,
+        "partial_lost_1_token": 2,
+        "partial_pct": 5.39,
+        "prompt_len_untruncated": {
+          "max": 27891,
+          "mean": 1522.6,
+          "median": 1001,
+          "p90": 3549,
+          "p99": 6467
+        },
+        "retained_per_example": {
+          "max": 934,
+          "mean": 90.16,
+          "median": 57,
+          "p90": 229,
+          "p99": 392
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1237.73,
+          "median": 1152,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 28038,
+          "mean": 1724.16,
+          "median": 1152,
+          "p90": 3962,
+          "p99": 6971
+        },
+        "supervised_tokens_full_target": 1410896,
+        "supervised_tokens_lost_to_truncation": 779792,
+        "supervised_tokens_retained": 631104,
+        "target_len_untruncated": {
+          "max": 2842,
+          "mean": 201.56,
+          "median": 134,
+          "p90": 453,
+          "p99": 885
+        }
+      },
+      "create": {
+        "any_truncated": 519,
+        "classes": {
+          "complete": 1815,
+          "fully_masked_template_cut": 416,
+          "partial": 103
+        },
+        "complete_pct": 77.76,
+        "fully_masked_pct": 17.82,
+        "n": 2334,
+        "partial_lost_1_token": 1,
+        "partial_pct": 4.41,
+        "prompt_len_untruncated": {
+          "max": 8296,
+          "mean": 1297.1,
+          "median": 819,
+          "p90": 2971,
+          "p99": 6190
+        },
+        "retained_per_example": {
+          "max": 934,
+          "mean": 99.31,
+          "median": 65,
+          "p90": 248,
+          "p99": 417
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1126.96,
+          "median": 954,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 9859,
+          "mean": 1477.86,
+          "median": 954,
+          "p90": 3358,
+          "p99": 6636
+        },
+        "supervised_tokens_full_target": 421897,
+        "supervised_tokens_lost_to_truncation": 190108,
+        "supervised_tokens_retained": 231789,
+        "target_len_untruncated": {
+          "max": 2789,
+          "mean": 180.76,
+          "median": 117,
+          "p90": 404,
+          "p99": 838
+        }
+      },
+      "fix": {
+        "any_truncated": 841,
+        "classes": {
+          "complete": 1492,
+          "fully_masked_no_target_tokens": 3,
+          "fully_masked_template_cut": 691,
+          "partial": 147
+        },
+        "complete_pct": 63.95,
+        "fully_masked_pct": 29.75,
+        "n": 2333,
+        "partial_lost_1_token": 1,
+        "partial_pct": 6.3,
+        "prompt_len_untruncated": {
+          "max": 27891,
+          "mean": 1749.97,
+          "median": 1203,
+          "p90": 3836,
+          "p99": 6805
+        },
+        "retained_per_example": {
+          "max": 662,
+          "mean": 83.19,
+          "median": 55,
+          "p90": 215,
+          "p99": 362
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1353.89,
+          "median": 1387,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 28038,
+          "mean": 1970.62,
+          "median": 1387,
+          "p90": 4309,
+          "p99": 7292
+        },
+        "supervised_tokens_full_target": 514775,
+        "supervised_tokens_lost_to_truncation": 320683,
+        "supervised_tokens_retained": 194092,
+        "target_len_untruncated": {
+          "max": 2684,
+          "mean": 220.65,
+          "median": 155,
+          "p90": 481,
+          "p99": 887
+        }
+      },
+      "modify": {
+        "any_truncated": 695,
+        "classes": {
+          "complete": 1638,
+          "fully_masked_template_cut": 568,
+          "partial": 127
+        },
+        "complete_pct": 70.21,
+        "fully_masked_pct": 24.35,
+        "n": 2333,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.44,
+        "prompt_len_untruncated": {
+          "max": 9287,
+          "mean": 1520.84,
+          "median": 991,
+          "p90": 3631,
+          "p99": 6210
+        },
+        "retained_per_example": {
+          "max": 866,
+          "mean": 87.97,
+          "median": 54,
+          "p90": 230,
+          "p99": 389
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1232.39,
+          "median": 1130,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 12069,
+          "mean": 1724.1,
+          "median": 1130,
+          "p90": 4091,
+          "p99": 6703
+        },
+        "supervised_tokens_full_target": 474224,
+        "supervised_tokens_lost_to_truncation": 269001,
+        "supervised_tokens_retained": 205223,
+        "target_len_untruncated": {
+          "max": 2842,
+          "mean": 203.27,
+          "median": 129,
+          "p90": 466,
+          "p99": 926
+        }
+      }
+    },
+    "new_4k": {
+      "all": {
+        "any_truncated": 976,
+        "classes": {
+          "complete": 3024,
+          "fully_masked_no_target_tokens": 3,
+          "fully_masked_template_cut": 752,
+          "partial": 221
+        },
+        "complete_pct": 75.6,
+        "fully_masked_pct": 18.88,
+        "n": 4000,
+        "partial_lost_1_token": 2,
+        "partial_pct": 5.53,
+        "prompt_len_untruncated": {
+          "max": 6381,
+          "mean": 1270.16,
+          "median": 943,
+          "p90": 2798,
+          "p99": 4170
+        },
+        "retained_per_example": {
+          "max": 934,
+          "mean": 94.54,
+          "median": 66,
+          "p90": 227,
+          "p99": 383
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1184.46,
+          "median": 1073,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 8935,
+          "mean": 1444.63,
+          "median": 1073,
+          "p90": 3155,
+          "p99": 4799
+        },
+        "supervised_tokens_full_target": 697880,
+        "supervised_tokens_lost_to_truncation": 319705,
+        "supervised_tokens_retained": 378175,
+        "target_len_untruncated": {
+          "max": 2842,
+          "mean": 174.47,
+          "median": 120,
+          "p90": 384,
+          "p99": 820
+        }
+      },
+      "create": {
+        "any_truncated": 206,
+        "classes": {
+          "complete": 1128,
+          "fully_masked_template_cut": 151,
+          "partial": 55
+        },
+        "complete_pct": 84.56,
+        "fully_masked_pct": 11.32,
+        "n": 1334,
+        "partial_lost_1_token": 1,
+        "partial_pct": 4.12,
+        "prompt_len_untruncated": {
+          "max": 3828,
+          "mean": 1011.44,
+          "median": 722,
+          "p90": 2233,
+          "p99": 3444
+        },
+        "retained_per_example": {
+          "max": 934,
+          "mean": 101.53,
+          "median": 72,
+          "p90": 239,
+          "p99": 398
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1033.02,
+          "median": 855,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 5572,
+          "mean": 1156.98,
+          "median": 855,
+          "p90": 2549,
+          "p99": 3863
+        },
+        "supervised_tokens_full_target": 194154,
+        "supervised_tokens_lost_to_truncation": 58714,
+        "supervised_tokens_retained": 135440,
+        "target_len_untruncated": {
+          "max": 2128,
+          "mean": 145.54,
+          "median": 98,
+          "p90": 326,
+          "p99": 585
+        }
+      },
+      "fix": {
+        "any_truncated": 417,
+        "classes": {
+          "complete": 916,
+          "fully_masked_no_target_tokens": 3,
+          "fully_masked_template_cut": 318,
+          "partial": 96
+        },
+        "complete_pct": 68.72,
+        "fully_masked_pct": 24.08,
+        "n": 1333,
+        "partial_lost_1_token": 1,
+        "partial_pct": 7.2,
+        "prompt_len_untruncated": {
+          "max": 5640,
+          "mean": 1448.98,
+          "median": 1132,
+          "p90": 3074,
+          "p99": 4152
+        },
+        "retained_per_example": {
+          "max": 662,
+          "mean": 90.16,
+          "median": 67,
+          "p90": 218,
+          "p99": 367
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1312.6,
+          "median": 1273,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 7728,
+          "mean": 1640.44,
+          "median": 1273,
+          "p90": 3490,
+          "p99": 4778
+        },
+        "supervised_tokens_full_target": 255206,
+        "supervised_tokens_lost_to_truncation": 135021,
+        "supervised_tokens_retained": 120185,
+        "target_len_untruncated": {
+          "max": 2684,
+          "mean": 191.45,
+          "median": 141,
+          "p90": 402,
+          "p99": 727
+        }
+      },
+      "modify": {
+        "any_truncated": 353,
+        "classes": {
+          "complete": 980,
+          "fully_masked_template_cut": 283,
+          "partial": 70
+        },
+        "complete_pct": 73.52,
+        "fully_masked_pct": 21.23,
+        "n": 1333,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.25,
+        "prompt_len_untruncated": {
+          "max": 6381,
+          "mean": 1350.25,
+          "median": 966,
+          "p90": 3154,
+          "p99": 4394
+        },
+        "retained_per_example": {
+          "max": 866,
+          "mean": 91.94,
+          "median": 60,
+          "p90": 227,
+          "p99": 383
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1207.87,
+          "median": 1091,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 8935,
+          "mean": 1536.69,
+          "median": 1091,
+          "p90": 3505,
+          "p99": 5157
+        },
+        "supervised_tokens_full_target": 248520,
+        "supervised_tokens_lost_to_truncation": 125970,
+        "supervised_tokens_retained": 122550,
+        "target_len_untruncated": {
+          "max": 2842,
+          "mean": 186.44,
+          "median": 123,
+          "p90": 418,
+          "p99": 870
+        }
+      }
+    },
+    "original_3k": {
+      "all": {
+        "any_truncated": 1079,
+        "classes": {
+          "complete": 1921,
+          "fully_masked_template_cut": 923,
+          "partial": 156
+        },
+        "complete_pct": 64.03,
+        "fully_masked_pct": 30.77,
+        "n": 3000,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.2,
+        "prompt_len_untruncated": {
+          "max": 27891,
+          "mean": 1859.19,
+          "median": 1149,
+          "p90": 4814,
+          "p99": 7084
+        },
+        "retained_per_example": {
+          "max": 722,
+          "mean": 84.31,
+          "median": 48,
+          "p90": 232,
+          "p99": 411
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1308.76,
+          "median": 1334,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 28038,
+          "mean": 2096.87,
+          "median": 1334,
+          "p90": 5308,
+          "p99": 7676
+        },
+        "supervised_tokens_full_target": 713016,
+        "supervised_tokens_lost_to_truncation": 460087,
+        "supervised_tokens_retained": 252929,
+        "target_len_untruncated": {
+          "max": 2789,
+          "mean": 237.67,
+          "median": 160,
+          "p90": 551,
+          "p99": 988
+        }
+      },
+      "create": {
+        "any_truncated": 313,
+        "classes": {
+          "complete": 687,
+          "fully_masked_template_cut": 265,
+          "partial": 48
+        },
+        "complete_pct": 68.7,
+        "fully_masked_pct": 26.5,
+        "n": 1000,
+        "partial_lost_1_token": 0,
+        "partial_pct": 4.8,
+        "prompt_len_untruncated": {
+          "max": 8296,
+          "mean": 1678.16,
+          "median": 998,
+          "p90": 4432,
+          "p99": 6820
+        },
+        "retained_per_example": {
+          "max": 720,
+          "mean": 96.35,
+          "median": 56,
+          "p90": 259,
+          "p99": 457
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1252.27,
+          "median": 1170,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 9859,
+          "mean": 1905.91,
+          "median": 1170,
+          "p90": 4918,
+          "p99": 7199
+        },
+        "supervised_tokens_full_target": 227743,
+        "supervised_tokens_lost_to_truncation": 131394,
+        "supervised_tokens_retained": 96349,
+        "target_len_untruncated": {
+          "max": 2789,
+          "mean": 227.74,
+          "median": 157,
+          "p90": 493,
+          "p99": 887
+        }
+      },
+      "fix": {
+        "any_truncated": 424,
+        "classes": {
+          "complete": 576,
+          "fully_masked_template_cut": 373,
+          "partial": 51
+        },
+        "complete_pct": 57.6,
+        "fully_masked_pct": 37.3,
+        "n": 1000,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.1,
+        "prompt_len_untruncated": {
+          "max": 27891,
+          "mean": 2151.2,
+          "median": 1414,
+          "p90": 5251,
+          "p99": 7614
+        },
+        "retained_per_example": {
+          "max": 501,
+          "mean": 73.91,
+          "median": 43,
+          "p90": 207,
+          "p99": 355
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1408.93,
+          "median": 1608,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 28038,
+          "mean": 2410.76,
+          "median": 1608,
+          "p90": 5846,
+          "p99": 8373
+        },
+        "supervised_tokens_full_target": 259569,
+        "supervised_tokens_lost_to_truncation": 185662,
+        "supervised_tokens_retained": 73907,
+        "target_len_untruncated": {
+          "max": 1744,
+          "mean": 259.57,
+          "median": 189,
+          "p90": 599,
+          "p99": 1013
+        }
+      },
+      "modify": {
+        "any_truncated": 342,
+        "classes": {
+          "complete": 658,
+          "fully_masked_template_cut": 285,
+          "partial": 57
+        },
+        "complete_pct": 65.8,
+        "fully_masked_pct": 28.5,
+        "n": 1000,
+        "partial_lost_1_token": 0,
+        "partial_pct": 5.7,
+        "prompt_len_untruncated": {
+          "max": 9287,
+          "mean": 1748.22,
+          "median": 1051,
+          "p90": 4601,
+          "p99": 6741
+        },
+        "retained_per_example": {
+          "max": 722,
+          "mean": 82.67,
+          "median": 45,
+          "p90": 233,
+          "p99": 402
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1265.07,
+          "median": 1231,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 12069,
+          "mean": 1973.93,
+          "median": 1231,
+          "p90": 5092,
+          "p99": 7458
+        },
+        "supervised_tokens_full_target": 225704,
+        "supervised_tokens_lost_to_truncation": 143031,
+        "supervised_tokens_retained": 82673,
+        "target_len_untruncated": {
+          "max": 2782,
+          "mean": 225.7,
+          "median": 141,
+          "p90": 545,
+          "p99": 982
+        }
+      }
+    },
+    "validation": {
+      "all": {
+        "any_truncated": 111,
+        "classes": {
+          "complete": 189,
+          "fully_masked_template_cut": 93,
+          "partial": 18
+        },
+        "complete_pct": 63.0,
+        "fully_masked_pct": 31.0,
+        "n": 300,
+        "partial_lost_1_token": 0,
+        "partial_pct": 6.0,
+        "prompt_len_untruncated": {
+          "max": 7200,
+          "mean": 1859.98,
+          "median": 1318,
+          "p90": 4560,
+          "p99": 6334
+        },
+        "retained_per_example": {
+          "max": 504,
+          "mean": 89.67,
+          "median": 59,
+          "p90": 248,
+          "p99": 342
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1371.55,
+          "median": 1516,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 7551,
+          "mean": 2094.67,
+          "median": 1516,
+          "p90": 5178,
+          "p99": 6780
+        },
+        "supervised_tokens_full_target": 70405,
+        "supervised_tokens_lost_to_truncation": 43504,
+        "supervised_tokens_retained": 26901,
+        "target_len_untruncated": {
+          "max": 1155,
+          "mean": 234.68,
+          "median": 163,
+          "p90": 532,
+          "p99": 945
+        }
+      },
+      "create": {
+        "any_truncated": 31,
+        "classes": {
+          "complete": 69,
+          "fully_masked_template_cut": 25,
+          "partial": 6
+        },
+        "complete_pct": 69.0,
+        "fully_masked_pct": 25.0,
+        "n": 100,
+        "partial_lost_1_token": 0,
+        "partial_pct": 6.0,
+        "prompt_len_untruncated": {
+          "max": 7084,
+          "mean": 1652.22,
+          "median": 1114,
+          "p90": 3691,
+          "p99": 6189
+        },
+        "retained_per_example": {
+          "max": 504,
+          "mean": 111.14,
+          "median": 86,
+          "p90": 259,
+          "p99": 501
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1296.19,
+          "median": 1246,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 7451,
+          "mean": 1875.69,
+          "median": 1246,
+          "p90": 4121,
+          "p99": 6637
+        },
+        "supervised_tokens_full_target": 22347,
+        "supervised_tokens_lost_to_truncation": 11233,
+        "supervised_tokens_retained": 11114,
+        "target_len_untruncated": {
+          "max": 996,
+          "mean": 223.47,
+          "median": 172,
+          "p90": 448,
+          "p99": 945
+        }
+      },
+      "fix": {
+        "any_truncated": 43,
+        "classes": {
+          "complete": 57,
+          "fully_masked_template_cut": 40,
+          "partial": 3
+        },
+        "complete_pct": 57.0,
+        "fully_masked_pct": 40.0,
+        "n": 100,
+        "partial_lost_1_token": 0,
+        "partial_pct": 3.0,
+        "prompt_len_untruncated": {
+          "max": 6555,
+          "mean": 2136.71,
+          "median": 1605,
+          "p90": 5188,
+          "p99": 6272
+        },
+        "retained_per_example": {
+          "max": 308,
+          "mean": 72.72,
+          "median": 45,
+          "p90": 203,
+          "p99": 301
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1483.79,
+          "median": 1839,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 7104,
+          "mean": 2395.69,
+          "median": 1839,
+          "p90": 5540,
+          "p99": 6780
+        },
+        "supervised_tokens_full_target": 25898,
+        "supervised_tokens_lost_to_truncation": 18626,
+        "supervised_tokens_retained": 7272,
+        "target_len_untruncated": {
+          "max": 1013,
+          "mean": 258.98,
+          "median": 176,
+          "p90": 549,
+          "p99": 945
+        }
+      },
+      "modify": {
+        "any_truncated": 37,
+        "classes": {
+          "complete": 63,
+          "fully_masked_template_cut": 28,
+          "partial": 9
+        },
+        "complete_pct": 63.0,
+        "fully_masked_pct": 28.0,
+        "n": 100,
+        "partial_lost_1_token": 0,
+        "partial_pct": 9.0,
+        "prompt_len_untruncated": {
+          "max": 7200,
+          "mean": 1791.02,
+          "median": 1314,
+          "p90": 4634,
+          "p99": 6334
+        },
+        "retained_per_example": {
+          "max": 342,
+          "mean": 85.15,
+          "median": 54,
+          "p90": 220,
+          "p99": 337
+        },
+        "seq_len_after_truncation": {
+          "max": 2048,
+          "mean": 1334.68,
+          "median": 1478,
+          "p90": 2048,
+          "p99": 2048
+        },
+        "seq_len_untruncated": {
+          "max": 7551,
+          "mean": 2012.62,
+          "median": 1478,
+          "p90": 5209,
+          "p99": 6517
+        },
+        "supervised_tokens_full_target": 22160,
+        "supervised_tokens_lost_to_truncation": 13645,
+        "supervised_tokens_retained": 8515,
+        "target_len_untruncated": {
+          "max": 1155,
+          "mean": 221.6,
+          "median": 144,
+          "p90": 529,
+          "p99": 939
+        }
+      }
+    }
+  },
+  "tokenizer": {
+    "chat_template_chars": 6099,
+    "chat_template_sha256": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+    "determinism_second_pass_identical": true,
+    "eos_token": "<|end_of_text|>",
+    "files": {
+      "chat_template.jinja": {
+        "sha256": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+        "snapshot_dir": "c0650403e44e78ec0262dab1c90914c65b196c4e"
+      },
+      "special_tokens_map.json": {
+        "sha256": "c08676c49fd7969a3130f72be6d4bf34da66aa484a6e21dffe359893a1bd5f2e",
+        "snapshot_dir": "c0650403e44e78ec0262dab1c90914c65b196c4e"
+      },
+      "tokenizer.json": {
+        "sha256": "e2bad66439538cb4d5a7580680932432ed9ece9d3b8577e675512bdf11599253",
+        "snapshot_dir": "c0650403e44e78ec0262dab1c90914c65b196c4e"
+      },
+      "tokenizer_config.json": {
+        "sha256": "a5ec5daab12ba090a90f3dd169c8f9c275557013a87b9c1258dc7cb497a35c86",
+        "snapshot_dir": "c0650403e44e78ec0262dab1c90914c65b196c4e"
+      }
+    },
+    "max_len": 2048,
+    "model": "ibm-granite/granite-4.1-3b",
+    "pad_token_is_eos": true,
+    "padding_side": "right",
+    "requested_revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+    "response_template": "<|start_of_role|>assistant<|end_of_role|>",
+    "response_template_ids": [
+      100264,
+      78191,
+      100265
+    ],
+    "revision_verified_by_snapshot_dir": true,
+    "snapshot_dirs_seen": [
+      "c0650403e44e78ec0262dab1c90914c65b196c4e"
+    ],
+    "tokenizer_class": "TokenizersBackend",
+    "tokenizers": "0.22.2",
+    "transformers": "5.9.0",
+    "vocab_size": 100352
+  },
+  "unique_rendered_rows_tokenized": 7000
+}
