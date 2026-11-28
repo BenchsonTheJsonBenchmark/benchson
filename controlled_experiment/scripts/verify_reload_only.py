@@ -54,8 +54,9 @@ def main():
         checks.append(P.check("saved adapter_config.json has the original LoRA settings", not lp, "; ".join(lp)))
         batch, row = RC.load_fixed_input(a.inputs_dir, manifest, snapshot, "cuda:0")
         models = [PeftModel.from_pretrained(RC.load_base(snapshot), adapter_dir) for _ in range(2)]   # two independent fresh loads
+        uc = [RC.normalize_inference_config(m) for m in models]    # both fresh loads: Granite default True -> explicit False
         logits = {(i, m): RC.forward_logits(models[i], batch, m) for i in range(2) for m in RC.MODES}
-        facts = [RC.model_facts(m) for m in models]
+        facts = [RC.model_facts(m, uc[i]) for i, m in enumerate(models)]
         digests = [RC.adapter_digests(m) for m in models]
         out.update({"fixed_input_file_row": row, "previous_fixed_input_file_row": prev.get("fixed_input_file_row"), "facts": facts})
         dp = P.digest_problems(prev.get("adapter_digests_before"), digests[0])

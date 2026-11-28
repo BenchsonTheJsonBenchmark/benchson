@@ -65,3 +65,10 @@ Fix (verification only, training and loss untouched): `reload_check.py` evaluate
 forward, `torch.inference_mode()`, `use_cache=False`, eval mode; `run_smoke.py` requires both diffs <= 1e-3 (tolerance unchanged) plus a check that both models are in the same inference
 state (eval, no active dropout, same dtypes/device/attention implementation/active adapters). The cross-mode difference is recorded as information and can never rescue a failing check.
 `verify_reload_only.py` re-checks the already saved adapter without training; it also tests the hypothesis (reloaded autocast vs plain must reproduce 4.875).
+
+## use_cache mismatch (job 24563079: only the inference-state check failed, `use_cache_config: False vs True`)
+Cause: transformers 5.9.0 `Trainer.__init__` ends with `model.config.use_cache = args.use_cache` (TrainingArguments default False), so the trained in-memory model has
+`config.use_cache=False`; a freshly loaded base model takes Granite's default (`use_cache: True`, configuration_granite.py) from its config.json. Configuration only: no weights or
+numerics differ, and every comparison forward already passes `use_cache=False` explicitly. Fix: `reload_check.normalize_inference_config` sets `config.use_cache=False` on every compared
+model BEFORE its forward passes and returns the value found, which is recorded as `use_cache_before_normalization` (informational). The inference-state check is stricter, not weaker:
+it still requires equal `use_cache_config` and now also requires it to be exactly False on both models.

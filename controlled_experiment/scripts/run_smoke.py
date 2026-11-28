@@ -95,17 +95,19 @@ def main():
                     o["fixed_input_file_row"] = row
                     # Both models are evaluated in the SAME explicit modes (plain / bf16 autocast) through the unwrapped forward, see reload_check.py:
                     # Trainer's accelerate wrapper makes trainer.model run under implicit autocast, a fresh PeftModel does not.
+                    uc_mem = RC.normalize_inference_config(trainer.model)   # Trainer.__init__ already set config.use_cache=False; made explicit and recorded
                     mem = {m: RC.forward_logits(trainer.model, batch, m) for m in RC.MODES}
                     with trainer.model.disable_adapter():
                         base_logits = RC.forward_logits(trainer.model, batch, "plain")
                     o["adapter_effect_max_abs_diff"] = RC.max_abs_diff(mem["plain"], base_logits)
                     o["adapter_digests_before"] = RC.adapter_digests(trainer.model)
-                    o["model_facts_in_memory"] = RC.model_facts(trainer.model)
+                    o["model_facts_in_memory"] = RC.model_facts(trainer.model, uc_mem)
                     from peft import PeftModel
                     reloaded = PeftModel.from_pretrained(RC.load_base(snapshot), out_dir)
                     o["adapter_digests_after"] = RC.adapter_digests(reloaded)
+                    uc_re = RC.normalize_inference_config(reloaded)          # a fresh load has the Granite default use_cache=True
                     aft = {m: RC.forward_logits(reloaded, batch, m) for m in RC.MODES}
-                    o["model_facts_reloaded"] = RC.model_facts(reloaded)
+                    o["model_facts_reloaded"] = RC.model_facts(reloaded, uc_re)
                     o["logit_max_abs_diff_plain"] = RC.max_abs_diff(mem["plain"], aft["plain"])
                     o["logit_max_abs_diff_autocast"] = RC.max_abs_diff(mem["autocast_bf16"], aft["autocast_bf16"])
                     o["path_sensitivity_max_abs_diff"] = {"in_memory": RC.max_abs_diff(mem["autocast_bf16"], mem["plain"]),

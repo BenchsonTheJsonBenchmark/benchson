@@ -326,10 +326,10 @@ def wrapper_argv(snapshot_dir, data_path, output_dir, report_json, init_seed=SEE
             "--learning_rate", repr(EXPECTED_ARGS["learning_rate"]), "--max_seq_length", str(MAX_LEN)]
 
 
-def args_problems(args):
+def args_problems(args, expected=None):
     """args: Trainer's TrainingArguments as a plain dict (enums already reduced to values)."""
     probs = []
-    for k, want in EXPECTED_ARGS.items():
+    for k, want in (EXPECTED_ARGS if expected is None else expected).items():
         got = args.get(k)
         ok = math.isclose(got, want, rel_tol=0, abs_tol=1e-12) if isinstance(want, float) and isinstance(got, (int, float)) else got == want
         if not ok:
@@ -363,11 +363,14 @@ FACTS_MUST_MATCH = ("training", "param_dtypes", "devices", "attn_implementation"
 
 
 def facts_problems(a, b):
-    """a = in-memory (or first reload), b = reloaded. forward_patched_by_accelerate and peft_inference_mode may differ and are informational."""
+    """a = in-memory (or first reload), b = reloaded. forward_patched_by_accelerate, peft_inference_mode and use_cache_before_normalization
+    may differ and are informational (Trainer.__init__ sets config.use_cache=False on the trained model; a fresh load has the Granite default True)."""
     if not a or not b:
         return ["model facts missing"]
     probs = [f"{k}: {a.get(k)!r} vs {b.get(k)!r}" for k in FACTS_MUST_MATCH if a.get(k) != b.get(k)]
     for name, f in (("first", a), ("second", b)):
+        if f.get("use_cache_config") is not False:
+            probs.append(f"{name} model config.use_cache is {f.get('use_cache_config')!r}, not the explicit False of the comparison")
         if f.get("training") is not False:
             probs.append(f"{name} model is not in eval mode")
         if f.get("dropout_modules_training") != 0:

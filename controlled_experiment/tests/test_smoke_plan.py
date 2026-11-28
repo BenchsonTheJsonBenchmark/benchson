@@ -312,7 +312,7 @@ class SnapshotAndSafeDirs(unittest.TestCase):
 
 
 FACTS = {"training": False, "param_dtypes": {"lora": ["torch.float32"], "base": ["torch.bfloat16"]}, "devices": ["cuda:0"], "attn_implementation": "sdpa",
-         "use_cache_config": True, "active_adapters": ["default"], "lora_dropout": 0.05, "dropout_modules": 1, "dropout_modules_training": 0,
+         "use_cache_config": False, "use_cache_before_normalization": False, "active_adapters": ["default"], "lora_dropout": 0.05, "dropout_modules": 1, "dropout_modules_training": 0,
          "forward_patched_by_accelerate": True, "peft_inference_mode": False}
 
 
@@ -413,6 +413,44 @@ class RunVerification(unittest.TestCase):
             self.assertIn(need, src)
         for never in ("Trainer(", ".train(", "run_train_lora", "optimizer", "rmtree", "os.remove", "download"):
             self.assertNotIn(never, src.split('"""', 2)[2])
+
+    def test_use_cache_mismatch_in_memory_false_vs_reloaded_true_is_caught_and_fixed_by_explicit_normalization(self):
+        o = good_observations(self.m)
+        o["model_facts_in_memory"].update(use_cache_config=False)       # exactly job 24563079: Trainer.__init__ set False on the trained model
+        o["model_facts_reloaded"].update(use_cache_config=True)         # fresh load: Granite default
+        self.assertEqual(self.failing(o), ["in-memory and reloaded models are in the same inference state (eval, no active dropout, same dtypes/device/attention/adapters)"])
+        self.assertTrue(any("use_cache_config" in x for x in P.facts_problems(o["model_facts_in_memory"], o["model_facts_reloaded"])))
+        import reload_check as RC
+
+        class Cfg:
+            use_cache = True
+
+        class FakeModel:
+            config = Cfg()
+
+        reloaded = FakeModel()
+        self.assertIs(RC.normalize_inference_config(reloaded), True)    # returns what it found, then both are explicit False
+        self.assertIs(reloaded.config.use_cache, False)
+        o["model_facts_reloaded"].update(use_cache_config=False, use_cache_before_normalization=True)
+        o["model_facts_in_memory"].update(use_cache_before_normalization=False)
+        self.assertEqual(self.failing(o), [])                            # the before-values differ and are informational only
+
+    def test_the_check_is_not_weakened_use_cache_must_be_explicit_false_on_both_models(self):
+        o = good_observations(self.m)
+        for k in ("model_facts_in_memory", "model_facts_reloaded"):
+            o[k]["use_cache_config"] = True                              # both True (never normalized) must still fail
+        self.assertTrue(self.failing(o))
+        o = good_observations(self.m)
+        o["model_facts_reloaded"]["use_cache_config"] = None
+        self.assertTrue(self.failing(o))
+        self.assertIn("use_cache_config", P.FACTS_MUST_MATCH)
+
+    def test_normalization_precedes_every_forward_and_forward_keeps_use_cache_false(self):
+        src = {n: read(os.path.join(CE, "scripts", n)) for n in ("run_smoke.py", "verify_reload_only.py", "reload_check.py")}
+        for n in ("run_smoke.py", "verify_reload_only.py"):
+            self.assertLess(src[n].index("normalize_inference_config"), src[n].index("RC.forward_logits"), n)
+        self.assertIn("use_cache=False", src["reload_check.py"])
+        self.assertIn("use_cache_before_normalization", src["run_smoke.py"] + src["verify_reload_only.py"] + src["reload_check.py"])
 
     def test_digest_comparison(self):
         self.assertEqual(P.digest_problems({"a": "1"}, {"a": "1"}), [])

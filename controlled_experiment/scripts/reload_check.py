@@ -52,6 +52,20 @@ def load_fixed_input(inputs_dir, manifest, snapshot, device):
     return (torch.tensor([out["input_ids"]], device=device), torch.tensor([out["attention_mask"]], device=device)), row["file_row"]
 
 
+def normalize_inference_config(model):
+    """Make `config.use_cache` explicit (False) before the comparison and return the value found.
+    Why they differ: transformers 5.9.0 `Trainer.__init__` ends with `model.config.use_cache = args.use_cache` (TrainingArguments.use_cache defaults to False), so the
+    trained in-memory model has use_cache=False, while a freshly loaded base takes Granite's default (True) from config.json. It is configuration only (no weights,
+    no numerics: every forward below passes use_cache=False explicitly); the original-training Trainer does the same thing. Both models are set to the same value,
+    and `model_facts` still checks it, so a model that was not normalized fails the inference-state check."""
+    cfg = model.config
+    before = getattr(cfg, "use_cache", None)
+    cfg.use_cache = False
+    if getattr(model.config, "use_cache", None) is not False:
+        raise RuntimeError("could not set config.use_cache=False")
+    return before
+
+
 def forward_logits(model, batch, mode, tail=256):
     """Last `tail` positions of the logits as CPU float32. Same procedure for every model and mode (see module docstring)."""
     import torch
@@ -69,7 +83,7 @@ def max_abs_diff(a, b):
     return float((a - b).abs().max())
 
 
-def model_facts(model):
+def model_facts(model, use_cache_before_normalization=None):
     """State that could make two models behave differently on the same input. Collected AFTER the forward passes (which call eval())."""
     import torch
     cfg = getattr(model, "config", None)
@@ -83,7 +97,7 @@ def model_facts(model):
             "param_dtypes": {"lora": sorted({str(p.dtype) for n, p in model.named_parameters() if "lora_" in n}),
                              "base": sorted({str(p.dtype) for n, p in model.named_parameters() if "lora_" not in n})},
             "devices": sorted({str(p.device) for p in model.parameters()}),
-            "attn_implementation": getattr(cfg, "_attn_implementation", None), "use_cache_config": getattr(cfg, "use_cache", None),
+            "attn_implementation": getattr(cfg, "_attn_implementation", None), "use_cache_config": getattr(cfg, "use_cache", None), "use_cache_before_normalization": use_cache_before_normalization,
             "active_adapters": active, "lora_dropout": pc.lora_dropout, "dropout_modules": len(drop),
             "dropout_modules_training": sum(1 for m in drop if m.training),
             "forward_patched_by_accelerate": "_original_forward" in model.__dict__, "peft_inference_mode": bool(pc.inference_mode)}
