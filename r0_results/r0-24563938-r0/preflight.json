@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "R0 data file: original 3K render (sha256), 3000 rows, order, split 2700/300, last 300 = modify, A/B-4K-Test unused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "original train_lora.py: every R0 assumption verified in the code",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "original train_lora.py sha256",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prediction covers 3 epochs / 507 steps",
+      "ok": true
+    },
+    {
+      "detail": "changed: []",
+      "name": "scripts unchanged since `prepare`",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "model snapshot complete in the local cache (pinned revision, all shards structurally complete)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "progress bars disabled",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "offline mode",
+      "ok": true
+    },
+    {
+      "detail": "found 2.9.1+cu128",
+      "name": "torch == 2.9.1+cu128",
+      "ok": true
+    },
+    {
+      "detail": "found 5.9.0",
+      "name": "transformers == 5.9.0",
+      "ok": true
+    },
+    {
+      "detail": "found 0.19.1",
+      "name": "peft == 0.19.1",
+      "ok": true
+    },
+    {
+      "detail": "found 1.16.0",
+      "name": "accelerate == 1.16.0",
+      "ok": true
+    },
+    {
+      "detail": "found 3.13.18",
+      "name": "python 3.13",
+      "ok": true
+    },
+    {
+      "detail": "device_count=1",
+      "name": "exactly one CUDA device visible",
+      "ok": true
+    },
+    {
+      "detail": "name='NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition', expected substring 'RTX PRO 6000'",
+      "name": "GPU model",
+      "ok": true
+    },
+    {
+      "detail": "capability=[12, 0]",
+      "name": "compute capability 12.0 (sm_120)",
+      "ok": true
+    },
+    {
+      "detail": "arch_list=['sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']",
+      "name": "torch build contains sm_120",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "CUDA available",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf16 supported",
+      "ok": true
+    }
+  ],
+  "gpu": {
+    "arch_list": [
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "bf16_supported": true,
+    "capability": [
+      12,
+      0
+    ],
+    "cuda_available": true,
+    "cuda_visible_devices": "0",
+    "device_count": 1,
+    "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "torch_cuda": "12.8",
+    "total_memory_bytes": 101973491712
+  },
+  "versions": {
+    "accelerate": "1.16.0",
+    "peft": "0.19.1",
+    "python": "3.13.18",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.9.0"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "adapter_dir": "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output",
+  "adapter_sha256_before": {
+    "README.md": "4dd2849a3d59be1b723c9e0e178f82eb3d72d11390ca4347eac3200dcf29f238",
+    "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+    "adapter_model.safetensors": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e",
+    "chat_template.jinja": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+    "tokenizer.json": "161380d0f9dbd9397e1554d2a3160038c0f52b546235932531fa22ad5a0020a8",
+    "tokenizer_config.json": "1eb8b4acb455eaa07e06907c517073c8a783d5b00eedd6c30f180573d94f0490",
+    "training_args.bin": "a4d33aef63de3bf245ba8bed79c1998552b5fedbae352a0e3b8f75c68194fe1e"
+  },
+  "adapter_sha256_now": {
+    "README.md": "4dd2849a3d59be1b723c9e0e178f82eb3d72d11390ca4347eac3200dcf29f238",
+    "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+    "adapter_model.safetensors": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e",
+    "chat_template.jinja": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+    "tokenizer.json": "161380d0f9dbd9397e1554d2a3160038c0f52b546235932531fa22ad5a0020a8",
+    "tokenizer_config.json": "1eb8b4acb455eaa07e06907c517073c8a783d5b00eedd6c30f180573d94f0490",
+    "training_args.bin": "a4d33aef63de3bf245ba8bed79c1998552b5fedbae352a0e3b8f75c68194fe1e"
+  },
+  "checks": [
+    {
+      "detail": "21 tasks",
+      "essential": true,
+      "name": "21 tier tasks evaluated (3 families x 7 tiers)",
+      "ok": true
+    },
+    {
+      "detail": "limit=None",
+      "essential": true,
+      "name": "n-samples: all 450 test rows present per task, effective rows = June's (full run) or min(limit, n) (smoke)",
+      "ok": true
+    },
+    {
+      "detail": "limit=None",
+      "essential": true,
+      "name": "limit recorded by lm-eval is None",
+      "ok": true
+    },
+    {
+      "detail": "450 samples",
+      "essential": true,
+      "name": "per-example samples: every task has exactly its expected rows (450 in total)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "each task's doc ids are 0..n-1, each once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "predictions.jsonl: all 21 tasks, the expected number of rows, each doc id once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "config: model is hf",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "config: batch_size 8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "config: dtype bfloat16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "config: bootstrap_iters equal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "config: seeds equal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "config: no CLI generation overrides",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "config: device cuda:0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "base model revision is the pinned c0650403... (via snapshot provenance (lm-eval reported no model_sha))",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "model_args: hub id pretrained, optional pinned revision, and peft = the adapter under test",
+      "ok": true
+    },
+    {
+      "detail": "3433966080",
+      "essential": true,
+      "name": "model_num_parameters == 3402836480 (June base) + 31129600 (adapter tensors) = 3433966080",
+      "ok": true
+    },
+    {
+      "detail": "from config 31129600, from tensors 31129600",
+      "essential": true,
+      "name": "adapter tensor elements equal the size derived from the base model config.json and adapter r / target_modules",
+      "ok": true
+    },
+    {
+      "detail": "3433966080 vs 3433966080",
+      "essential": false,
+      "name": "model_num_parameters equals June's v2 adapter run (same LoRA shape)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "chat template identical to June's (sha256)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "chat template applied: fewshot_as_multiturn and system_instruction as in June",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "tokenizer special tokens and max_length as in June",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "every task: greedy, max_gen_toks 2048, until 4x newline, 0-shot, test split",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "essential": true,
+      "name": "prompt and scoring entry functions in this run equal those embedded in June's results",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "essential": true,
+      "name": "all metrics finite and within [0, 1]",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "essential": true,
+      "name": "per-example exact_match averages to the reported tier score",
+      "ok": true
+    },
+    {
+      "detail": "before/after differ or the record is missing",
+      "essential": true,
+      "name": "adapter directory unchanged by the evaluation (file set and sha256)",
+      "ok": true
+    },
+    {
+      "detail": "mismatch for []",
+      "essential": false,
+      "name": "this run's own per-sample hashes reproduce its task_hashes (assumed lm-eval algorithm; informational)",
+      "ok": true
+    },
+    {
+      "detail": "differ for 0 of 21 tasks: []",
+      "essential": false,
+      "name": "task_hashes equal June's (same test docs, rendered prompts and targets)",
+      "ok": true
+    },
+    {
+      "detail": "0.4.10 vs 0.4.10",
+      "essential": false,
+      "name": "lm-eval version equal to June's",
+      "ok": true
+    },
+    {
+      "detail": "5.9.0",
+      "essential": false,
+      "name": "transformers version equal to June's evaluation",
+      "ok": true
+    }
+  ],
+  "essential_failures": [],
+  "mode": "r0",
+  "pin_revision": true,
+  "provenance_now": {
+    "files": {
+      "chat_template.jinja": {
+        "blob": "903cac6443fe2b41f95d4418da168b6e4129c073",
+        "size": 6099
+      },
+      "config.json": {
+        "blob": "89b7e1c376451ee194ed75ba2683a8d08e824540",
+        "size": 801
+      },
+      "model-00001-of-00002.safetensors": {
+        "blob": "c94bda2ffe299b14e5c6eb527641bad6a9367d767cf7ca62a3adc1c56ec4111d",
+        "size": 4991538344
+      },
+      "model-00002-of-00002.safetensors": {
+        "blob": "22e62eff3fe40da7f59c9688ba198599620a02b1277f59ea9ae3069a17afadf4",
+        "size": 1814176448
+      },
+      "model.safetensors.index.json": {
+        "blob": "ee09c9989261737ee8343f553f5df78589ba7700",
+        "size": 29871
+      },
+      "special_tokens_map.json": {
+        "blob": "3f67e7c50d57b16925f4f15469a774e7bf439047",
+        "size": 579
+      },
+      "tokenizer.json": {
+        "blob": "d7e1714703eb97dcef3435aa50eb1de1cf241d62",
+        "size": 7153421
+      },
+      "tokenizer_config.json": {
+        "blob": "7a6b382740c0c6587ae8af40aeb4b40f8fb8c431",
+        "size": 17659
+      }
+    },
+    "problems": [],
+    "refs_main": null,
+    "snapshot_dir": "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e"
+  },
+  "recorded_status": "COMPLETED",
+  "run_dir": "/home/elhayanb/ibm-benchson/eval_runs/eval-r0-25042347-r0",
+  "smoke_limit": null,
+  "snapshot_dir": "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e",
+  "task_hash_selfcheck": {
+    "benchson_create_Github_easy": true,
+    "benchson_create_Github_hard": true,
+    "benchson_create_Github_medium": true,
+    "benchson_create_Glaiveai2K": true,
+    "benchson_create_Kubernetes": true,
+    "benchson_create_Snowplow": true,
+    "benchson_create_schemas": true,
+    "benchson_fix_Github_easy": true,
+    "benchson_fix_Github_hard": true,
+    "benchson_fix_Github_medium": true,
+    "benchson_fix_Glaiveai2K": true,
+    "benchson_fix_Kubernetes": true,
+    "benchson_fix_Snowplow": true,
+    "benchson_fix_schemas": true,
+    "benchson_modify_Github_easy": true,
+    "benchson_modify_Github_hard": true,
+    "benchson_modify_Github_medium": true,
+    "benchson_modify_Glaiveai2K": true,
+    "benchson_modify_Kubernetes": true,
+    "benchson_modify_Snowplow": true,
+    "benchson_modify_schemas": true
+  },
+  "verdict": "VERIFIED"
+}

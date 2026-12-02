@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "note": "R0 reproduction baseline; not the controlled 3K-vs-7K comparison",
+  "phases": {
+    "preflight": null,
+    "training": null,
+    "verification": null
+  },
+  "run_id": "r0-24563938-r0",
+  "status": "COMPLETED",
+  "wall_seconds": 2151.1,
+  "warnings": []
+}

@@ -200,3 +200,25 @@ release/
 # Generated experiment data and Slurm logs
 data_scale_only/
 logs/
+
+# Model weights, checkpoints and tokenizer copies (live on BGU; recorded by sha256 in manifests)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+optimizer.pt
+scheduler.pt
+rng_state*.pth
+r0_results/**/train_output/tokenizer.json
+r0_results/**/train_output/checkpoint-*/*.safetensors
+# Run directories and per-run inputs created on BGU (never committed)
+r0_runs/
+eval_runs/
+r0_inputs*/
+ibm-benchson/
+# Slurm logs (small curated logs are kept explicitly under r0_results/)
+slurm-*.out
+*_logs/
+# Temporary outputs
+*.tmp

@@ -1,0 +1,1205 @@
+{
+  "adapter": {
+    "config": {
+      "alora_invocation_tokens": null,
+      "alpha_pattern": {},
+      "arrow_config": null,
+      "auto_mapping": null,
+      "base_model_name_or_path": "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e",
+      "bias": "none",
+      "corda_config": null,
+      "ensure_weight_tying": false,
+      "eva_config": null,
+      "exclude_modules": null,
+      "fan_in_fan_out": false,
+      "inference_mode": true,
+      "init_lora_weights": true,
+      "layer_replication": null,
+      "layers_pattern": null,
+      "layers_to_transform": null,
+      "loftq_config": {},
+      "lora_alpha": 32,
+      "lora_bias": false,
+      "lora_dropout": 0.05,
+      "lora_ga_config": null,
+      "megatron_config": null,
+      "megatron_core": "megatron.core",
+      "modules_to_save": null,
+      "peft_type": "LORA",
+      "peft_version": "0.19.1",
+      "qalora_group_size": 16,
+      "r": 16,
+      "rank_pattern": {},
+      "revision": null,
+      "target_modules": [
+        "v_proj",
+        "k_proj",
+        "down_proj",
+        "q_proj",
+        "up_proj",
+        "o_proj",
+        "gate_proj"
+      ],
+      "target_parameters": null,
+      "task_type": "CAUSAL_LM",
+      "trainable_token_indices": null,
+      "use_bdlora": null,
+      "use_dora": false,
+      "use_qalora": false,
+      "use_rslora": false
+    },
+    "dir": "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output",
+    "file_sha256": {
+      "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+      "adapter_model.safetensors": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e",
+      "tokenizer.json": "161380d0f9dbd9397e1554d2a3160038c0f52b546235932531fa22ad5a0020a8",
+      "tokenizer_config.json": "1eb8b4acb455eaa07e06907c517073c8a783d5b00eedd6c30f180573d94f0490"
+    },
+    "weights_present": true
+  },
+  "evaluation_run": {
+    "comparison_vs_june_v2": {
+      "all21_rowweighted": {
+        "june": 0.7711111111111111,
+        "r0": 0.7488888888888889
+      },
+      "bootstrap_test_sampling_only": {
+        "create": {
+          "hi95": 0.13170731707317074,
+          "lo95": -0.15125646711012566,
+          "median": -0.00918945553091896,
+          "p_r0_greater": 0.4494
+        },
+        "fix": {
+          "hi95": 0.11805555555555554,
+          "lo95": -0.17261904761904764,
+          "median": -0.0267857142857143,
+          "p_r0_greater": 0.3563
+        },
+        "mean": {
+          "hi95": 0.09872369193204689,
+          "lo95": -0.12482261703200985,
+          "median": -0.013315853695978236,
+          "p_r0_greater": 0.4064
+        },
+        "modify": {
+          "hi95": 0.2556568726781493,
+          "lo95": -0.26224248564674096,
+          "median": -0.0022796352583586512,
+          "p_r0_greater": 0.488
+        }
+      },
+      "hard_rowweighted_family": {
+        "june": {
+          "create": 0.43617021276595747,
+          "fix": 0.7613636363636364,
+          "modify": 0.8717948717948718
+        },
+        "r0": {
+          "create": 0.4148936170212766,
+          "fix": 0.7159090909090909,
+          "modify": 0.8589743589743589
+        }
+      },
+      "hard_rowweighted_overall": {
+        "june": 0.676923076923077,
+        "r0": 0.65
+      },
+      "hard_unweighted_family": {
+        "june": {
+          "create": 0.4738728750923873,
+          "fix": 0.7718253968253969,
+          "modify": 0.8058088483620397
+        },
+        "r0": {
+          "create": 0.46417836905641785,
+          "fix": 0.7440476190476191,
+          "modify": 0.8035292131036812
+        }
+      },
+      "hard_unweighted_mean": {
+        "june": 0.6838357067599413,
+        "r0": 0.6705850670692394
+      },
+      "rows": [
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 0.9285714285714286,
+          "june_k": 13,
+          "n": 14,
+          "r0_em": 0.9285714285714286,
+          "r0_k": 13,
+          "task": "benchson_create_Github_easy"
+        },
+        {
+          "diff": -0.030303030303030276,
+          "hard": true,
+          "june_em": 0.45454545454545453,
+          "june_k": 15,
+          "n": 33,
+          "r0_em": 0.42424242424242425,
+          "r0_k": 14,
+          "task": "benchson_create_Github_hard"
+        },
+        {
+          "diff": 0.04999999999999993,
+          "hard": true,
+          "june_em": 0.65,
+          "june_k": 13,
+          "n": 20,
+          "r0_em": 0.7,
+          "r0_k": 14,
+          "task": "benchson_create_Github_medium"
+        },
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 1.0,
+          "june_k": 13,
+          "n": 13,
+          "r0_em": 1.0,
+          "r0_k": 13,
+          "task": "benchson_create_Glaiveai2K"
+        },
+        {
+          "diff": 0.04347826086956519,
+          "hard": false,
+          "june_em": 0.6956521739130435,
+          "june_k": 16,
+          "n": 23,
+          "r0_em": 0.7391304347826086,
+          "r0_k": 17,
+          "task": "benchson_create_Kubernetes"
+        },
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 0.8333333333333334,
+          "june_k": 5,
+          "n": 6,
+          "r0_em": 0.8333333333333334,
+          "r0_k": 5,
+          "task": "benchson_create_Snowplow"
+        },
+        {
+          "diff": -0.04878048780487804,
+          "hard": true,
+          "june_em": 0.3170731707317073,
+          "june_k": 13,
+          "n": 41,
+          "r0_em": 0.2682926829268293,
+          "r0_k": 11,
+          "task": "benchson_create_schemas"
+        },
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 0.9285714285714286,
+          "june_k": 13,
+          "n": 14,
+          "r0_em": 0.9285714285714286,
+          "r0_k": 13,
+          "task": "benchson_fix_Github_easy"
+        },
+        {
+          "diff": -0.08333333333333337,
+          "hard": true,
+          "june_em": 0.7083333333333334,
+          "june_k": 34,
+          "n": 48,
+          "r0_em": 0.625,
+          "r0_k": 30,
+          "task": "benchson_fix_Github_hard"
+        },
+        {
+          "diff": 0.0,
+          "hard": true,
+          "june_em": 0.8571428571428571,
+          "june_k": 24,
+          "n": 28,
+          "r0_em": 0.8571428571428571,
+          "r0_k": 24,
+          "task": "benchson_fix_Github_medium"
+        },
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 0.9333333333333333,
+          "june_k": 14,
+          "n": 15,
+          "r0_em": 0.9333333333333333,
+          "r0_k": 14,
+          "task": "benchson_fix_Glaiveai2K"
+        },
+        {
+          "diff": -0.12,
+          "hard": false,
+          "june_em": 0.88,
+          "june_k": 22,
+          "n": 25,
+          "r0_em": 0.76,
+          "r0_k": 19,
+          "task": "benchson_fix_Kubernetes"
+        },
+        {
+          "diff": -0.125,
+          "hard": false,
+          "june_em": 0.875,
+          "june_k": 7,
+          "n": 8,
+          "r0_em": 0.75,
+          "r0_k": 6,
+          "task": "benchson_fix_Snowplow"
+        },
+        {
+          "diff": 0.0,
+          "hard": true,
+          "june_em": 0.75,
+          "june_k": 9,
+          "n": 12,
+          "r0_em": 0.75,
+          "r0_k": 9,
+          "task": "benchson_fix_schemas"
+        },
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 0.9285714285714286,
+          "june_k": 13,
+          "n": 14,
+          "r0_em": 0.9285714285714286,
+          "r0_k": 13,
+          "task": "benchson_modify_Github_easy"
+        },
+        {
+          "diff": -0.04255319148936165,
+          "hard": true,
+          "june_em": 0.8936170212765957,
+          "june_k": 42,
+          "n": 47,
+          "r0_em": 0.851063829787234,
+          "r0_k": 40,
+          "task": "benchson_modify_Github_hard"
+        },
+        {
+          "diff": 0.03571428571428581,
+          "hard": true,
+          "june_em": 0.8571428571428571,
+          "june_k": 24,
+          "n": 28,
+          "r0_em": 0.8928571428571429,
+          "r0_k": 25,
+          "task": "benchson_modify_Github_medium"
+        },
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 1.0,
+          "june_k": 15,
+          "n": 15,
+          "r0_em": 1.0,
+          "r0_k": 15,
+          "task": "benchson_modify_Glaiveai2K"
+        },
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 0.9166666666666666,
+          "june_k": 33,
+          "n": 36,
+          "r0_em": 0.9166666666666666,
+          "r0_k": 33,
+          "task": "benchson_modify_Kubernetes"
+        },
+        {
+          "diff": 0.0,
+          "hard": false,
+          "june_em": 1.0,
+          "june_k": 7,
+          "n": 7,
+          "r0_em": 1.0,
+          "r0_k": 7,
+          "task": "benchson_modify_Snowplow"
+        },
+        {
+          "diff": 0.0,
+          "hard": true,
+          "june_em": 0.6666666666666666,
+          "june_k": 2,
+          "n": 3,
+          "r0_em": 0.6666666666666666,
+          "r0_k": 2,
+          "task": "benchson_modify_schemas"
+        }
+      ]
+    },
+    "dir_name": "eval-r0-25042347-r0",
+    "file_sha256": {
+      "command.json": "14ee7267dfa2300b339a15d805f73393e2c3ed9e5e61958a80af7fe39bd4cdcc",
+      "comparison_vs_june_v2.json": "bf1ce65cdbb308ea5dd1aedae9c67c154a1e44d3cfb2dd02ae90af899c2cda18",
+      "lm_eval.log": "6e406e7efb79ef217de0daa15b82a5c123bf67ee35ae73b82f3e4bf8e3d45f7c",
+      "predictions.jsonl": "faa9f8a512b2791975afb410f579f9c174944ba0f824e962ffd7ae9f5b662c9b",
+      "r0_aggregates.json": "2de86fc76e4e761a4158d6d0c56ad78f7957c834becf81a3ebed765ee2ed4a39",
+      "status.json": "f31e91f47e6d16adbd46e4bd839c6d5a7f7f4ba94d0dd19e367f0b97316658dd"
+    },
+    "lm_eval_out_sha256": {
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/results_2026-12-02T14-43-31.683775.json": "4b454937de9c625f6f1c9c52f81b05b0cb50860022897043a90877b7f22ebab6",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_create_Github_easy_2026-12-02T14-43-31.683775.jsonl": "7c27802d31b5f9b921e956851f0c77eb1d0ddce1a8ef4d9e1a00c0cd05addcf7",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_create_Github_hard_2026-12-02T14-43-31.683775.jsonl": "e3716c62d87ecd7dd34fe5cff5dacc9e33a7c84c5a3d71334f2c5e17e2f2f859",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_create_Github_medium_2026-12-02T14-43-31.683775.jsonl": "e0f1a0b95cc34a49e9fb532885fd8f9373c4c397cd074ba7eec1420c884d8141",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_create_Glaiveai2K_2026-12-02T14-43-31.683775.jsonl": "6f4f7567a56b097d9b12f40203d75685d824f374572007d3b7ec334ff8b6ed5f",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_create_Kubernetes_2026-12-02T14-43-31.683775.jsonl": "101b584678df9f815b8952bb167dda088c32769118271182896245ae78f8f557",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_create_Snowplow_2026-12-02T14-43-31.683775.jsonl": "8cf417561526a607fec2f5136a121d498a500c5a8a7abc156a97a741d09040a4",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_create_schemas_2026-12-02T14-43-31.683775.jsonl": "f382aa6d883194ede5163822a5ad2c299764b4d7da6d3a2e0e9df584112dc63d",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_fix_Github_easy_2026-12-02T14-43-31.683775.jsonl": "f55f9ee3a1ba4a9928d33480adf519fa31b989d1cf9f5d88e099a3e48958899c",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_fix_Github_hard_2026-12-02T14-43-31.683775.jsonl": "baa43a3e015147c1c5236cb2a27b6121efdb261fc42dbb91ce9f81280f768df8",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_fix_Github_medium_2026-12-02T14-43-31.683775.jsonl": "e8078d7348ab27ceabbe51bf69c5b31970d61519d84735d6ab23cd060f7da04f",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_fix_Glaiveai2K_2026-12-02T14-43-31.683775.jsonl": "bd7bae62a9fcda54fe5cc0c761d1fc408e42af0ade02cb77ec84f4c34d751c2a",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_fix_Kubernetes_2026-12-02T14-43-31.683775.jsonl": "f65a57787c87fa0c8aff6d443f53f67f4e39be2554840cb1e389234ec97e5eb1",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_fix_Snowplow_2026-12-02T14-43-31.683775.jsonl": "5ef6404337628314fbf3327b161592bebe1582c20cd846f44126ec0c9381063e",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_fix_schemas_2026-12-02T14-43-31.683775.jsonl": "c57a6c0a5c34bf9bc979c377ad3a9b0d90bd42390c109f9c9c10872ac2d68c61",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_modify_Github_easy_2026-12-02T14-43-31.683775.jsonl": "6b6305b554780b31e27d3b57994b76ba28d3a2c6de9abcbe7e62c3f40f3ff7d1",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_modify_Github_hard_2026-12-02T14-43-31.683775.jsonl": "64bc7fdada0ff0a0c27e52ef2a82cff53005c7beaa0c7e3cd9ae47665f0ee7b3",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_modify_Github_medium_2026-12-02T14-43-31.683775.jsonl": "c2ce269cbe1b2ab671b6c574a1a69bfe86537399c251ecf135f5eb8f415fa1c5",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_modify_Glaiveai2K_2026-12-02T14-43-31.683775.jsonl": "2e451235627f7962beba1fbc651e497a4cb22f814eae89ee06ac04572dfb3056",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_modify_Kubernetes_2026-12-02T14-43-31.683775.jsonl": "636b1440bfcada2b67034e9dd6876beec585f674d57f487bedca03d607b2bea9",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_modify_Snowplow_2026-12-02T14-43-31.683775.jsonl": "11c64bf65346d41c8c74f1d4e9bf282ddca9025dda4d498e221278ca51c21554",
+      "lm_eval_out/__home__elhayanb__ibm-benchson__r0_runs__r0-24563938-r0__train_output/samples_benchson_modify_schemas_2026-12-02T14-43-31.683775.jsonl": "68d9e04df557731bcbda88153e0d3f16397f9946514a68bb34369b7a032b3397"
+    },
+    "r0_aggregates": {
+      "all21_rowweighted": 0.7488888888888889,
+      "all_rows": 450,
+      "hard_rows": 260,
+      "hard_rowweighted_family": {
+        "create": 0.4148936170212766,
+        "fix": 0.7159090909090909,
+        "modify": 0.8589743589743589
+      },
+      "hard_rowweighted_overall": 0.65,
+      "hard_unweighted_family": {
+        "create": 0.46417836905641785,
+        "fix": 0.7440476190476191,
+        "modify": 0.8035292131036812
+      },
+      "hard_unweighted_mean": 0.6705850670692394,
+      "per_task": {
+        "benchson_create_Github_easy": {
+          "k": 13,
+          "n": 14,
+          "p": 0.9285714285714286,
+          "stderr": 0.07142857142857144
+        },
+        "benchson_create_Github_hard": {
+          "k": 14,
+          "n": 33,
+          "p": 0.42424242424242425,
+          "stderr": 0.08736789844447572
+        },
+        "benchson_create_Github_medium": {
+          "k": 14,
+          "n": 20,
+          "p": 0.7,
+          "stderr": 0.10513149660756936
+        },
+        "benchson_create_Glaiveai2K": {
+          "k": 13,
+          "n": 13,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_create_Kubernetes": {
+          "k": 17,
+          "n": 23,
+          "p": 0.7391304347826086,
+          "stderr": 0.09361833424764437
+        },
+        "benchson_create_Snowplow": {
+          "k": 5,
+          "n": 6,
+          "p": 0.8333333333333334,
+          "stderr": 0.16666666666666669
+        },
+        "benchson_create_schemas": {
+          "k": 11,
+          "n": 41,
+          "p": 0.2682926829268293,
+          "stderr": 0.07005564203095158
+        },
+        "benchson_fix_Github_easy": {
+          "k": 13,
+          "n": 14,
+          "p": 0.9285714285714286,
+          "stderr": 0.07142857142857144
+        },
+        "benchson_fix_Github_hard": {
+          "k": 30,
+          "n": 48,
+          "p": 0.625,
+          "stderr": 0.07061658535825402
+        },
+        "benchson_fix_Github_medium": {
+          "k": 24,
+          "n": 28,
+          "p": 0.8571428571428571,
+          "stderr": 0.06734350297014738
+        },
+        "benchson_fix_Glaiveai2K": {
+          "k": 14,
+          "n": 15,
+          "p": 0.9333333333333333,
+          "stderr": 0.06666666666666665
+        },
+        "benchson_fix_Kubernetes": {
+          "k": 19,
+          "n": 25,
+          "p": 0.76,
+          "stderr": 0.08717797887081347
+        },
+        "benchson_fix_Snowplow": {
+          "k": 6,
+          "n": 8,
+          "p": 0.75,
+          "stderr": 0.16366341767699427
+        },
+        "benchson_fix_schemas": {
+          "k": 9,
+          "n": 12,
+          "p": 0.75,
+          "stderr": 0.1305582419667734
+        },
+        "benchson_modify_Github_easy": {
+          "k": 13,
+          "n": 14,
+          "p": 0.9285714285714286,
+          "stderr": 0.07142857142857144
+        },
+        "benchson_modify_Github_hard": {
+          "k": 40,
+          "n": 47,
+          "p": 0.851063829787234,
+          "stderr": 0.05249310253140095
+        },
+        "benchson_modify_Github_medium": {
+          "k": 25,
+          "n": 28,
+          "p": 0.8928571428571429,
+          "stderr": 0.05952380952380952
+        },
+        "benchson_modify_Glaiveai2K": {
+          "k": 15,
+          "n": 15,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_modify_Kubernetes": {
+          "k": 33,
+          "n": 36,
+          "p": 0.9166666666666666,
+          "stderr": 0.04671765921511567
+        },
+        "benchson_modify_Snowplow": {
+          "k": 7,
+          "n": 7,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_modify_schemas": {
+          "k": 2,
+          "n": 3,
+          "p": 0.6666666666666666,
+          "stderr": 0.33333333333333337
+        }
+      }
+    },
+    "reverify": {
+      "adapter_dir": "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output",
+      "adapter_sha256_before": {
+        "README.md": "4dd2849a3d59be1b723c9e0e178f82eb3d72d11390ca4347eac3200dcf29f238",
+        "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+        "adapter_model.safetensors": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e",
+        "chat_template.jinja": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+        "tokenizer.json": "161380d0f9dbd9397e1554d2a3160038c0f52b546235932531fa22ad5a0020a8",
+        "tokenizer_config.json": "1eb8b4acb455eaa07e06907c517073c8a783d5b00eedd6c30f180573d94f0490",
+        "training_args.bin": "a4d33aef63de3bf245ba8bed79c1998552b5fedbae352a0e3b8f75c68194fe1e"
+      },
+      "adapter_sha256_now": {
+        "README.md": "4dd2849a3d59be1b723c9e0e178f82eb3d72d11390ca4347eac3200dcf29f238",
+        "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+        "adapter_model.safetensors": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e",
+        "chat_template.jinja": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+        "tokenizer.json": "161380d0f9dbd9397e1554d2a3160038c0f52b546235932531fa22ad5a0020a8",
+        "tokenizer_config.json": "1eb8b4acb455eaa07e06907c517073c8a783d5b00eedd6c30f180573d94f0490",
+        "training_args.bin": "a4d33aef63de3bf245ba8bed79c1998552b5fedbae352a0e3b8f75c68194fe1e"
+      },
+      "checks": [
+        {
+          "detail": "21 tasks",
+          "essential": true,
+          "name": "21 tier tasks evaluated (3 families x 7 tiers)",
+          "ok": true
+        },
+        {
+          "detail": "limit=None",
+          "essential": true,
+          "name": "n-samples: all 450 test rows present per task, effective rows = June's (full run) or min(limit, n) (smoke)",
+          "ok": true
+        },
+        {
+          "detail": "limit=None",
+          "essential": true,
+          "name": "limit recorded by lm-eval is None",
+          "ok": true
+        },
+        {
+          "detail": "450 samples",
+          "essential": true,
+          "name": "per-example samples: every task has exactly its expected rows (450 in total)",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "each task's doc ids are 0..n-1, each once",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "predictions.jsonl: all 21 tasks, the expected number of rows, each doc id once",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: model is hf",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: batch_size 8",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: dtype bfloat16",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: bootstrap_iters equal",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: seeds equal",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: no CLI generation overrides",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: device cuda:0",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "base model revision is the pinned c0650403... (via snapshot provenance (lm-eval reported no model_sha))",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "model_args: hub id pretrained, optional pinned revision, and peft = the adapter under test",
+          "ok": true
+        },
+        {
+          "detail": "3433966080",
+          "essential": true,
+          "name": "model_num_parameters == 3402836480 (June base) + 31129600 (adapter tensors) = 3433966080",
+          "ok": true
+        },
+        {
+          "detail": "from config 31129600, from tensors 31129600",
+          "essential": true,
+          "name": "adapter tensor elements equal the size derived from the base model config.json and adapter r / target_modules",
+          "ok": true
+        },
+        {
+          "detail": "3433966080 vs 3433966080",
+          "essential": false,
+          "name": "model_num_parameters equals June's v2 adapter run (same LoRA shape)",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "chat template identical to June's (sha256)",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "chat template applied: fewshot_as_multiturn and system_instruction as in June",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "tokenizer special tokens and max_length as in June",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "every task: greedy, max_gen_toks 2048, until 4x newline, 0-shot, test split",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "prompt and scoring entry functions in this run equal those embedded in June's results",
+          "ok": true
+        },
+        {
+          "detail": "[]",
+          "essential": true,
+          "name": "all metrics finite and within [0, 1]",
+          "ok": true
+        },
+        {
+          "detail": "[]",
+          "essential": true,
+          "name": "per-example exact_match averages to the reported tier score",
+          "ok": true
+        },
+        {
+          "detail": "before/after differ or the record is missing",
+          "essential": true,
+          "name": "adapter directory unchanged by the evaluation (file set and sha256)",
+          "ok": true
+        },
+        {
+          "detail": "mismatch for []",
+          "essential": false,
+          "name": "this run's own per-sample hashes reproduce its task_hashes (assumed lm-eval algorithm; informational)",
+          "ok": true
+        },
+        {
+          "detail": "differ for 0 of 21 tasks: []",
+          "essential": false,
+          "name": "task_hashes equal June's (same test docs, rendered prompts and targets)",
+          "ok": true
+        },
+        {
+          "detail": "0.4.10 vs 0.4.10",
+          "essential": false,
+          "name": "lm-eval version equal to June's",
+          "ok": true
+        },
+        {
+          "detail": "5.9.0",
+          "essential": false,
+          "name": "transformers version equal to June's evaluation",
+          "ok": true
+        }
+      ],
+      "essential_failures": [],
+      "mode": "r0",
+      "pin_revision": true,
+      "provenance_now": {
+        "files": {
+          "chat_template.jinja": {
+            "blob": "903cac6443fe2b41f95d4418da168b6e4129c073",
+            "size": 6099
+          },
+          "config.json": {
+            "blob": "89b7e1c376451ee194ed75ba2683a8d08e824540",
+            "size": 801
+          },
+          "model-00001-of-00002.safetensors": {
+            "blob": "c94bda2ffe299b14e5c6eb527641bad6a9367d767cf7ca62a3adc1c56ec4111d",
+            "size": 4991538344
+          },
+          "model-00002-of-00002.safetensors": {
+            "blob": "22e62eff3fe40da7f59c9688ba198599620a02b1277f59ea9ae3069a17afadf4",
+            "size": 1814176448
+          },
+          "model.safetensors.index.json": {
+            "blob": "ee09c9989261737ee8343f553f5df78589ba7700",
+            "size": 29871
+          },
+          "special_tokens_map.json": {
+            "blob": "3f67e7c50d57b16925f4f15469a774e7bf439047",
+            "size": 579
+          },
+          "tokenizer.json": {
+            "blob": "d7e1714703eb97dcef3435aa50eb1de1cf241d62",
+            "size": 7153421
+          },
+          "tokenizer_config.json": {
+            "blob": "7a6b382740c0c6587ae8af40aeb4b40f8fb8c431",
+            "size": 17659
+          }
+        },
+        "problems": [],
+        "refs_main": null,
+        "snapshot_dir": "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e"
+      },
+      "recorded_status": "COMPLETED",
+      "run_dir": "/home/elhayanb/ibm-benchson/eval_runs/eval-r0-25042347-r0",
+      "smoke_limit": null,
+      "snapshot_dir": "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e",
+      "task_hash_selfcheck": {
+        "benchson_create_Github_easy": true,
+        "benchson_create_Github_hard": true,
+        "benchson_create_Github_medium": true,
+        "benchson_create_Glaiveai2K": true,
+        "benchson_create_Kubernetes": true,
+        "benchson_create_Snowplow": true,
+        "benchson_create_schemas": true,
+        "benchson_fix_Github_easy": true,
+        "benchson_fix_Github_hard": true,
+        "benchson_fix_Github_medium": true,
+        "benchson_fix_Glaiveai2K": true,
+        "benchson_fix_Kubernetes": true,
+        "benchson_fix_Snowplow": true,
+        "benchson_fix_schemas": true,
+        "benchson_modify_Github_easy": true,
+        "benchson_modify_Github_hard": true,
+        "benchson_modify_Github_medium": true,
+        "benchson_modify_Glaiveai2K": true,
+        "benchson_modify_Kubernetes": true,
+        "benchson_modify_Snowplow": true,
+        "benchson_modify_schemas": true
+      },
+      "verdict": "VERIFIED"
+    },
+    "reverify_sha256": "e9dc585acf889cae80c5a232c082fd4a72034d08ea97cbefb1e640dce55cb83d",
+    "status": {
+      "adapter_dir": "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output",
+      "checks": [
+        {
+          "detail": "21 tasks",
+          "essential": true,
+          "name": "21 tier tasks evaluated (3 families x 7 tiers)",
+          "ok": true
+        },
+        {
+          "detail": "limit=None",
+          "essential": true,
+          "name": "n-samples: all 450 test rows present per task, effective rows = June's (full run) or min(limit, n) (smoke)",
+          "ok": true
+        },
+        {
+          "detail": "limit=None",
+          "essential": true,
+          "name": "limit recorded by lm-eval is None",
+          "ok": true
+        },
+        {
+          "detail": "450 samples",
+          "essential": true,
+          "name": "per-example samples: every task has exactly its expected rows (450 in total)",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "each task's doc ids are 0..n-1, each once",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "predictions.jsonl: all 21 tasks, the expected number of rows, each doc id once",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: model is hf",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: batch_size 8",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: dtype bfloat16",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: bootstrap_iters equal",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: seeds equal",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: no CLI generation overrides",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "config: device cuda:0",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "base model revision is the pinned c0650403... (via snapshot provenance (lm-eval reported no model_sha))",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "model_args: hub id pretrained, optional pinned revision, and peft = the adapter under test",
+          "ok": true
+        },
+        {
+          "detail": "3433966080",
+          "essential": true,
+          "name": "model_num_parameters == 3402836480 (June base) + 31129600 (adapter tensors) = 3433966080",
+          "ok": true
+        },
+        {
+          "detail": "from config 31129600, from tensors 31129600",
+          "essential": true,
+          "name": "adapter tensor elements equal the size derived from the base model config.json and adapter r / target_modules",
+          "ok": true
+        },
+        {
+          "detail": "3433966080 vs 3433966080",
+          "essential": false,
+          "name": "model_num_parameters equals June's v2 adapter run (same LoRA shape)",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "chat template identical to June's (sha256)",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "chat template applied: fewshot_as_multiturn and system_instruction as in June",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "tokenizer special tokens and max_length as in June",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "every task: greedy, max_gen_toks 2048, until 4x newline, 0-shot, test split",
+          "ok": true
+        },
+        {
+          "detail": "",
+          "essential": true,
+          "name": "prompt and scoring entry functions in this run equal those embedded in June's results",
+          "ok": true
+        },
+        {
+          "detail": "[]",
+          "essential": true,
+          "name": "all metrics finite and within [0, 1]",
+          "ok": true
+        },
+        {
+          "detail": "[]",
+          "essential": true,
+          "name": "per-example exact_match averages to the reported tier score",
+          "ok": true
+        },
+        {
+          "detail": "before/after differ or the record is missing",
+          "essential": true,
+          "name": "adapter directory unchanged by the evaluation (file set and sha256)",
+          "ok": true
+        },
+        {
+          "detail": "mismatch for []",
+          "essential": false,
+          "name": "this run's own per-sample hashes reproduce its task_hashes (assumed lm-eval algorithm; informational)",
+          "ok": true
+        },
+        {
+          "detail": "differ for 0 of 21 tasks: []",
+          "essential": false,
+          "name": "task_hashes equal June's (same test docs, rendered prompts and targets)",
+          "ok": true
+        },
+        {
+          "detail": "0.4.10 vs 0.4.10",
+          "essential": false,
+          "name": "lm-eval version equal to June's",
+          "ok": true
+        },
+        {
+          "detail": "5.9.0",
+          "essential": false,
+          "name": "transformers version equal to June's evaluation",
+          "ok": true
+        }
+      ],
+      "finished_unix": 1796215416.0227792,
+      "mode": "r0",
+      "phases": {},
+      "smoke_limit": null,
+      "started_unix": 1796213862.1047416,
+      "status": "COMPLETED"
+    }
+  },
+  "format": "r0-frozen-baseline/1",
+  "june_reference_sha256": {
+    "results_alora.json": "f02876954610b1393aac3309bf8a23a301dd0075892a5ffe3e91ed995c0f128a",
+    "results_base.json": "adca5b6b16bc2d2eb94b3f0bb3c237cdede029c10ea6fef666ce421f883f15a0",
+    "results_v2.json": "5065f7f055e78d70d0446468b8505d2e2cd80f8bcdc2e827d6f8b17136a4414d"
+  },
+  "not_provided": [],
+  "original_script_sha256": {},
+  "purpose": "frozen record of the verified R0 baseline; every value below is read from the named files",
+  "slurm_job_ids": {
+    "evaluation": "25042347",
+    "training": "24563938"
+  },
+  "training_run": {
+    "checkpoints": {
+      "checkpoint-338": {
+        "README.md": "4dd2849a3d59be1b723c9e0e178f82eb3d72d11390ca4347eac3200dcf29f238",
+        "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+        "adapter_model.safetensors": "21c56e77ebc32f7046e207ce0a15515ed48fa0025c49089184450842e15e1e49",
+        "optimizer.pt": "75d710e2242547bd37d5d4f7f993f0adfee9440042b3195fe366bc9579654dc4",
+        "rng_state.pth": "a95055adbf315e4d617b21307927afb5819fcc30c703a4822da92bbcaf6254dd",
+        "scheduler.pt": "e106bd441181e74be3f3d147b0707bbc428bcf012b8ffb371d2f6394a2f6dd3d",
+        "trainer_state.json": "d3f1da0129f0add5fd961862bb06363013391fe86d71c7e57e727377d5304bde",
+        "training_args.bin": "a4d33aef63de3bf245ba8bed79c1998552b5fedbae352a0e3b8f75c68194fe1e"
+      },
+      "checkpoint-507": {
+        "README.md": "4dd2849a3d59be1b723c9e0e178f82eb3d72d11390ca4347eac3200dcf29f238",
+        "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+        "adapter_model.safetensors": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e",
+        "optimizer.pt": "3080f3dfe53804953960cfe9a095b05b140db9da3fd668b9c948107fab5c8d0f",
+        "rng_state.pth": "54b24195cafaf48baa763fe413e5550a064a01941b18f09441244b1f3a337cc9",
+        "scheduler.pt": "e7664968447a7e7d87f5c937c7ede99db13660b0c0483ef1f8a033994b7a77b2",
+        "trainer_state.json": "d76c34d47911a7984389dd1122bc55c530c6162ff520e9ccbc464f450fc231be",
+        "training_args.bin": "a4d33aef63de3bf245ba8bed79c1998552b5fedbae352a0e3b8f75c68194fe1e"
+      }
+    },
+    "dir_name": "r0-24563938-r0",
+    "facts": {
+      "all_params": 3433966080,
+      "best_metric": 0.0019562887027859688,
+      "best_model_checkpoint": "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output/checkpoint-507",
+      "data_file": "r0_train_3000.jsonl",
+      "data_sha256": "7f1e9a8cfff24ea75b14e42dca668ba35b1c5b66bee12fdd345091287472b945",
+      "dataset_sizes": {
+        "eval": 300,
+        "train": 2700
+      },
+      "deviations": [
+        "ZERO-TARGET LOSS CORRECTION (the only numerical change to the Trainer): a window / eval batch with no supervised target gives 0/0 = NaN in transformers 5.9.0; the corrected Trainer uses count 1 there (loss exactly 0) and excludes target-less eval batches from the eval mean. Identical to the plain Trainer whenever targets exist. The preflight predicts how often it can trigger in R0; with 0 predicted events R0 is numerically identical to the plain Trainer.",
+        "SOFTWARE STACK differs from June: torch 2.9.1+cu128 / transformers 5.9.0 / peft 0.19.1 / accelerate 1.16.0 on an RTX PRO 6000 (June: A100 80GB, torch 2.6.0; the training-time transformers version is not recorded, only the evaluation stack). Not a byte-for-byte reproduction of the software execution.",
+        "OPTIMIZER KERNEL: the library default is adamw_torch_fused on torch>=2.8 (BGU) and adamw_torch on torch 2.6 (June; the June log does not print the optimizer, this is inferred from the library default of that torch). R0 sets adamw_torch explicitly through r0_trainer.R0Trainer (original script untouched); the instantiated torch optimizer is read back and verified (non-fused AdamW).",
+        "LoRA INITIALISATION is unseeded in the original and is left unseeded; the shuffling seed is the Trainer default 42 (as in the original). Runs are therefore not bit-reproducible.",
+        "MODEL LOADING by local snapshot path (whose directory name is the pinned revision c0650403...) instead of the hub id; weights and tokenizer are the same revision.",
+        "ORIGINAL SCRIPT EDITS already present in the repo copy (documented in original_training/README.md): dataset id argument in the prepare script, warmup_ratio=0.05 -> warmup_steps=0.05 (same behaviour).",
+        "DATA PROPERTIES KEPT AS IN THE ORIGINAL: no shuffle (validation = last 300 rows = Modify only), 36% of rows exceed 2048 tokens (923 fully masked, 156 partially cut), and 16 rows share schema content with the Test set (11 in train, 5 in eval). No Test row itself is used."
+      ],
+      "essential_checks": {
+        "passed": 18,
+        "total": 18
+      },
+      "eval_losses": [
+        0.006205560173839331,
+        0.0019664422143250704,
+        0.0019562887027859688
+      ],
+      "exit_code": 0,
+      "global_step": 507,
+      "gpu": {
+        "compute_cap": null,
+        "driver_version": null,
+        "memory_total_mib": null,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+      },
+      "lora_config": {
+        "bias": "none",
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "r": 16,
+        "target_modules": [
+          "down_proj",
+          "gate_proj",
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "up_proj",
+          "v_proj"
+        ]
+      },
+      "lora_init_seeded": false,
+      "model": "ibm-granite/granite-4.1-3b",
+      "n_eval": 300,
+      "n_train": 2700,
+      "optimizer_facts": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "class": "torch.optim.adamw.AdamW",
+        "defaults_weight_decay": 0.01,
+        "eps": 1e-08,
+        "foreach": null,
+        "fused": null,
+        "lr": 0.0002,
+        "numel_by_effective_weight_decay": {
+          "0.0": 31129600
+        },
+        "param_group_weight_decays": [
+          0.0
+        ],
+        "trainable_numel_in_optimizer": 31129600
+      },
+      "original_train_lora_sha256": "da2fb654291706e590a86e7074350b412cc19b442dfd13b0e728858a31845154",
+      "peak_allocated_bytes": 39360701952,
+      "revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+      "run_id": "r0-24563938-r0",
+      "script_sha256": {
+        "analyze_tokens.py": "0ac712db2dd475ee0df7354116847e61f51d4bfd38a38f855016df4ded7b8611",
+        "r0_plan.py": "d8ce5950b135f0acf401aa8ffa741ce79fd7fad552c2ba7bf3b31c1a19e45690",
+        "r0_preflight.py": "71d56390c2659ed4cfa3f45121d95fd6c7379368e9dbd18183c64dcd5f3423f3",
+        "r0_trainer.py": "58f0c56ed0708a0dc471c1d9293adc9d0b545c915f0b7653b4d30785f2716f9f",
+        "run_r0.py": "efcd87f764c51475ced4d8e334025bbb9d921c738a4558ae4be81e7f4c027b50",
+        "run_train_lora.py": "783118fa4d956180a6fa3d113b7f673ac65ed47131a017c073a9aceeb15bee3b",
+        "smoke_plan.py": "53ee8b353bd19ff1a1ab647c1bc7242536a8599c7ad5cb9491a87f10d799ee1a",
+        "smoke_trainer.py": "a7d37b414848345eae7fadc1b26962b4ba2e124f1f762fde65083ff98712a71c",
+        "zero_safe_core.py": "f8c7c7e5448760c6a97e64ed1a34ef1ebc2ebe06bbd406535c3889a9cb286d8e",
+        "zero_safe_trainer.py": "da1806046f4a8d5ce092b4dac1cab02b5e69495430171eb4ba9ff21b6f35cb4e"
+      },
+      "slurm_job_id": "24563938",
+      "split": "original script: first int(0.9*3000)=2700 rows train, last 300 rows eval (all modify), no shuffle",
+      "status": "COMPLETED",
+      "total_steps": 507,
+      "train_runtime_seconds": 2128.9185,
+      "trainable_params": 31129600,
+      "training_args": {
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999,
+        "adam_epsilon": 1e-08,
+        "bf16": true,
+        "eval_strategy": "epoch",
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "load_best_model_at_end": true,
+        "lr_scheduler_type": "cosine",
+        "max_grad_norm": 1.0,
+        "metric_for_best_model": "eval_loss",
+        "num_train_epochs": 3,
+        "optim": "adamw_torch",
+        "per_device_train_batch_size": 2,
+        "save_strategy": "epoch",
+        "save_total_limit": 2,
+        "seed": 42,
+        "warmup_steps": 0.05,
+        "weight_decay": 0.0
+      },
+      "versions": {
+        "accelerate": "1.16.0",
+        "peft": "0.19.1",
+        "python": "3.13.18",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.9.0"
+      },
+      "warnings": [],
+      "zero_stats": {
+        "eval_batches_total": 114,
+        "eval_batches_without_targets": 0,
+        "train_microbatches_without_targets": 391,
+        "train_zero_count_substitutions": 0
+      }
+    },
+    "file_sha256": {
+      "checks.json": "73755fe628fcd7682e6ef68f420a2b23efc21bda63ad433c1a4eb1f35c02e261",
+      "observations.json": "ea91830e0f1fb10eaedbd7b1e137b76d60248ab5e0db1584f0a6ab022751558d",
+      "preflight.json": "92a56c49d47c89c144b976a762ec12e6853a6dc663f31e93baca15e8760ce693",
+      "run_metadata.json": "1124cf79447a8947067714a61e5fcf51f84d36d6e617263f2c66abfec34e4232",
+      "status.json": "e6c25128e8d79bb8606c2a2f63d5a695399340bbaf1b315c57182024d26c0338",
+      "wrapper_report.json": "dfb4dcd836367dac328b968ecc74767a17bc6472b58ecc3f549faec6decce5d0"
+    },
+    "log_sha256": {},
+    "manifest_provenance": {
+      "checks": [
+        {
+          "detail": "missing",
+          "name": "run_metadata.json records manifest_sha256",
+          "ok": true
+        },
+        {
+          "detail": "9adafeb98a4d9da59e9150ad6304cd7284cec66302d71c38061763cf75ff85cc vs recorded 9adafeb98a4d9da59e9150ad6304cd7284cec66302d71c38061763cf75ff85cc",
+          "name": "manifest sha256 equals the one the job recorded",
+          "ok": true
+        },
+        {
+          "detail": "missing",
+          "name": "run_metadata.json records data_sha256",
+          "ok": true
+        },
+        {
+          "detail": "7f1e9a8cfff24ea75b14e42dca668ba35b1c5b66bee12fdd345091287472b945 vs recorded 7f1e9a8cfff24ea75b14e42dca668ba35b1c5b66bee12fdd345091287472b945",
+          "name": "manifest data_sha256 equals the one the job recorded",
+          "ok": true
+        },
+        {
+          "detail": "r0_train_3000.jsonl vs r0_train_3000.jsonl",
+          "name": "manifest data_file is the training input file",
+          "ok": true
+        },
+        {
+          "detail": "/home/elhayanb/ibm-benchson/r0_smoke/r0_inputs_v2/r0_train_3000.jsonl",
+          "name": "training input file sha256 equals the manifest's",
+          "ok": true
+        },
+        {
+          "detail": "da2fb654291706e590a86e7074350b412cc19b442dfd13b0e728858a31845154 vs da2fb654291706e590a86e7074350b412cc19b442dfd13b0e728858a31845154",
+          "name": "script hash recorded by the wrapper equals the manifest's original_train_lora_sha256",
+          "ok": true
+        }
+      ],
+      "manifest_path": "/home/elhayanb/ibm-benchson/r0_smoke/r0_inputs_v2/r0_manifest.json",
+      "manifest_sha256": "9adafeb98a4d9da59e9150ad6304cd7284cec66302d71c38061763cf75ff85cc",
+      "manifest_source": "data_dir",
+      "training_input_path": "/home/elhayanb/ibm-benchson/r0_smoke/r0_inputs_v2/r0_train_3000.jsonl",
+      "training_input_sha256_recomputed": true
+    }
+  }
+}

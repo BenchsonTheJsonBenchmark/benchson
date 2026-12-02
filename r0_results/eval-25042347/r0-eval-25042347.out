@@ -1,0 +1,68 @@
+------------------------------------
+Wed 02 Dec 2026 14:17:40 IST
+SLURM_JOBID:		25042347
+SLURM_JOB_NODELIST:	ise-6000p-07
+SLURM_SCRATCH_DIR:	/scratch/elhayanb/25042347
+Allocated Resouces:	cpu - 8 / mem - 65536 MB / gpu - 1
+SLURM_GPU_INDEX:	3
+Running as elhayanb from 4th-year-proj account with normal QOS
+------------------------------------
+job 25042347 run eval-r0-25042347-r0 mode r0 on ise-6000p-07.auth.ad.bgu.ac.il at 2026-12-02T14:17:41+02:00
+CUDA_VISIBLE_DEVICES=0
+name, compute_cap, memory.total [MiB], driver_version
+NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 12.0, 97887 MiB, 595.91.07
+3.13.18 | packaged by Anaconda, Inc. | (main, Oct 27 2026, 00:57:03) [GCC 14.3.0]
+PASS all original artifacts present (June results x3, published manifest, utils.py, 3 test files)
+PASS June v2 headline recomputed from per-tier counts equals the README (0.684 / 0.474 / 0.772 / 0.806)
+PASS task_hashes identical across the June base / v2 / aLoRA runs (docs and prompts independent of the adapter)
+PASS June protocol matches the repo YAML (greedy, 2048 new tokens, 4x newline stop, 0-shot, test split, bf16, pinned revision, batch 8, no --limit)
+PASS doc_to_text / doc_to_target / process_results embedded in June's results equal lm_eval_tasks/utils.py (21 tasks)
+PASS benchson_create.yaml carries the original generation settings
+PASS benchson_fix.yaml carries the original generation settings
+PASS benchson_modify.yaml carries the original generation settings
+PASS TEST split only: 3 x 150 rows, sha256 = published manifest, tier counts = June n-samples
+PASS adapter: plain LoRA of the original recipe, complete safetensors, pinned base revision, outside every output directory
+PASS base model snapshot complete in the local HF cache (pinned revision)
+PASS HF cache refs/main points to the pinned revision (or --pin-revision is used)
+PASS derived task directory differs from lm_eval_tasks only in the 3 dataset blocks (hub -> local TEST json) plus one added byte-identical copy of utils.py in tiers/
+PASS every !function / include in the derived task directory resolves to an existing file that defines the function (lm-eval 0.4.x rule: <yaml dir>/<module>.py)
+PASS offline mode (HF_HUB_OFFLINE=1, HF_DATASETS_OFFLINE=1): nothing can be downloaded
+PASS lm_eval == 0.4.10 (June's version)
+PASS jsonschema installed (June's version unrecorded)
+PASS deepdiff installed (June's version unrecorded)
+PASS lm-eval resolves benchson_tiers and its 21 tasks from the derived directory
+PASS lm-eval builds the 21 tier tasks from the derived directory: functions import, local TEST json loads, per-tier doc counts equal June's n-samples
+PASS tokenizer loaded offline from the snapshot: chat template sha256 equals June's
+PASS one CUDA device with bf16, and a bf16 kernel runs on it
+PASS 21 tier tasks evaluated (3 families x 7 tiers)
+PASS n-samples: all 450 test rows present per task, effective rows = June's (full run) or min(limit, n) (smoke)
+PASS limit recorded by lm-eval is None
+PASS per-example samples: every task has exactly its expected rows (450 in total)
+PASS each task's doc ids are 0..n-1, each once
+PASS predictions.jsonl: all 21 tasks, the expected number of rows, each doc id once
+PASS config: model is hf
+PASS config: batch_size 8
+PASS config: dtype bfloat16
+PASS config: bootstrap_iters equal
+PASS config: seeds equal
+PASS config: no CLI generation overrides
+PASS config: device cuda:0
+PASS base model revision is the pinned c0650403... (via snapshot provenance (lm-eval reported no model_sha))
+PASS model_args: hub id pretrained, optional pinned revision, and peft = the adapter under test
+PASS model_num_parameters == 3402836480 (June base) + 31129600 (adapter tensors) = 3433966080
+PASS adapter tensor elements equal the size derived from the base model config.json and adapter r / target_modules
+PASS model_num_parameters equals June's v2 adapter run (same LoRA shape)
+PASS chat template identical to June's (sha256)
+PASS chat template applied: fewshot_as_multiturn and system_instruction as in June
+PASS tokenizer special tokens and max_length as in June
+PASS every task: greedy, max_gen_toks 2048, until 4x newline, 0-shot, test split
+PASS prompt and scoring entry functions in this run equal those embedded in June's results
+PASS all metrics finite and within [0, 1]
+PASS per-example exact_match averages to the reported tier score
+PASS adapter directory unchanged by the evaluation (file set and sha256)
+PASS this run's own per-sample hashes reproduce its task_hashes (assumed lm-eval algorithm; informational)
+PASS task_hashes equal June's (same test docs, rendered prompts and targets)
+PASS lm-eval version equal to June's
+PASS transformers version equal to June's evaluation
+COMPLETED
+finished with exit code 0 at 2026-12-02T14:43:36+02:00

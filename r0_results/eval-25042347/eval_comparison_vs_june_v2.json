@@ -1,0 +1,276 @@
+{
+  "all21_rowweighted": {
+    "june": 0.7711111111111111,
+    "r0": 0.7488888888888889
+  },
+  "bootstrap_test_sampling_only": {
+    "create": {
+      "hi95": 0.13170731707317074,
+      "lo95": -0.15125646711012566,
+      "median": -0.00918945553091896,
+      "p_r0_greater": 0.4494
+    },
+    "fix": {
+      "hi95": 0.11805555555555554,
+      "lo95": -0.17261904761904764,
+      "median": -0.0267857142857143,
+      "p_r0_greater": 0.3563
+    },
+    "mean": {
+      "hi95": 0.09872369193204689,
+      "lo95": -0.12482261703200985,
+      "median": -0.013315853695978236,
+      "p_r0_greater": 0.4064
+    },
+    "modify": {
+      "hi95": 0.2556568726781493,
+      "lo95": -0.26224248564674096,
+      "median": -0.0022796352583586512,
+      "p_r0_greater": 0.488
+    }
+  },
+  "hard_rowweighted_family": {
+    "june": {
+      "create": 0.43617021276595747,
+      "fix": 0.7613636363636364,
+      "modify": 0.8717948717948718
+    },
+    "r0": {
+      "create": 0.4148936170212766,
+      "fix": 0.7159090909090909,
+      "modify": 0.8589743589743589
+    }
+  },
+  "hard_rowweighted_overall": {
+    "june": 0.676923076923077,
+    "r0": 0.65
+  },
+  "hard_unweighted_family": {
+    "june": {
+      "create": 0.4738728750923873,
+      "fix": 0.7718253968253969,
+      "modify": 0.8058088483620397
+    },
+    "r0": {
+      "create": 0.46417836905641785,
+      "fix": 0.7440476190476191,
+      "modify": 0.8035292131036812
+    }
+  },
+  "hard_unweighted_mean": {
+    "june": 0.6838357067599413,
+    "r0": 0.6705850670692394
+  },
+  "rows": [
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 0.9285714285714286,
+      "june_k": 13,
+      "n": 14,
+      "r0_em": 0.9285714285714286,
+      "r0_k": 13,
+      "task": "benchson_create_Github_easy"
+    },
+    {
+      "diff": -0.030303030303030276,
+      "hard": true,
+      "june_em": 0.45454545454545453,
+      "june_k": 15,
+      "n": 33,
+      "r0_em": 0.42424242424242425,
+      "r0_k": 14,
+      "task": "benchson_create_Github_hard"
+    },
+    {
+      "diff": 0.04999999999999993,
+      "hard": true,
+      "june_em": 0.65,
+      "june_k": 13,
+      "n": 20,
+      "r0_em": 0.7,
+      "r0_k": 14,
+      "task": "benchson_create_Github_medium"
+    },
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 1.0,
+      "june_k": 13,
+      "n": 13,
+      "r0_em": 1.0,
+      "r0_k": 13,
+      "task": "benchson_create_Glaiveai2K"
+    },
+    {
+      "diff": 0.04347826086956519,
+      "hard": false,
+      "june_em": 0.6956521739130435,
+      "june_k": 16,
+      "n": 23,
+      "r0_em": 0.7391304347826086,
+      "r0_k": 17,
+      "task": "benchson_create_Kubernetes"
+    },
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 0.8333333333333334,
+      "june_k": 5,
+      "n": 6,
+      "r0_em": 0.8333333333333334,
+      "r0_k": 5,
+      "task": "benchson_create_Snowplow"
+    },
+    {
+      "diff": -0.04878048780487804,
+      "hard": true,
+      "june_em": 0.3170731707317073,
+      "june_k": 13,
+      "n": 41,
+      "r0_em": 0.2682926829268293,
+      "r0_k": 11,
+      "task": "benchson_create_schemas"
+    },
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 0.9285714285714286,
+      "june_k": 13,
+      "n": 14,
+      "r0_em": 0.9285714285714286,
+      "r0_k": 13,
+      "task": "benchson_fix_Github_easy"
+    },
+    {
+      "diff": -0.08333333333333337,
+      "hard": true,
+      "june_em": 0.7083333333333334,
+      "june_k": 34,
+      "n": 48,
+      "r0_em": 0.625,
+      "r0_k": 30,
+      "task": "benchson_fix_Github_hard"
+    },
+    {
+      "diff": 0.0,
+      "hard": true,
+      "june_em": 0.8571428571428571,
+      "june_k": 24,
+      "n": 28,
+      "r0_em": 0.8571428571428571,
+      "r0_k": 24,
+      "task": "benchson_fix_Github_medium"
+    },
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 0.9333333333333333,
+      "june_k": 14,
+      "n": 15,
+      "r0_em": 0.9333333333333333,
+      "r0_k": 14,
+      "task": "benchson_fix_Glaiveai2K"
+    },
+    {
+      "diff": -0.12,
+      "hard": false,
+      "june_em": 0.88,
+      "june_k": 22,
+      "n": 25,
+      "r0_em": 0.76,
+      "r0_k": 19,
+      "task": "benchson_fix_Kubernetes"
+    },
+    {
+      "diff": -0.125,
+      "hard": false,
+      "june_em": 0.875,
+      "june_k": 7,
+      "n": 8,
+      "r0_em": 0.75,
+      "r0_k": 6,
+      "task": "benchson_fix_Snowplow"
+    },
+    {
+      "diff": 0.0,
+      "hard": true,
+      "june_em": 0.75,
+      "june_k": 9,
+      "n": 12,
+      "r0_em": 0.75,
+      "r0_k": 9,
+      "task": "benchson_fix_schemas"
+    },
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 0.9285714285714286,
+      "june_k": 13,
+      "n": 14,
+      "r0_em": 0.9285714285714286,
+      "r0_k": 13,
+      "task": "benchson_modify_Github_easy"
+    },
+    {
+      "diff": -0.04255319148936165,
+      "hard": true,
+      "june_em": 0.8936170212765957,
+      "june_k": 42,
+      "n": 47,
+      "r0_em": 0.851063829787234,
+      "r0_k": 40,
+      "task": "benchson_modify_Github_hard"
+    },
+    {
+      "diff": 0.03571428571428581,
+      "hard": true,
+      "june_em": 0.8571428571428571,
+      "june_k": 24,
+      "n": 28,
+      "r0_em": 0.8928571428571429,
+      "r0_k": 25,
+      "task": "benchson_modify_Github_medium"
+    },
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 1.0,
+      "june_k": 15,
+      "n": 15,
+      "r0_em": 1.0,
+      "r0_k": 15,
+      "task": "benchson_modify_Glaiveai2K"
+    },
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 0.9166666666666666,
+      "june_k": 33,
+      "n": 36,
+      "r0_em": 0.9166666666666666,
+      "r0_k": 33,
+      "task": "benchson_modify_Kubernetes"
+    },
+    {
+      "diff": 0.0,
+      "hard": false,
+      "june_em": 1.0,
+      "june_k": 7,
+      "n": 7,
+      "r0_em": 1.0,
+      "r0_k": 7,
+      "task": "benchson_modify_Snowplow"
+    },
+    {
+      "diff": 0.0,
+      "hard": true,
+      "june_em": 0.6666666666666666,
+      "june_k": 2,
+      "n": 3,
+      "r0_em": 0.6666666666666666,
+      "r0_k": 2,
+      "task": "benchson_modify_schemas"
+    }
+  ]
+}

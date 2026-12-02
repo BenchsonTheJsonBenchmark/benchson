@@ -1,0 +1,29 @@
+{
+  "init_seed": null,
+  "protocol": "corrected",
+  "train_lora_args": [
+    "--data_path",
+    "/home/elhayanb/ibm-benchson/r0_smoke/r0_inputs_v2/r0_train_3000.jsonl",
+    "--output_dir",
+    "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output",
+    "--model_name",
+    "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e"
+  ],
+  "train_script": "/home/elhayanb/ibm-benchson/r0_smoke/original_training/scripts/train_lora.py",
+  "train_script_sha256": "da2fb654291706e590a86e7074350b412cc19b442dfd13b0e728858a31845154",
+  "trainer_class": "r0_trainer:R0Trainer",
+  "versions": {
+    "peft": "0.19.1",
+    "python": "3.13.18",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.9.0"
+  },
+  "zero_target_counters": [
+    {
+      "eval_batches_total": 114,
+      "eval_batches_without_targets": 0,
+      "train_microbatches_without_targets": 391,
+      "train_zero_count_substitutions": 0
+    }
+  ]
+}

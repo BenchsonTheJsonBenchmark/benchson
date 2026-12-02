@@ -1,0 +1,145 @@
+{
+  "all21_rowweighted": 0.7488888888888889,
+  "all_rows": 450,
+  "hard_rows": 260,
+  "hard_rowweighted_family": {
+    "create": 0.4148936170212766,
+    "fix": 0.7159090909090909,
+    "modify": 0.8589743589743589
+  },
+  "hard_rowweighted_overall": 0.65,
+  "hard_unweighted_family": {
+    "create": 0.46417836905641785,
+    "fix": 0.7440476190476191,
+    "modify": 0.8035292131036812
+  },
+  "hard_unweighted_mean": 0.6705850670692394,
+  "per_task": {
+    "benchson_create_Github_easy": {
+      "k": 13,
+      "n": 14,
+      "p": 0.9285714285714286,
+      "stderr": 0.07142857142857144
+    },
+    "benchson_create_Github_hard": {
+      "k": 14,
+      "n": 33,
+      "p": 0.42424242424242425,
+      "stderr": 0.08736789844447572
+    },
+    "benchson_create_Github_medium": {
+      "k": 14,
+      "n": 20,
+      "p": 0.7,
+      "stderr": 0.10513149660756936
+    },
+    "benchson_create_Glaiveai2K": {
+      "k": 13,
+      "n": 13,
+      "p": 1.0,
+      "stderr": 0.0
+    },
+    "benchson_create_Kubernetes": {
+      "k": 17,
+      "n": 23,
+      "p": 0.7391304347826086,
+      "stderr": 0.09361833424764437
+    },
+    "benchson_create_Snowplow": {
+      "k": 5,
+      "n": 6,
+      "p": 0.8333333333333334,
+      "stderr": 0.16666666666666669
+    },
+    "benchson_create_schemas": {
+      "k": 11,
+      "n": 41,
+      "p": 0.2682926829268293,
+      "stderr": 0.07005564203095158
+    },
+    "benchson_fix_Github_easy": {
+      "k": 13,
+      "n": 14,
+      "p": 0.9285714285714286,
+      "stderr": 0.07142857142857144
+    },
+    "benchson_fix_Github_hard": {
+      "k": 30,
+      "n": 48,
+      "p": 0.625,
+      "stderr": 0.07061658535825402
+    },
+    "benchson_fix_Github_medium": {
+      "k": 24,
+      "n": 28,
+      "p": 0.8571428571428571,
+      "stderr": 0.06734350297014738
+    },
+    "benchson_fix_Glaiveai2K": {
+      "k": 14,
+      "n": 15,
+      "p": 0.9333333333333333,
+      "stderr": 0.06666666666666665
+    },
+    "benchson_fix_Kubernetes": {
+      "k": 19,
+      "n": 25,
+      "p": 0.76,
+      "stderr": 0.08717797887081347
+    },
+    "benchson_fix_Snowplow": {
+      "k": 6,
+      "n": 8,
+      "p": 0.75,
+      "stderr": 0.16366341767699427
+    },
+    "benchson_fix_schemas": {
+      "k": 9,
+      "n": 12,
+      "p": 0.75,
+      "stderr": 0.1305582419667734
+    },
+    "benchson_modify_Github_easy": {
+      "k": 13,
+      "n": 14,
+      "p": 0.9285714285714286,
+      "stderr": 0.07142857142857144
+    },
+    "benchson_modify_Github_hard": {
+      "k": 40,
+      "n": 47,
+      "p": 0.851063829787234,
+      "stderr": 0.05249310253140095
+    },
+    "benchson_modify_Github_medium": {
+      "k": 25,
+      "n": 28,
+      "p": 0.8928571428571429,
+      "stderr": 0.05952380952380952
+    },
+    "benchson_modify_Glaiveai2K": {
+      "k": 15,
+      "n": 15,
+      "p": 1.0,
+      "stderr": 0.0
+    },
+    "benchson_modify_Kubernetes": {
+      "k": 33,
+      "n": 36,
+      "p": 0.9166666666666666,
+      "stderr": 0.04671765921511567
+    },
+    "benchson_modify_Snowplow": {
+      "k": 7,
+      "n": 7,
+      "p": 1.0,
+      "stderr": 0.0
+    },
+    "benchson_modify_schemas": {
+      "k": 2,
+      "n": 3,
+      "p": 0.6666666666666666,
+      "stderr": 0.33333333333333337
+    }
+  }
+}

@@ -1,0 +1,712 @@
+{
+  "adapter_sha256_before": {
+    "README.md": "4dd2849a3d59be1b723c9e0e178f82eb3d72d11390ca4347eac3200dcf29f238",
+    "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+    "adapter_model.safetensors": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e",
+    "chat_template.jinja": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+    "tokenizer.json": "161380d0f9dbd9397e1554d2a3160038c0f52b546235932531fa22ad5a0020a8",
+    "tokenizer_config.json": "1eb8b4acb455eaa07e06907c517073c8a783d5b00eedd6c30f180573d94f0490",
+    "training_args.bin": "a4d33aef63de3bf245ba8bed79c1998552b5fedbae352a0e3b8f75c68194fe1e"
+  },
+  "cmd": [
+    "/home/elhayanb/.venvs/benchson-eval/bin/python",
+    "-m",
+    "lm_eval",
+    "--model",
+    "hf",
+    "--model_args",
+    "pretrained=ibm-granite/granite-4.1-3b,revision=c0650403e44e78ec0262dab1c90914c65b196c4e,peft=/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output",
+    "--tasks",
+    "benchson_tiers",
+    "--include_path",
+    "/home/elhayanb/ibm-benchson/eval_runs/eval-r0-25042347-r0/prep/tasks",
+    "--apply_chat_template",
+    "--log_samples",
+    "--output_path",
+    "/home/elhayanb/ibm-benchson/eval_runs/eval-r0-25042347-r0/lm_eval_out",
+    "--batch_size",
+    "8",
+    "--device",
+    "cuda:0"
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "HF_DATASETS_OFFLINE": "1",
+    "HF_HOME": null,
+    "HF_HUB_OFFLINE": "1"
+  },
+  "model_provenance": {
+    "files": {
+      "chat_template.jinja": {
+        "blob": "903cac6443fe2b41f95d4418da168b6e4129c073",
+        "size": 6099
+      },
+      "config.json": {
+        "blob": "89b7e1c376451ee194ed75ba2683a8d08e824540",
+        "size": 801
+      },
+      "model-00001-of-00002.safetensors": {
+        "blob": "c94bda2ffe299b14e5c6eb527641bad6a9367d767cf7ca62a3adc1c56ec4111d",
+        "size": 4991538344
+      },
+      "model-00002-of-00002.safetensors": {
+        "blob": "22e62eff3fe40da7f59c9688ba198599620a02b1277f59ea9ae3069a17afadf4",
+        "size": 1814176448
+      },
+      "model.safetensors.index.json": {
+        "blob": "ee09c9989261737ee8343f553f5df78589ba7700",
+        "size": 29871
+      },
+      "special_tokens_map.json": {
+        "blob": "3f67e7c50d57b16925f4f15469a774e7bf439047",
+        "size": 579
+      },
+      "tokenizer.json": {
+        "blob": "d7e1714703eb97dcef3435aa50eb1de1cf241d62",
+        "size": 7153421
+      },
+      "tokenizer_config.json": {
+        "blob": "7a6b382740c0c6587ae8af40aeb4b40f8fb8c431",
+        "size": 17659
+      }
+    },
+    "problems": [],
+    "refs_main": null,
+    "snapshot_dir": "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e"
+  },
+  "pin_revision": true,
+  "prepare_facts": {
+    "adapter_sha256": {
+      "README.md": "4dd2849a3d59be1b723c9e0e178f82eb3d72d11390ca4347eac3200dcf29f238",
+      "adapter_config.json": "cab2c81faf25be9058ae8d61df3d699c48a0aced82d3fcfe09c71effc22d6151",
+      "adapter_model.safetensors": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e",
+      "chat_template.jinja": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+      "tokenizer.json": "161380d0f9dbd9397e1554d2a3160038c0f52b546235932531fa22ad5a0020a8",
+      "tokenizer_config.json": "1eb8b4acb455eaa07e06907c517073c8a783d5b00eedd6c30f180573d94f0490",
+      "training_args.bin": "a4d33aef63de3bf245ba8bed79c1998552b5fedbae352a0e3b8f75c68194fe1e"
+    },
+    "baseline_alora": {
+      "all21_rowweighted": 0.7288888888888889,
+      "all_rows": 450,
+      "hard_rows": 260,
+      "hard_rowweighted_family": {
+        "create": 0.35106382978723405,
+        "fix": 0.7159090909090909,
+        "modify": 0.8461538461538461
+      },
+      "hard_rowweighted_overall": 0.6230769230769231,
+      "hard_unweighted_family": {
+        "create": 0.40094850948509486,
+        "fix": 0.7232142857142857,
+        "modify": 0.7916244511989192
+      },
+      "hard_unweighted_mean": 0.6385957487994333,
+      "per_task": {
+        "benchson_create_Github_easy": {
+          "k": 12,
+          "n": 14,
+          "p": 0.8571428571428571,
+          "stderr": 0.09705231721239392
+        },
+        "benchson_create_Github_hard": {
+          "k": 11,
+          "n": 33,
+          "p": 0.3333333333333333,
+          "stderr": 0.08333333333333333
+        },
+        "benchson_create_Github_medium": {
+          "k": 13,
+          "n": 20,
+          "p": 0.65,
+          "stderr": 0.1094243309804831
+        },
+        "benchson_create_Glaiveai2K": {
+          "k": 13,
+          "n": 13,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_create_Kubernetes": {
+          "k": 18,
+          "n": 23,
+          "p": 0.782608695652174,
+          "stderr": 0.0879391124952055
+        },
+        "benchson_create_Snowplow": {
+          "k": 3,
+          "n": 6,
+          "p": 0.5,
+          "stderr": 0.22360679774997896
+        },
+        "benchson_create_schemas": {
+          "k": 9,
+          "n": 41,
+          "p": 0.21951219512195122,
+          "stderr": 0.06544589202438408
+        },
+        "benchson_fix_Github_easy": {
+          "k": 13,
+          "n": 14,
+          "p": 0.9285714285714286,
+          "stderr": 0.07142857142857144
+        },
+        "benchson_fix_Github_hard": {
+          "k": 31,
+          "n": 48,
+          "p": 0.6458333333333334,
+          "stderr": 0.06976139255528774
+        },
+        "benchson_fix_Github_medium": {
+          "k": 24,
+          "n": 28,
+          "p": 0.8571428571428571,
+          "stderr": 0.06734350297014738
+        },
+        "benchson_fix_Glaiveai2K": {
+          "k": 14,
+          "n": 15,
+          "p": 0.9333333333333333,
+          "stderr": 0.06666666666666665
+        },
+        "benchson_fix_Kubernetes": {
+          "k": 22,
+          "n": 25,
+          "p": 0.88,
+          "stderr": 0.066332495807108
+        },
+        "benchson_fix_Snowplow": {
+          "k": 7,
+          "n": 8,
+          "p": 0.875,
+          "stderr": 0.125
+        },
+        "benchson_fix_schemas": {
+          "k": 8,
+          "n": 12,
+          "p": 0.6666666666666666,
+          "stderr": 0.1421338109037403
+        },
+        "benchson_modify_Github_easy": {
+          "k": 12,
+          "n": 14,
+          "p": 0.8571428571428571,
+          "stderr": 0.09705231721239392
+        },
+        "benchson_modify_Github_hard": {
+          "k": 40,
+          "n": 47,
+          "p": 0.851063829787234,
+          "stderr": 0.05249310253140095
+        },
+        "benchson_modify_Github_medium": {
+          "k": 24,
+          "n": 28,
+          "p": 0.8571428571428571,
+          "stderr": 0.06734350297014738
+        },
+        "benchson_modify_Glaiveai2K": {
+          "k": 15,
+          "n": 15,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_modify_Kubernetes": {
+          "k": 31,
+          "n": 36,
+          "p": 0.8611111111111112,
+          "stderr": 0.058456031201016806
+        },
+        "benchson_modify_Snowplow": {
+          "k": 6,
+          "n": 7,
+          "p": 0.8571428571428571,
+          "stderr": 0.14285714285714285
+        },
+        "benchson_modify_schemas": {
+          "k": 2,
+          "n": 3,
+          "p": 0.6666666666666666,
+          "stderr": 0.33333333333333337
+        }
+      }
+    },
+    "baseline_base": {
+      "all21_rowweighted": 0.6377777777777778,
+      "all_rows": 450,
+      "hard_rows": 260,
+      "hard_rowweighted_family": {
+        "create": 0.2872340425531915,
+        "fix": 0.6704545454545454,
+        "modify": 0.6410256410256411
+      },
+      "hard_rowweighted_overall": 0.5230769230769231,
+      "hard_unweighted_family": {
+        "create": 0.32721113574772115,
+        "fix": 0.6488095238095238,
+        "modify": 0.6588990206011482
+      },
+      "hard_unweighted_mean": 0.5449732267194644,
+      "per_task": {
+        "benchson_create_Github_easy": {
+          "k": 9,
+          "n": 14,
+          "p": 0.6428571428571429,
+          "stderr": 0.13289435848843764
+        },
+        "benchson_create_Github_hard": {
+          "k": 7,
+          "n": 33,
+          "p": 0.21212121212121213,
+          "stderr": 0.07226812131946558
+        },
+        "benchson_create_Github_medium": {
+          "k": 11,
+          "n": 20,
+          "p": 0.55,
+          "stderr": 0.11413288653790232
+        },
+        "benchson_create_Glaiveai2K": {
+          "k": 13,
+          "n": 13,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_create_Kubernetes": {
+          "k": 15,
+          "n": 23,
+          "p": 0.6521739130434783,
+          "stderr": 0.10154334054280735
+        },
+        "benchson_create_Snowplow": {
+          "k": 3,
+          "n": 6,
+          "p": 0.5,
+          "stderr": 0.22360679774997896
+        },
+        "benchson_create_schemas": {
+          "k": 9,
+          "n": 41,
+          "p": 0.21951219512195122,
+          "stderr": 0.06544589202438408
+        },
+        "benchson_fix_Github_easy": {
+          "k": 13,
+          "n": 14,
+          "p": 0.9285714285714286,
+          "stderr": 0.07142857142857144
+        },
+        "benchson_fix_Github_hard": {
+          "k": 30,
+          "n": 48,
+          "p": 0.625,
+          "stderr": 0.07061658535825402
+        },
+        "benchson_fix_Github_medium": {
+          "k": 23,
+          "n": 28,
+          "p": 0.8214285714285714,
+          "stderr": 0.07370704611510599
+        },
+        "benchson_fix_Glaiveai2K": {
+          "k": 14,
+          "n": 15,
+          "p": 0.9333333333333333,
+          "stderr": 0.06666666666666665
+        },
+        "benchson_fix_Kubernetes": {
+          "k": 21,
+          "n": 25,
+          "p": 0.84,
+          "stderr": 0.07483314773547882
+        },
+        "benchson_fix_Snowplow": {
+          "k": 6,
+          "n": 8,
+          "p": 0.75,
+          "stderr": 0.16366341767699427
+        },
+        "benchson_fix_schemas": {
+          "k": 6,
+          "n": 12,
+          "p": 0.5,
+          "stderr": 0.15075567228888181
+        },
+        "benchson_modify_Github_easy": {
+          "k": 10,
+          "n": 14,
+          "p": 0.7142857142857143,
+          "stderr": 0.12529400275814703
+        },
+        "benchson_modify_Github_hard": {
+          "k": 28,
+          "n": 47,
+          "p": 0.5957446808510638,
+          "stderr": 0.07235674844413013
+        },
+        "benchson_modify_Github_medium": {
+          "k": 20,
+          "n": 28,
+          "p": 0.7142857142857143,
+          "stderr": 0.08694008849288351
+        },
+        "benchson_modify_Glaiveai2K": {
+          "k": 11,
+          "n": 15,
+          "p": 0.7333333333333333,
+          "stderr": 0.11818736805705576
+        },
+        "benchson_modify_Kubernetes": {
+          "k": 30,
+          "n": 36,
+          "p": 0.8333333333333334,
+          "stderr": 0.0629940788348712
+        },
+        "benchson_modify_Snowplow": {
+          "k": 6,
+          "n": 7,
+          "p": 0.8571428571428571,
+          "stderr": 0.14285714285714285
+        },
+        "benchson_modify_schemas": {
+          "k": 2,
+          "n": 3,
+          "p": 0.6666666666666666,
+          "stderr": 0.33333333333333337
+        }
+      }
+    },
+    "baseline_v2": {
+      "all21_rowweighted": 0.7711111111111111,
+      "all_rows": 450,
+      "hard_rows": 260,
+      "hard_rowweighted_family": {
+        "create": 0.43617021276595747,
+        "fix": 0.7613636363636364,
+        "modify": 0.8717948717948718
+      },
+      "hard_rowweighted_overall": 0.676923076923077,
+      "hard_unweighted_family": {
+        "create": 0.4738728750923873,
+        "fix": 0.7718253968253969,
+        "modify": 0.8058088483620397
+      },
+      "hard_unweighted_mean": 0.6838357067599413,
+      "per_task": {
+        "benchson_create_Github_easy": {
+          "k": 13,
+          "n": 14,
+          "p": 0.9285714285714286,
+          "stderr": 0.07142857142857144
+        },
+        "benchson_create_Github_hard": {
+          "k": 15,
+          "n": 33,
+          "p": 0.45454545454545453,
+          "stderr": 0.08802234877744129
+        },
+        "benchson_create_Github_medium": {
+          "k": 13,
+          "n": 20,
+          "p": 0.65,
+          "stderr": 0.1094243309804831
+        },
+        "benchson_create_Glaiveai2K": {
+          "k": 13,
+          "n": 13,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_create_Kubernetes": {
+          "k": 16,
+          "n": 23,
+          "p": 0.6956521739130435,
+          "stderr": 0.09810018692482893
+        },
+        "benchson_create_Snowplow": {
+          "k": 5,
+          "n": 6,
+          "p": 0.8333333333333334,
+          "stderr": 0.16666666666666669
+        },
+        "benchson_create_schemas": {
+          "k": 13,
+          "n": 41,
+          "p": 0.3170731707317073,
+          "stderr": 0.07357611282438223
+        },
+        "benchson_fix_Github_easy": {
+          "k": 13,
+          "n": 14,
+          "p": 0.9285714285714286,
+          "stderr": 0.07142857142857144
+        },
+        "benchson_fix_Github_hard": {
+          "k": 34,
+          "n": 48,
+          "p": 0.7083333333333334,
+          "stderr": 0.06629996666059658
+        },
+        "benchson_fix_Github_medium": {
+          "k": 24,
+          "n": 28,
+          "p": 0.8571428571428571,
+          "stderr": 0.06734350297014738
+        },
+        "benchson_fix_Glaiveai2K": {
+          "k": 14,
+          "n": 15,
+          "p": 0.9333333333333333,
+          "stderr": 0.06666666666666665
+        },
+        "benchson_fix_Kubernetes": {
+          "k": 22,
+          "n": 25,
+          "p": 0.88,
+          "stderr": 0.066332495807108
+        },
+        "benchson_fix_Snowplow": {
+          "k": 7,
+          "n": 8,
+          "p": 0.875,
+          "stderr": 0.125
+        },
+        "benchson_fix_schemas": {
+          "k": 9,
+          "n": 12,
+          "p": 0.75,
+          "stderr": 0.1305582419667734
+        },
+        "benchson_modify_Github_easy": {
+          "k": 13,
+          "n": 14,
+          "p": 0.9285714285714286,
+          "stderr": 0.07142857142857144
+        },
+        "benchson_modify_Github_hard": {
+          "k": 42,
+          "n": 47,
+          "p": 0.8936170212765957,
+          "stderr": 0.045460360315654445
+        },
+        "benchson_modify_Github_medium": {
+          "k": 24,
+          "n": 28,
+          "p": 0.8571428571428571,
+          "stderr": 0.06734350297014738
+        },
+        "benchson_modify_Glaiveai2K": {
+          "k": 15,
+          "n": 15,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_modify_Kubernetes": {
+          "k": 33,
+          "n": 36,
+          "p": 0.9166666666666666,
+          "stderr": 0.04671765921511567
+        },
+        "benchson_modify_Snowplow": {
+          "k": 7,
+          "n": 7,
+          "p": 1.0,
+          "stderr": 0.0
+        },
+        "benchson_modify_schemas": {
+          "k": 2,
+          "n": 3,
+          "p": 0.6666666666666666,
+          "stderr": 0.33333333333333337
+        }
+      }
+    },
+    "derived_files": {
+      "benchson.yaml": {
+        "derived_sha256": "aefa5394b2d0a97595a6cb9998c442d029a783d078604d9c23ce551bbb054e0a",
+        "patched": false,
+        "source_sha256": "aefa5394b2d0a97595a6cb9998c442d029a783d078604d9c23ce551bbb054e0a"
+      },
+      "benchson_create.yaml": {
+        "derived_sha256": "71da29c9e227bfb77d173979f7b6927ebf54aa6777c349fab97dddf6aab152e7",
+        "patched": true,
+        "source_sha256": "be9db43d1552e9a1dbfcf4078e030d2f87bf466de742ee641e949dad891026df"
+      },
+      "benchson_fix.yaml": {
+        "derived_sha256": "30fd41aea648ba56b8fc2d09f9682131143d93148f5a1aa258eae4fb7abdea1f",
+        "patched": true,
+        "source_sha256": "80cecf57ead895d87df9bd8e974a46d7ab9601624522215a584b761ef43bdbcd"
+      },
+      "benchson_hard.yaml": {
+        "derived_sha256": "05c87404d3bee4183c32d0282f5a7502e6032368f270e6cd432ea038d5fd272a",
+        "patched": false,
+        "source_sha256": "05c87404d3bee4183c32d0282f5a7502e6032368f270e6cd432ea038d5fd272a"
+      },
+      "benchson_modify.yaml": {
+        "derived_sha256": "7e703f520e6f5aed7c8bf8e89898360743e3f62543784bb182d80d62d11223b2",
+        "patched": true,
+        "source_sha256": "af41f6ddd4e1aa780d7c34695d57c3cb12bf9029b31e6e895157f6c892f02df8"
+      },
+      "benchson_tiers.yaml": {
+        "derived_sha256": "39a9c10f410c0d6307cb13df01bdba34868b9e821c66ce7a72463d2775000309",
+        "patched": false,
+        "source_sha256": "39a9c10f410c0d6307cb13df01bdba34868b9e821c66ce7a72463d2775000309"
+      },
+      "tiers/benchson_create_Github_easy.yaml": {
+        "derived_sha256": "cb6f71a291b2b32812843a2476bdafac3236f2f4896559ab51fde9c77a32ae70",
+        "patched": false,
+        "source_sha256": "cb6f71a291b2b32812843a2476bdafac3236f2f4896559ab51fde9c77a32ae70"
+      },
+      "tiers/benchson_create_Github_hard.yaml": {
+        "derived_sha256": "97a6f71eb0802db5bc56844e7109f3c36f367fe2f5bcb6c15382ac26a65c27d5",
+        "patched": false,
+        "source_sha256": "97a6f71eb0802db5bc56844e7109f3c36f367fe2f5bcb6c15382ac26a65c27d5"
+      },
+      "tiers/benchson_create_Github_medium.yaml": {
+        "derived_sha256": "f338430b450085efed93fcb380da191bf5996ce320fd5ec3b617188dccc8e1d2",
+        "patched": false,
+        "source_sha256": "f338430b450085efed93fcb380da191bf5996ce320fd5ec3b617188dccc8e1d2"
+      },
+      "tiers/benchson_create_Glaiveai2K.yaml": {
+        "derived_sha256": "fc41c84533e85b913a55c55025750809adc2d158d07b1ad6028ab2f1110a5927",
+        "patched": false,
+        "source_sha256": "fc41c84533e85b913a55c55025750809adc2d158d07b1ad6028ab2f1110a5927"
+      },
+      "tiers/benchson_create_Kubernetes.yaml": {
+        "derived_sha256": "49be72271a1778eece59f982c96f2449b83fabdbb5b4d23780961dd53ce641c6",
+        "patched": false,
+        "source_sha256": "49be72271a1778eece59f982c96f2449b83fabdbb5b4d23780961dd53ce641c6"
+      },
+      "tiers/benchson_create_Snowplow.yaml": {
+        "derived_sha256": "fca888b39995552d1be057d03723bffee001d80bd52caba4d221d3513fd29816",
+        "patched": false,
+        "source_sha256": "fca888b39995552d1be057d03723bffee001d80bd52caba4d221d3513fd29816"
+      },
+      "tiers/benchson_create_schemas.yaml": {
+        "derived_sha256": "db53da2d1be78e59baf08a7443194302713ee22cbefd7162ac1d1e10f1e95020",
+        "patched": false,
+        "source_sha256": "db53da2d1be78e59baf08a7443194302713ee22cbefd7162ac1d1e10f1e95020"
+      },
+      "tiers/benchson_fix_Github_easy.yaml": {
+        "derived_sha256": "54aee4ec33d6e73380d3dcb46ce8a3651908ad9a172d127b9093bdc0d0d960c5",
+        "patched": false,
+        "source_sha256": "54aee4ec33d6e73380d3dcb46ce8a3651908ad9a172d127b9093bdc0d0d960c5"
+      },
+      "tiers/benchson_fix_Github_hard.yaml": {
+        "derived_sha256": "d5db018a8e3a6cb7be1b352ec76002b064aea94e4a6c653a63148bc042ac7bc1",
+        "patched": false,
+        "source_sha256": "d5db018a8e3a6cb7be1b352ec76002b064aea94e4a6c653a63148bc042ac7bc1"
+      },
+      "tiers/benchson_fix_Github_medium.yaml": {
+        "derived_sha256": "ed2226f5398171e6b3430d83e6dba25b522b9ccf209e6b47acb5a9c4f0df3853",
+        "patched": false,
+        "source_sha256": "ed2226f5398171e6b3430d83e6dba25b522b9ccf209e6b47acb5a9c4f0df3853"
+      },
+      "tiers/benchson_fix_Glaiveai2K.yaml": {
+        "derived_sha256": "c33d419e0b75b1b56fd09128129792cd53099a2757c80defc95e0de6eb154458",
+        "patched": false,
+        "source_sha256": "c33d419e0b75b1b56fd09128129792cd53099a2757c80defc95e0de6eb154458"
+      },
+      "tiers/benchson_fix_Kubernetes.yaml": {
+        "derived_sha256": "0a3582fe76bdfa5985c7e1e505ff41ff886311ce39ac8be6668d1be25d5bea9d",
+        "patched": false,
+        "source_sha256": "0a3582fe76bdfa5985c7e1e505ff41ff886311ce39ac8be6668d1be25d5bea9d"
+      },
+      "tiers/benchson_fix_Snowplow.yaml": {
+        "derived_sha256": "2a627d84c64d8c53a8c65a1a198072c8e84aef1732e5a77e0531ac1760338752",
+        "patched": false,
+        "source_sha256": "2a627d84c64d8c53a8c65a1a198072c8e84aef1732e5a77e0531ac1760338752"
+      },
+      "tiers/benchson_fix_schemas.yaml": {
+        "derived_sha256": "a5b2ff9c68863dbb471f3a1b19f4ebb632c67b4226a20f34c79e95b9b46f6cf4",
+        "patched": false,
+        "source_sha256": "a5b2ff9c68863dbb471f3a1b19f4ebb632c67b4226a20f34c79e95b9b46f6cf4"
+      },
+      "tiers/benchson_modify_Github_easy.yaml": {
+        "derived_sha256": "46533ad3dc4f8ae446e08aae37509cc46ee1f439be839f957bfe3b71d96018ae",
+        "patched": false,
+        "source_sha256": "46533ad3dc4f8ae446e08aae37509cc46ee1f439be839f957bfe3b71d96018ae"
+      },
+      "tiers/benchson_modify_Github_hard.yaml": {
+        "derived_sha256": "fc9bd282b83d5a47f7ee7c0d4d550f04bc9a9177a99b2f913987c677e4bfa033",
+        "patched": false,
+        "source_sha256": "fc9bd282b83d5a47f7ee7c0d4d550f04bc9a9177a99b2f913987c677e4bfa033"
+      },
+      "tiers/benchson_modify_Github_medium.yaml": {
+        "derived_sha256": "501360629759041bf99f091d27bc2423edfaacaa0aa01963802574886fe7d508",
+        "patched": false,
+        "source_sha256": "501360629759041bf99f091d27bc2423edfaacaa0aa01963802574886fe7d508"
+      },
+      "tiers/benchson_modify_Glaiveai2K.yaml": {
+        "derived_sha256": "1ffb7a53a8860ef57047806260723e350b87a7bef5a0f83eee764985185cc79b",
+        "patched": false,
+        "source_sha256": "1ffb7a53a8860ef57047806260723e350b87a7bef5a0f83eee764985185cc79b"
+      },
+      "tiers/benchson_modify_Kubernetes.yaml": {
+        "derived_sha256": "8135cf53f3ed2b247987dbcfc54a126c3c2dbe37ae4dfaa3ac5b6e9bb46adb64",
+        "patched": false,
+        "source_sha256": "8135cf53f3ed2b247987dbcfc54a126c3c2dbe37ae4dfaa3ac5b6e9bb46adb64"
+      },
+      "tiers/benchson_modify_Snowplow.yaml": {
+        "derived_sha256": "26295933745e81388f14858c335105b7bcc232d21fd2171f9bcd8fce11222208",
+        "patched": false,
+        "source_sha256": "26295933745e81388f14858c335105b7bcc232d21fd2171f9bcd8fce11222208"
+      },
+      "tiers/benchson_modify_schemas.yaml": {
+        "derived_sha256": "9d8c5d611288764ebf8e31f8eb7253169f50c49e1a2024cbd0a2300df9c24682",
+        "patched": false,
+        "source_sha256": "9d8c5d611288764ebf8e31f8eb7253169f50c49e1a2024cbd0a2300df9c24682"
+      },
+      "tiers/utils.py": {
+        "added_from": "utils.py",
+        "derived_sha256": "fd978e46518d184c88466565f574a250103590d4831b0a476febecd14417c9fe",
+        "patched": false,
+        "source_sha256": "fd978e46518d184c88466565f574a250103590d4831b0a476febecd14417c9fe"
+      },
+      "utils.py": {
+        "derived_sha256": "fd978e46518d184c88466565f574a250103590d4831b0a476febecd14417c9fe",
+        "patched": false,
+        "source_sha256": "fd978e46518d184c88466565f574a250103590d4831b0a476febecd14417c9fe"
+      }
+    },
+    "function_references": 30,
+    "hard_tasks": [
+      "benchson_create_Github_medium",
+      "benchson_create_Github_hard",
+      "benchson_create_schemas",
+      "benchson_fix_Github_medium",
+      "benchson_fix_Github_hard",
+      "benchson_fix_schemas",
+      "benchson_modify_Github_medium",
+      "benchson_modify_Github_hard",
+      "benchson_modify_schemas"
+    ],
+    "test_sha256": {
+      "create": "fd00290eec86a10495f93532770857511b87a9666253e210b612f6f87cd524dd",
+      "fix": "26cb2ce11fb653bbd255523e1dd00356a5a596f252abcf8d02e9724e1542af1b",
+      "modify": "a77be98191a72cef974647fc288082ac4d6c05152daf56cfde661ffaa2084b82"
+    },
+    "tier_sources": {
+      "Github_easy": [
+        "jsonschemabench"
+      ],
+      "Github_hard": [
+        "jsonschemabench"
+      ],
+      "Github_medium": [
+        "jsonschemabench"
+      ],
+      "Glaiveai2K": [
+        "jsonschemabench"
+      ],
+      "Kubernetes": [
+        "jsonschemabench"
+      ],
+      "Snowplow": [
+        "jsonschemabench"
+      ],
+      "schemas": [
+        "schemas"
+      ]
+    }
+  }
+}

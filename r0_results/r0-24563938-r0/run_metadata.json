@@ -1,0 +1,88 @@
+{
+  "data_sha256": "7f1e9a8cfff24ea75b14e42dca668ba35b1c5b66bee12fdd345091287472b945",
+  "deviations": [
+    "ZERO-TARGET LOSS CORRECTION (the only numerical change to the Trainer): a window / eval batch with no supervised target gives 0/0 = NaN in transformers 5.9.0; the corrected Trainer uses count 1 there (loss exactly 0) and excludes target-less eval batches from the eval mean. Identical to the plain Trainer whenever targets exist. The preflight predicts how often it can trigger in R0; with 0 predicted events R0 is numerically identical to the plain Trainer.",
+    "SOFTWARE STACK differs from June: torch 2.9.1+cu128 / transformers 5.9.0 / peft 0.19.1 / accelerate 1.16.0 on an RTX PRO 6000 (June: A100 80GB, torch 2.6.0; the training-time transformers version is not recorded, only the evaluation stack). Not a byte-for-byte reproduction of the software execution.",
+    "OPTIMIZER KERNEL: the library default is adamw_torch_fused on torch>=2.8 (BGU) and adamw_torch on torch 2.6 (June; the June log does not print the optimizer, this is inferred from the library default of that torch). R0 sets adamw_torch explicitly through r0_trainer.R0Trainer (original script untouched); the instantiated torch optimizer is read back and verified (non-fused AdamW).",
+    "LoRA INITIALISATION is unseeded in the original and is left unseeded; the shuffling seed is the Trainer default 42 (as in the original). Runs are therefore not bit-reproducible.",
+    "MODEL LOADING by local snapshot path (whose directory name is the pinned revision c0650403...) instead of the hub id; weights and tokenizer are the same revision.",
+    "ORIGINAL SCRIPT EDITS already present in the repo copy (documented in original_training/README.md): dataset id argument in the prepare script, warmup_ratio=0.05 -> warmup_steps=0.05 (same behaviour).",
+    "DATA PROPERTIES KEPT AS IN THE ORIGINAL: no shuffle (validation = last 300 rows = Modify only), 36% of rows exceed 2048 tokens (923 fully masked, 156 partially cut), and 16 rows share schema content with the Test set (11 in train, 5 in eval). No Test row itself is used."
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "HF_DATASETS_CACHE": "/home/elhayanb/ibm-benchson/r0_runs/.datasets_cache_r0-24563938-r0",
+    "HF_HOME": null,
+    "HF_HUB_DISABLE_PROGRESS_BARS": "1",
+    "HF_HUB_OFFLINE": "1",
+    "SLURM_JOB_ID": "24563938",
+    "SLURM_JOB_NODELIST": "ise-6000p-07",
+    "SLURM_RESTART_COUNT": null,
+    "TQDM_DISABLE": "1"
+  },
+  "gpu": {
+    "arch_list": [
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "bf16_supported": true,
+    "capability": [
+      12,
+      0
+    ],
+    "cuda_available": true,
+    "cuda_visible_devices": "0",
+    "device_count": 1,
+    "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "torch_cuda": "12.8",
+    "total_memory_bytes": 101973491712
+  },
+  "host": "ise-6000p-07.auth.ad.bgu.ac.il",
+  "lora_init_seeded": false,
+  "manifest_sha256": "9adafeb98a4d9da59e9150ad6304cd7284cec66302d71c38061763cf75ff85cc",
+  "original_train_lora_sha256": "da2fb654291706e590a86e7074350b412cc19b442dfd13b0e728858a31845154",
+  "python": "3.13.18 | packaged by Anaconda, Inc. | (main, Oct 27 2026, 00:57:03) [GCC 14.3.0]",
+  "run_id": "r0-24563938-r0",
+  "script_sha256": {
+    "analyze_tokens.py": "0ac712db2dd475ee0df7354116847e61f51d4bfd38a38f855016df4ded7b8611",
+    "r0_plan.py": "d8ce5950b135f0acf401aa8ffa741ce79fd7fad552c2ba7bf3b31c1a19e45690",
+    "r0_preflight.py": "71d56390c2659ed4cfa3f45121d95fd6c7379368e9dbd18183c64dcd5f3423f3",
+    "r0_trainer.py": "58f0c56ed0708a0dc471c1d9293adc9d0b545c915f0b7653b4d30785f2716f9f",
+    "run_r0.py": "efcd87f764c51475ced4d8e334025bbb9d921c738a4558ae4be81e7f4c027b50",
+    "run_train_lora.py": "783118fa4d956180a6fa3d113b7f673ac65ed47131a017c073a9aceeb15bee3b",
+    "smoke_plan.py": "53ee8b353bd19ff1a1ab647c1bc7242536a8599c7ad5cb9491a87f10d799ee1a",
+    "smoke_trainer.py": "a7d37b414848345eae7fadc1b26962b4ba2e124f1f762fde65083ff98712a71c",
+    "zero_safe_core.py": "f8c7c7e5448760c6a97e64ed1a34ef1ebc2ebe06bbd406535c3889a9cb286d8e",
+    "zero_safe_trainer.py": "da1806046f4a8d5ce092b4dac1cab02b5e69495430171eb4ba9ff21b6f35cb4e"
+  },
+  "snapshot": "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e",
+  "started_unix": 1795862031.684235,
+  "torch_initial_seed_at_start": 10034804243813940416,
+  "versions": {
+    "accelerate": "1.16.0",
+    "peft": "0.19.1",
+    "python": "3.13.18",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.9.0"
+  },
+  "wrapper_argv": [
+    "--protocol",
+    "corrected",
+    "--trainer-class",
+    "r0_trainer:R0Trainer",
+    "--report-json",
+    "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/wrapper_report.json",
+    "--",
+    "--data_path",
+    "/home/elhayanb/ibm-benchson/r0_smoke/r0_inputs_v2/r0_train_3000.jsonl",
+    "--output_dir",
+    "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output",
+    "--model_name",
+    "/home/elhayanb/.cache/huggingface/hub/models--ibm-granite--granite-4.1-3b/snapshots/c0650403e44e78ec0262dab1c90914c65b196c4e"
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "detail": "507 / 507",
+    "essential": true,
+    "name": "optimizer steps == 507 == global_step",
+    "ok": true
+  },
+  {
+    "detail": "4050",
+    "essential": true,
+    "name": "train micro-batches == 3 x 1350",
+    "ok": true
+  },
+  {
+    "detail": "[2700, 2700, 2700]",
+    "essential": true,
+    "name": "every epoch sees exactly the 2700 training rows (nothing skipped or filtered)",
+    "ok": true
+  },
+  {
+    "detail": "[231477, 231477, 231477] vs 231477",
+    "essential": true,
+    "name": "supervised tokens per epoch equal the independently tokenized total (data, masking, truncation identity)",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "essential": true,
+    "name": "all training losses finite",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "essential": true,
+    "name": "all gradients finite",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "essential": true,
+    "name": "LoRA weights finite after every step",
+    "ok": true
+  },
+  {
+    "detail": "{'train': 2700, 'eval': 300}",
+    "essential": true,
+    "name": "trainer datasets: 2700 train / 300 eval (original split)",
+    "ok": true
+  },
+  {
+    "detail": "31129600 / 3433966080",
+    "essential": true,
+    "name": "trainable / total parameters equal the June log",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "essential": true,
+    "name": "TrainingArguments equal the original (epochs 3)",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "essential": true,
+    "name": "optimizer family AdamW, no weight decay, clip 1.0, betas (0.9, 0.999)",
+    "ok": true
+  },
+  {
+    "detail": "missing optimizer_facts",
+    "essential": true,
+    "name": "effective optimizer object is the original non-fused torch AdamW (read from the instantiated optimizer)",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "essential": true,
+    "name": "LoRA configuration equals the original",
+    "ok": true
+  },
+  {
+    "detail": "['cuda:0']",
+    "essential": true,
+    "name": "single GPU, no offload",
+    "ok": true
+  },
+  {
+    "detail": "[0.006205560173839331, 0.0019664422143250704, 0.0019562887027859688]",
+    "essential": true,
+    "name": "3 evaluations, all eval_loss finite",
+    "ok": true
+  },
+  {
+    "detail": "[21452, 21452, 21452] vs 21452",
+    "essential": true,
+    "name": "supervised tokens in each evaluation equal the independently tokenized total",
+    "ok": true
+  },
+  {
+    "detail": "/home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output/checkpoint-507",
+    "essential": true,
+    "name": "best checkpoint recorded and final adapter files saved",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "essential": true,
+    "name": "peak GPU memory recorded",
+    "ok": true
+  },
+  {
+    "detail": "see observations",
+    "essential": false,
+    "name": "observed micro-batch order equals the predicted sampler order (3 epochs)",
+    "ok": true
+  },
+  {
+    "detail": "observed {'train_zero_count_substitutions': 0, 'train_microbatches_without_targets': 391, 'eval_batches_total': 114, 'eval_batches_without_targets': 0} predicted {'eval_batches_total': 114, 'eval_batches_without_targets': 0, 'train_microbatches_without_targets': 391, 'train_zero_count_substitutions': 0}",
+    "essential": false,
+    "name": "zero-target counters equal the prediction",
+    "ok": true
+  }
+]

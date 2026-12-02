@@ -1,0 +1,72 @@
+------------------------------------
+Sat 28 Nov 2026 12:33:51 IST
+SLURM_JOBID:		24563938
+SLURM_JOB_NODELIST:	ise-6000p-07
+SLURM_SCRATCH_DIR:	/scratch/elhayanb/24563938
+Allocated Resouces:	cpu - 8 / mem - 65536 MB / gpu - 1
+SLURM_GPU_INDEX:	6
+Running as elhayanb from 4th-year-proj account with normal QOS
+------------------------------------
+job 24563938 attempt 0 run r0-24563938-r0 on ise-6000p-07.auth.ad.bgu.ac.il at 2026-11-28T12:33:51+02:00
+CUDA_VISIBLE_DEVICES=0
+name, compute_cap, memory.total [MiB], driver_version
+NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 12.0, 97887 MiB, 595.91.07
+3.13.18 | packaged by Anaconda, Inc. | (main, Oct 27 2026, 00:57:03) [GCC 14.3.0]
+[run_train_lora] protocol=corrected init_seed=None versions={'python': '3.13.18', 'torch': '2.9.1+cu128', 'transformers': '5.9.0', 'peft': '0.19.1'}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+trainable params: 31,129,600 || all params: 3,433,966,080 || trainable%: 0.9065
+Training on 2700 samples, eval on 300
+Effective batch size: 16
+{'loss': '0.06344', 'grad_norm': '0.3909', 'learning_rate': '0.0001462', 'epoch': '0.1185'}
+{'loss': '0.03063', 'grad_norm': '0.2037', 'learning_rate': '0.0001996', 'epoch': '0.237'}
+{'loss': '0.02953', 'grad_norm': '0.2285', 'learning_rate': '0.0001977', 'epoch': '0.3556'}
+{'loss': '0.01949', 'grad_norm': '0.2729', 'learning_rate': '0.0001941', 'epoch': '0.4741'}
+{'loss': '0.02569', 'grad_norm': '0.1819', 'learning_rate': '0.0001888', 'epoch': '0.5926'}
+{'loss': '0.02145', 'grad_norm': '0.5731', 'learning_rate': '0.0001821', 'epoch': '0.7111'}
+{'loss': '0.02256', 'grad_norm': '0.2058', 'learning_rate': '0.000174', 'epoch': '0.8296'}
+{'loss': '0.02088', 'grad_norm': '0.2558', 'learning_rate': '0.0001646', 'epoch': '0.9481'}
+{'eval_loss': '0.006206', 'eval_runtime': '38.86', 'eval_samples_per_second': '7.721', 'eval_steps_per_second': '0.978', 'epoch': '1'}
+{'loss': '0.01244', 'grad_norm': '0.1235', 'learning_rate': '0.0001541', 'epoch': '1.065'}
+{'loss': '0.01237', 'grad_norm': '0.3185', 'learning_rate': '0.0001427', 'epoch': '1.184'}
+{'loss': '0.008146', 'grad_norm': '0.1818', 'learning_rate': '0.0001305', 'epoch': '1.302'}
+{'loss': '0.01301', 'grad_norm': '0.1962', 'learning_rate': '0.0001179', 'epoch': '1.421'}
+{'loss': '0.006455', 'grad_norm': '0.06051', 'learning_rate': '0.0001049', 'epoch': '1.539'}
+{'loss': '0.00893', 'grad_norm': '0.05956', 'learning_rate': '9.184e-05', 'epoch': '1.658'}
+{'loss': '0.0115', 'grad_norm': '0.08695', 'learning_rate': '7.893e-05', 'epoch': '1.776'}
+{'loss': '0.007346', 'grad_norm': '0.2169', 'learning_rate': '6.638e-05', 'epoch': '1.895'}
+{'eval_loss': '0.001966', 'eval_runtime': '38.87', 'eval_samples_per_second': '7.718', 'eval_steps_per_second': '0.978', 'epoch': '2'}
+{'loss': '0.005067', 'grad_norm': '0.09798', 'learning_rate': '5.44e-05', 'epoch': '2.012'}
+{'loss': '0.004261', 'grad_norm': '0.1458', 'learning_rate': '4.319e-05', 'epoch': '2.13'}
+{'loss': '0.001539', 'grad_norm': '0.1643', 'learning_rate': '3.296e-05', 'epoch': '2.249'}
+{'loss': '0.002277', 'grad_norm': '0.09042', 'learning_rate': '2.386e-05', 'epoch': '2.367'}
+{'loss': '0.002407', 'grad_norm': '0.05532', 'learning_rate': '1.607e-05', 'epoch': '2.486'}
+{'loss': '0.00259', 'grad_norm': '0.1652', 'learning_rate': '9.702e-06', 'epoch': '2.604'}
+{'loss': '0.001116', 'grad_norm': '0.116', 'learning_rate': '4.874e-06', 'epoch': '2.723'}
+{'loss': '0.001693', 'grad_norm': '0.03364', 'learning_rate': '1.668e-06', 'epoch': '2.841'}
+{'loss': '0.002261', 'grad_norm': '0.02958', 'learning_rate': '1.365e-07', 'epoch': '2.96'}
+{'eval_loss': '0.001956', 'eval_runtime': '38.84', 'eval_samples_per_second': '7.723', 'eval_steps_per_second': '0.978', 'epoch': '3'}
+{'train_runtime': '2129', 'train_samples_per_second': '3.805', 'train_steps_per_second': '0.238', 'train_loss': '0.01332', 'epoch': '3'}
+Adapter saved to /home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0/train_output
+[run_train_lora] zero-target counters: [{'train_zero_count_substitutions': 0, 'train_microbatches_without_targets': 391, 'eval_batches_total': 114, 'eval_batches_without_targets': 0}]
+PASS optimizer steps == 507 == global_step
+PASS train micro-batches == 3 x 1350
+PASS every epoch sees exactly the 2700 training rows (nothing skipped or filtered)
+PASS supervised tokens per epoch equal the independently tokenized total (data, masking, truncation identity)
+PASS all training losses finite
+PASS all gradients finite
+PASS LoRA weights finite after every step
+PASS trainer datasets: 2700 train / 300 eval (original split)
+PASS trainable / total parameters equal the June log
+PASS TrainingArguments equal the original (epochs 3)
+PASS optimizer family AdamW, no weight decay, clip 1.0, betas (0.9, 0.999)
+PASS effective optimizer object is the original non-fused torch AdamW (read from the instantiated optimizer)
+PASS LoRA configuration equals the original
+PASS single GPU, no offload
+PASS 3 evaluations, all eval_loss finite
+PASS supervised tokens in each evaluation equal the independently tokenized total
+PASS best checkpoint recorded and final adapter files saved
+PASS peak GPU memory recorded
+PASS observed micro-batch order equals the predicted sampler order (3 epochs)
+PASS zero-target counters equal the prediction
+R0 STATUS: COMPLETED (exit 0); run dir /home/elhayanb/ibm-benchson/r0_runs/r0-24563938-r0
+finished with exit code 0 at 2026-11-28T13:09:43+02:00
