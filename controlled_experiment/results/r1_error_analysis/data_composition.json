@@ -1,0 +1,556 @@
+{
+ "groups": {
+  "new_train": {
+   "create": {
+    "description_chars_mean": 788.03,
+    "hard_tier_share_pct": 61.4,
+    "n": 1276,
+    "schema_chars_mean": 2176.31,
+    "schema_chars_median": 1372,
+    "schema_depth_mean": 6.23,
+    "schema_properties_mean": 15.91,
+    "schema_with_composition_pct": 25.0,
+    "schema_with_ref_pct": 34.2,
+    "target_chars_mean": 427.34,
+    "target_chars_median": 293,
+    "tier_counts": {
+     "Github_easy": 111,
+     "Github_hard": 208,
+     "Github_medium": 202,
+     "Glaiveai2K": 156,
+     "Kubernetes": 184,
+     "Snowplow": 42,
+     "schemas": 373
+    },
+    "with_description_pct": 100.0,
+    "with_source_doc_pct": 0.0
+   },
+   "fix": {
+    "hard_tier_share_pct": 69.2,
+    "input_chars_mean": 559.42,
+    "n": 1220,
+    "schema_chars_mean": 2779.11,
+    "schema_chars_median": 2006,
+    "schema_depth_mean": 6.63,
+    "schema_properties_mean": 21.8,
+    "schema_with_composition_pct": 25.4,
+    "schema_with_ref_pct": 33.9,
+    "target_chars_mean": 578.34,
+    "target_chars_median": 445,
+    "tier_counts": {
+     "Github_easy": 87,
+     "Github_hard": 320,
+     "Github_medium": 228,
+     "Glaiveai2K": 118,
+     "Kubernetes": 98,
+     "Snowplow": 73,
+     "schemas": 296
+    }
+   },
+   "modify": {
+    "hard_tier_share_pct": 74.5,
+    "input_chars_mean": 650.15,
+    "instruction_chars_mean": 67.52,
+    "n": 1054,
+    "schema_chars_mean": 2883.52,
+    "schema_chars_median": 1990,
+    "schema_depth_mean": 6.78,
+    "schema_properties_mean": 24.16,
+    "schema_with_composition_pct": 27.2,
+    "schema_with_ref_pct": 38.8,
+    "target_chars_mean": 601.92,
+    "target_chars_median": 413,
+    "tier_counts": {
+     "Github_easy": 84,
+     "Github_hard": 325,
+     "Github_medium": 212,
+     "Glaiveai2K": 108,
+     "Kubernetes": 77,
+     "schemas": 248
+    }
+   }
+  },
+  "r0_train": {
+   "create": {
+    "description_chars_mean": 1005.24,
+    "hard_tier_share_pct": 64.0,
+    "n": 1000,
+    "schema_chars_mean": 4095.94,
+    "schema_chars_median": 1995,
+    "schema_depth_mean": 6.62,
+    "schema_properties_mean": 25.3,
+    "schema_with_composition_pct": 30.9,
+    "schema_with_ref_pct": 44.3,
+    "target_chars_mean": 706.33,
+    "target_chars_median": 473,
+    "tier_counts": {
+     "Github_easy": 71,
+     "Github_hard": 189,
+     "Github_medium": 135,
+     "Glaiveai2K": 76,
+     "Kubernetes": 179,
+     "Snowplow": 34,
+     "schemas": 316
+    },
+    "with_description_pct": 100.0,
+    "with_source_doc_pct": 0.0
+   },
+   "fix": {
+    "hard_tier_share_pct": 65.7,
+    "input_chars_mean": 853.08,
+    "n": 1000,
+    "schema_chars_mean": 4470.54,
+    "schema_chars_median": 2304,
+    "schema_depth_mean": 6.83,
+    "schema_properties_mean": 28.84,
+    "schema_with_composition_pct": 28.8,
+    "schema_with_ref_pct": 41.1,
+    "target_chars_mean": 796.44,
+    "target_chars_median": 574,
+    "tier_counts": {
+     "Github_easy": 67,
+     "Github_hard": 253,
+     "Github_medium": 154,
+     "Glaiveai2K": 84,
+     "Kubernetes": 147,
+     "Snowplow": 45,
+     "schemas": 250
+    }
+   },
+   "modify": {
+    "hard_tier_share_pct": 62.0,
+    "input_chars_mean": 757.52,
+    "instruction_chars_mean": 59.38,
+    "n": 700,
+    "schema_chars_mean": 3743.03,
+    "schema_chars_median": 1990,
+    "schema_depth_mean": 6.58,
+    "schema_properties_mean": 26.63,
+    "schema_with_composition_pct": 22.1,
+    "schema_with_ref_pct": 36.9,
+    "target_chars_mean": 696.55,
+    "target_chars_median": 438,
+    "tier_counts": {
+     "Github_easy": 70,
+     "Github_hard": 273,
+     "Github_medium": 161,
+     "Glaiveai2K": 85,
+     "Kubernetes": 111
+    }
+   }
+  },
+  "r1_train": {
+   "create": {
+    "description_chars_mean": 883.47,
+    "hard_tier_share_pct": 62.5,
+    "n": 2276,
+    "schema_chars_mean": 3019.73,
+    "schema_chars_median": 1604,
+    "schema_depth_mean": 6.4,
+    "schema_properties_mean": 20.03,
+    "schema_with_composition_pct": 27.6,
+    "schema_with_ref_pct": 38.7,
+    "target_chars_mean": 549.92,
+    "target_chars_median": 360,
+    "tier_counts": {
+     "Github_easy": 182,
+     "Github_hard": 397,
+     "Github_medium": 337,
+     "Glaiveai2K": 232,
+     "Kubernetes": 363,
+     "Snowplow": 76,
+     "schemas": 689
+    },
+    "with_description_pct": 100.0,
+    "with_source_doc_pct": 0.0
+   },
+   "fix": {
+    "hard_tier_share_pct": 67.6,
+    "input_chars_mean": 691.7,
+    "n": 2220,
+    "schema_chars_mean": 3541.02,
+    "schema_chars_median": 2102,
+    "schema_depth_mean": 6.72,
+    "schema_properties_mean": 24.98,
+    "schema_with_composition_pct": 26.9,
+    "schema_with_ref_pct": 37.1,
+    "target_chars_mean": 676.58,
+    "target_chars_median": 483,
+    "tier_counts": {
+     "Github_easy": 154,
+     "Github_hard": 573,
+     "Github_medium": 382,
+     "Glaiveai2K": 202,
+     "Kubernetes": 245,
+     "Snowplow": 118,
+     "schemas": 546
+    }
+   },
+   "modify": {
+    "hard_tier_share_pct": 69.5,
+    "input_chars_mean": 693.0,
+    "instruction_chars_mean": 64.27,
+    "n": 1754,
+    "schema_chars_mean": 3226.54,
+    "schema_chars_median": 1990,
+    "schema_depth_mean": 6.7,
+    "schema_properties_mean": 25.15,
+    "schema_with_composition_pct": 25.2,
+    "schema_with_ref_pct": 38.0,
+    "target_chars_mean": 639.69,
+    "target_chars_median": 420,
+    "tier_counts": {
+     "Github_easy": 154,
+     "Github_hard": 598,
+     "Github_medium": 373,
+     "Glaiveai2K": 193,
+     "Kubernetes": 188,
+     "schemas": 248
+    }
+   }
+  },
+  "release_test": {
+   "create": {
+    "description_chars_mean": 1027.74,
+    "hard_tier_share_pct": 62.7,
+    "n": 150,
+    "schema_chars_mean": 4033.8,
+    "schema_chars_median": 2237,
+    "schema_depth_mean": 6.75,
+    "schema_properties_mean": 25.97,
+    "schema_with_composition_pct": 26.7,
+    "schema_with_ref_pct": 43.3,
+    "target_chars_mean": 696.91,
+    "target_chars_median": 512,
+    "tier_counts": {
+     "Github_easy": 14,
+     "Github_hard": 33,
+     "Github_medium": 20,
+     "Glaiveai2K": 13,
+     "Kubernetes": 23,
+     "Snowplow": 6,
+     "schemas": 41
+    },
+    "with_description_pct": 100.0,
+    "with_source_doc_pct": 0.0
+   },
+   "fix": {
+    "hard_tier_share_pct": 58.7,
+    "input_chars_mean": 583.79,
+    "n": 150,
+    "schema_chars_mean": 4185.34,
+    "schema_chars_median": 2186,
+    "schema_depth_mean": 6.49,
+    "schema_properties_mean": 27.44,
+    "schema_with_composition_pct": 20.0,
+    "schema_with_ref_pct": 37.3,
+    "target_chars_mean": 723.91,
+    "target_chars_median": 512,
+    "tier_counts": {
+     "Github_easy": 14,
+     "Github_hard": 48,
+     "Github_medium": 28,
+     "Glaiveai2K": 15,
+     "Kubernetes": 25,
+     "Snowplow": 8,
+     "schemas": 12
+    }
+   },
+   "modify": {
+    "hard_tier_share_pct": 52.0,
+    "input_chars_mean": 651.99,
+    "instruction_chars_mean": 58.15,
+    "n": 150,
+    "schema_chars_mean": 3920.64,
+    "schema_chars_median": 1966,
+    "schema_depth_mean": 6.08,
+    "schema_properties_mean": 24.33,
+    "schema_with_composition_pct": 19.3,
+    "schema_with_ref_pct": 38.0,
+    "target_chars_mean": 604.63,
+    "target_chars_median": 393,
+    "tier_counts": {
+     "Github_easy": 14,
+     "Github_hard": 47,
+     "Github_medium": 28,
+     "Glaiveai2K": 15,
+     "Kubernetes": 36,
+     "Snowplow": 7,
+     "schemas": 3
+    }
+   }
+  }
+ },
+ "notes": [
+  "rebuilt locally with r1_plan.build_split; the sha256 of the resulting data file was not compared with the BGU file [U]"
+ ],
+ "split_summary": {
+  "excluded_by_reason": {
+   "duplicate_input": 55
+  },
+  "extension_val_rows": 116,
+  "forced_val_rows": 279,
+  "last_window_microbatches": 5,
+  "microbatches_per_epoch": 3125,
+  "n_total": 6945,
+  "n_train": 6250,
+  "n_val": 695,
+  "new_in_train": 3550,
+  "new_in_val": 395,
+  "new_rows_total": 4000,
+  "r0_train_rows": 2700,
+  "r0_val_rows": 300,
+  "seed": 0,
+  "steps_per_epoch": 391,
+  "total_steps": 1173,
+  "train_by_task": {
+   "create": 2276,
+   "fix": 2220,
+   "modify": 1754
+  },
+  "train_by_task_origin": {
+   "create/new": 1276,
+   "create/original": 1000,
+   "fix/new": 1220,
+   "fix/original": 1000,
+   "modify/new": 1054,
+   "modify/original": 700
+  },
+  "train_by_tier": {
+   "Github_easy": 490,
+   "Github_hard": 1568,
+   "Github_medium": 1092,
+   "Glaiveai2K": 627,
+   "Kubernetes": 796,
+   "Snowplow": 194,
+   "schemas": 1483
+  },
+  "trimmed_rows": 0,
+  "val_by_task": {
+   "create": 58,
+   "fix": 58,
+   "modify": 579
+  },
+  "val_by_task_origin": {
+   "create/new": 58,
+   "fix/new": 58,
+   "modify/new": 279,
+   "modify/original": 300
+  },
+  "val_by_tier": {
+   "Github_easy": 3,
+   "Github_hard": 19,
+   "Github_medium": 9,
+   "Glaiveai2K": 5,
+   "Kubernetes": 194,
+   "Snowplow": 107,
+   "schemas": 358
+  }
+ },
+ "token_analysis_arms_not_identical_to_r0_r1": {
+  "arm_A": {
+   "all": {
+    "complete_pct": 63.97,
+    "fully_masked_pct": 30.92,
+    "n": 2684,
+    "partial_pct": 5.1,
+    "prompt_len_median": 1132,
+    "retained_per_example_mean": 83.83,
+    "supervised_tokens_full_target": 641557,
+    "supervised_tokens_lost_to_truncation": 416551,
+    "supervised_tokens_retained": 225006,
+    "target_len_mean": 239.03
+   },
+   "create": {
+    "complete_pct": 68.53,
+    "fully_masked_pct": 26.79,
+    "n": 896,
+    "partial_pct": 4.69,
+    "prompt_len_median": 997,
+    "retained_per_example_mean": 94.83,
+    "supervised_tokens_full_target": 205130,
+    "supervised_tokens_lost_to_truncation": 120161,
+    "supervised_tokens_retained": 84969,
+    "target_len_mean": 228.94
+   },
+   "fix": {
+    "complete_pct": 57.48,
+    "fully_masked_pct": 37.17,
+    "n": 896,
+    "partial_pct": 5.36,
+    "prompt_len_median": 1403,
+    "retained_per_example_mean": 74.12,
+    "supervised_tokens_full_target": 233444,
+    "supervised_tokens_lost_to_truncation": 167036,
+    "supervised_tokens_retained": 66408,
+    "target_len_mean": 260.54
+   },
+   "modify": {
+    "complete_pct": 65.92,
+    "fully_masked_pct": 28.81,
+    "n": 892,
+    "partial_pct": 5.27,
+    "prompt_len_median": 1044,
+    "retained_per_example_mean": 82.54,
+    "supervised_tokens_full_target": 202983,
+    "supervised_tokens_lost_to_truncation": 129354,
+    "supervised_tokens_retained": 73629,
+    "target_len_mean": 227.56
+   }
+  },
+  "arm_B": {
+   "all": {
+    "complete_pct": 70.8,
+    "fully_masked_pct": 24.01,
+    "n": 6267,
+    "partial_pct": 5.19,
+    "prompt_len_median": 991,
+    "retained_per_example_mean": 89.1,
+    "supervised_tokens_full_target": 1256071,
+    "supervised_tokens_lost_to_truncation": 697667,
+    "supervised_tokens_retained": 558404,
+    "target_len_mean": 200.43
+   },
+   "create": {
+    "complete_pct": 77.81,
+    "fully_masked_pct": 18.01,
+    "n": 2082,
+    "partial_pct": 4.18,
+    "prompt_len_median": 809,
+    "retained_per_example_mean": 97.4,
+    "supervised_tokens_full_target": 375265,
+    "supervised_tokens_lost_to_truncation": 172487,
+    "supervised_tokens_retained": 202778,
+    "target_len_mean": 180.24
+   },
+   "fix": {
+    "complete_pct": 64.13,
+    "fully_masked_pct": 29.63,
+    "n": 2099,
+    "partial_pct": 6.24,
+    "prompt_len_median": 1184,
+    "retained_per_example_mean": 82.68,
+    "supervised_tokens_full_target": 460473,
+    "supervised_tokens_lost_to_truncation": 286918,
+    "supervised_tokens_retained": 173555,
+    "target_len_mean": 219.38
+   },
+   "modify": {
+    "complete_pct": 70.52,
+    "fully_masked_pct": 24.35,
+    "n": 2086,
+    "partial_pct": 5.13,
+    "prompt_len_median": 980,
+    "retained_per_example_mean": 87.28,
+    "supervised_tokens_full_target": 420333,
+    "supervised_tokens_lost_to_truncation": 238262,
+    "supervised_tokens_retained": 182071,
+    "target_len_mean": 201.5
+   }
+  },
+  "new_4k": {
+   "all": {
+    "complete_pct": 75.6,
+    "fully_masked_pct": 18.88,
+    "n": 4000,
+    "partial_pct": 5.53,
+    "prompt_len_median": 943,
+    "retained_per_example_mean": 94.54,
+    "supervised_tokens_full_target": 697880,
+    "supervised_tokens_lost_to_truncation": 319705,
+    "supervised_tokens_retained": 378175,
+    "target_len_mean": 174.47
+   },
+   "create": {
+    "complete_pct": 84.56,
+    "fully_masked_pct": 11.32,
+    "n": 1334,
+    "partial_pct": 4.12,
+    "prompt_len_median": 722,
+    "retained_per_example_mean": 101.53,
+    "supervised_tokens_full_target": 194154,
+    "supervised_tokens_lost_to_truncation": 58714,
+    "supervised_tokens_retained": 135440,
+    "target_len_mean": 145.54
+   },
+   "fix": {
+    "complete_pct": 68.72,
+    "fully_masked_pct": 24.08,
+    "n": 1333,
+    "partial_pct": 7.2,
+    "prompt_len_median": 1132,
+    "retained_per_example_mean": 90.16,
+    "supervised_tokens_full_target": 255206,
+    "supervised_tokens_lost_to_truncation": 135021,
+    "supervised_tokens_retained": 120185,
+    "target_len_mean": 191.45
+   },
+   "modify": {
+    "complete_pct": 73.52,
+    "fully_masked_pct": 21.23,
+    "n": 1333,
+    "partial_pct": 5.25,
+    "prompt_len_median": 966,
+    "retained_per_example_mean": 91.94,
+    "supervised_tokens_full_target": 248520,
+    "supervised_tokens_lost_to_truncation": 125970,
+    "supervised_tokens_retained": 122550,
+    "target_len_mean": 186.44
+   }
+  },
+  "validation": {
+   "all": {
+    "complete_pct": 63.0,
+    "fully_masked_pct": 31.0,
+    "n": 300,
+    "partial_pct": 6.0,
+    "prompt_len_median": 1318,
+    "retained_per_example_mean": 89.67,
+    "supervised_tokens_full_target": 70405,
+    "supervised_tokens_lost_to_truncation": 43504,
+    "supervised_tokens_retained": 26901,
+    "target_len_mean": 234.68
+   },
+   "create": {
+    "complete_pct": 69.0,
+    "fully_masked_pct": 25.0,
+    "n": 100,
+    "partial_pct": 6.0,
+    "prompt_len_median": 1114,
+    "retained_per_example_mean": 111.14,
+    "supervised_tokens_full_target": 22347,
+    "supervised_tokens_lost_to_truncation": 11233,
+    "supervised_tokens_retained": 11114,
+    "target_len_mean": 223.47
+   },
+   "fix": {
+    "complete_pct": 57.0,
+    "fully_masked_pct": 40.0,
+    "n": 100,
+    "partial_pct": 3.0,
+    "prompt_len_median": 1605,
+    "retained_per_example_mean": 72.72,
+    "supervised_tokens_full_target": 25898,
+    "supervised_tokens_lost_to_truncation": 18626,
+    "supervised_tokens_retained": 7272,
+    "target_len_mean": 258.98
+   },
+   "modify": {
+    "complete_pct": 63.0,
+    "fully_masked_pct": 28.0,
+    "n": 100,
+    "partial_pct": 9.0,
+    "prompt_len_median": 1314,
+    "retained_per_example_mean": 85.15,
+    "supervised_tokens_full_target": 22160,
+    "supervised_tokens_lost_to_truncation": 13645,
+    "supervised_tokens_retained": 8515,
+    "target_len_mean": 221.6
+   }
+  }
+ },
+ "unavailable": [
+  "R1's own row manifest and supervised-token totals (on BGU only: ~/ibm-benchson/r1_inputs_v1)",
+  "token statistics of the exact 2,700 / 6,250-row files"
+ ]
+}

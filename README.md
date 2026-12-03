@@ -3,6 +3,8 @@
 # Benchson
 The GenAI JSON generation benchmark
 
+> Fine-tuning experiments on Benchson (LoRA baseline R0, scale-only R1, aLoRA status): see [controlled_experiment/EXPERIMENTS.md](controlled_experiment/EXPERIMENTS.md).
+
 ## Description
 
 JSON generation is one of the main jobs of an LLM — models emit JSON to return results, call APIs and tools, and produce structured data. Benchson measures how well a model does this across realistic, content-grounded tasks.

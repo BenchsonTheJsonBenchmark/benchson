@@ -1,0 +1,1551 @@
+{
+ "both_wrong_stage_transitions": {
+  "create": {
+   "invalid_json -> invalid_json": 11,
+   "invalid_json -> schema_invalid": 2,
+   "invalid_json -> schema_valid_wrong_content": 3,
+   "schema_invalid -> invalid_json": 1,
+   "schema_invalid -> schema_invalid": 12,
+   "schema_invalid -> schema_valid_wrong_content": 4,
+   "schema_valid_wrong_content -> invalid_json": 1,
+   "schema_valid_wrong_content -> schema_invalid": 2,
+   "schema_valid_wrong_content -> schema_valid_wrong_content": 19
+  },
+  "fix": {
+   "invalid_json -> invalid_json": 6,
+   "invalid_json -> schema_invalid": 1,
+   "invalid_json -> schema_valid_wrong_content": 1,
+   "schema_invalid -> schema_invalid": 3,
+   "schema_invalid -> schema_valid_wrong_content": 2,
+   "schema_valid_wrong_content -> invalid_json": 1,
+   "schema_valid_wrong_content -> schema_valid_wrong_content": 5
+  },
+  "modify": {
+   "invalid_json -> invalid_json": 1,
+   "invalid_json -> schema_valid_wrong_content": 1,
+   "schema_valid_wrong_content -> schema_valid_wrong_content": 3
+  }
+ },
+ "by_family": {
+  "create": {
+   "both_correct": 76,
+   "both_wrong": 55,
+   "n": 150,
+   "net_r1_minus_r0": -3,
+   "r0_correct": 87,
+   "r0_only_correct": 11,
+   "r1_correct": 84,
+   "r1_only_correct": 8,
+   "sign_test_p": 0.6476058959960938
+  },
+  "fix": {
+   "both_correct": 109,
+   "both_wrong": 19,
+   "n": 150,
+   "net_r1_minus_r0": 10,
+   "r0_correct": 115,
+   "r0_only_correct": 6,
+   "r1_correct": 125,
+   "r1_only_correct": 16,
+   "sign_test_p": 0.052478790283203125
+  },
+  "modify": {
+   "both_correct": 130,
+   "both_wrong": 5,
+   "n": 150,
+   "net_r1_minus_r0": 5,
+   "r0_correct": 135,
+   "r0_only_correct": 5,
+   "r1_correct": 140,
+   "r1_only_correct": 10,
+   "sign_test_p": 0.3017578125
+  }
+ },
+ "by_family_hard": {
+  "create/easy": {
+   "both_correct": 45,
+   "both_wrong": 6,
+   "n": 56,
+   "net_r1_minus_r0": -1,
+   "r0_correct": 48,
+   "r0_only_correct": 3,
+   "r1_correct": 47,
+   "r1_only_correct": 2,
+   "sign_test_p": 1.0
+  },
+  "create/hard9": {
+   "both_correct": 31,
+   "both_wrong": 49,
+   "n": 94,
+   "net_r1_minus_r0": -2,
+   "r0_correct": 39,
+   "r0_only_correct": 8,
+   "r1_correct": 37,
+   "r1_only_correct": 6,
+   "sign_test_p": 0.79052734375
+  },
+  "fix/easy": {
+   "both_correct": 51,
+   "both_wrong": 6,
+   "n": 62,
+   "net_r1_minus_r0": 3,
+   "r0_correct": 52,
+   "r0_only_correct": 1,
+   "r1_correct": 55,
+   "r1_only_correct": 4,
+   "sign_test_p": 0.375
+  },
+  "fix/hard9": {
+   "both_correct": 58,
+   "both_wrong": 13,
+   "n": 88,
+   "net_r1_minus_r0": 7,
+   "r0_correct": 63,
+   "r0_only_correct": 5,
+   "r1_correct": 70,
+   "r1_only_correct": 12,
+   "sign_test_p": 0.143463134765625
+  },
+  "modify/easy": {
+   "both_correct": 66,
+   "both_wrong": 1,
+   "n": 72,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 68,
+   "r0_only_correct": 2,
+   "r1_correct": 69,
+   "r1_only_correct": 3,
+   "sign_test_p": 1.0
+  },
+  "modify/hard9": {
+   "both_correct": 64,
+   "both_wrong": 4,
+   "n": 78,
+   "net_r1_minus_r0": 4,
+   "r0_correct": 67,
+   "r0_only_correct": 3,
+   "r1_correct": 71,
+   "r1_only_correct": 7,
+   "sign_test_p": 0.34375
+  }
+ },
+ "by_family_source": {
+  "create/jsonschemabench": {
+   "both_correct": 67,
+   "both_wrong": 30,
+   "n": 109,
+   "net_r1_minus_r0": -6,
+   "r0_correct": 76,
+   "r0_only_correct": 9,
+   "r1_correct": 70,
+   "r1_only_correct": 3,
+   "sign_test_p": 0.14599609375
+  },
+  "create/schemas": {
+   "both_correct": 9,
+   "both_wrong": 25,
+   "n": 41,
+   "net_r1_minus_r0": 3,
+   "r0_correct": 11,
+   "r0_only_correct": 2,
+   "r1_correct": 14,
+   "r1_only_correct": 5,
+   "sign_test_p": 0.453125
+  },
+  "fix/jsonschemabench": {
+   "both_correct": 101,
+   "both_wrong": 17,
+   "n": 138,
+   "net_r1_minus_r0": 10,
+   "r0_correct": 106,
+   "r0_only_correct": 5,
+   "r1_correct": 116,
+   "r1_only_correct": 15,
+   "sign_test_p": 0.04138946533203125
+  },
+  "fix/schemas": {
+   "both_correct": 8,
+   "both_wrong": 2,
+   "n": 12,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 9,
+   "r0_only_correct": 1,
+   "r1_correct": 9,
+   "r1_only_correct": 1,
+   "sign_test_p": 1.0
+  },
+  "modify/jsonschemabench": {
+   "both_correct": 128,
+   "both_wrong": 4,
+   "n": 147,
+   "net_r1_minus_r0": 5,
+   "r0_correct": 133,
+   "r0_only_correct": 5,
+   "r1_correct": 138,
+   "r1_only_correct": 10,
+   "sign_test_p": 0.3017578125
+  },
+  "modify/schemas": {
+   "both_correct": 2,
+   "both_wrong": 1,
+   "n": 3,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 2,
+   "r0_only_correct": 0,
+   "r1_correct": 2,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  }
+ },
+ "by_family_tier": {
+  "create/Github_easy": {
+   "both_correct": 12,
+   "both_wrong": 1,
+   "n": 14,
+   "net_r1_minus_r0": -1,
+   "r0_correct": 13,
+   "r0_only_correct": 1,
+   "r1_correct": 12,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "create/Github_hard": {
+   "both_correct": 11,
+   "both_wrong": 18,
+   "n": 33,
+   "net_r1_minus_r0": -2,
+   "r0_correct": 14,
+   "r0_only_correct": 3,
+   "r1_correct": 12,
+   "r1_only_correct": 1,
+   "sign_test_p": 0.625
+  },
+  "create/Github_medium": {
+   "both_correct": 11,
+   "both_wrong": 6,
+   "n": 20,
+   "net_r1_minus_r0": -3,
+   "r0_correct": 14,
+   "r0_only_correct": 3,
+   "r1_correct": 11,
+   "r1_only_correct": 0,
+   "sign_test_p": 0.25
+  },
+  "create/Glaiveai2K": {
+   "both_correct": 13,
+   "both_wrong": 0,
+   "n": 13,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 13,
+   "r0_only_correct": 0,
+   "r1_correct": 13,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "create/Kubernetes": {
+   "both_correct": 16,
+   "both_wrong": 4,
+   "n": 23,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 17,
+   "r0_only_correct": 1,
+   "r1_correct": 18,
+   "r1_only_correct": 2,
+   "sign_test_p": 1.0
+  },
+  "create/Snowplow": {
+   "both_correct": 4,
+   "both_wrong": 1,
+   "n": 6,
+   "net_r1_minus_r0": -1,
+   "r0_correct": 5,
+   "r0_only_correct": 1,
+   "r1_correct": 4,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "create/schemas": {
+   "both_correct": 9,
+   "both_wrong": 25,
+   "n": 41,
+   "net_r1_minus_r0": 3,
+   "r0_correct": 11,
+   "r0_only_correct": 2,
+   "r1_correct": 14,
+   "r1_only_correct": 5,
+   "sign_test_p": 0.453125
+  },
+  "fix/Github_easy": {
+   "both_correct": 12,
+   "both_wrong": 1,
+   "n": 14,
+   "net_r1_minus_r0": -1,
+   "r0_correct": 13,
+   "r0_only_correct": 1,
+   "r1_correct": 12,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "fix/Github_hard": {
+   "both_correct": 29,
+   "both_wrong": 8,
+   "n": 48,
+   "net_r1_minus_r0": 9,
+   "r0_correct": 30,
+   "r0_only_correct": 1,
+   "r1_correct": 39,
+   "r1_only_correct": 10,
+   "sign_test_p": 0.01171875
+  },
+  "fix/Github_medium": {
+   "both_correct": 21,
+   "both_wrong": 3,
+   "n": 28,
+   "net_r1_minus_r0": -2,
+   "r0_correct": 24,
+   "r0_only_correct": 3,
+   "r1_correct": 22,
+   "r1_only_correct": 1,
+   "sign_test_p": 0.625
+  },
+  "fix/Glaiveai2K": {
+   "both_correct": 14,
+   "both_wrong": 1,
+   "n": 15,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 14,
+   "r0_only_correct": 0,
+   "r1_correct": 14,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "fix/Kubernetes": {
+   "both_correct": 19,
+   "both_wrong": 3,
+   "n": 25,
+   "net_r1_minus_r0": 3,
+   "r0_correct": 19,
+   "r0_only_correct": 0,
+   "r1_correct": 22,
+   "r1_only_correct": 3,
+   "sign_test_p": 0.25
+  },
+  "fix/Snowplow": {
+   "both_correct": 6,
+   "both_wrong": 1,
+   "n": 8,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 6,
+   "r0_only_correct": 0,
+   "r1_correct": 7,
+   "r1_only_correct": 1,
+   "sign_test_p": 1.0
+  },
+  "fix/schemas": {
+   "both_correct": 8,
+   "both_wrong": 2,
+   "n": 12,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 9,
+   "r0_only_correct": 1,
+   "r1_correct": 9,
+   "r1_only_correct": 1,
+   "sign_test_p": 1.0
+  },
+  "modify/Github_easy": {
+   "both_correct": 13,
+   "both_wrong": 0,
+   "n": 14,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 13,
+   "r0_only_correct": 0,
+   "r1_correct": 14,
+   "r1_only_correct": 1,
+   "sign_test_p": 1.0
+  },
+  "modify/Github_hard": {
+   "both_correct": 38,
+   "both_wrong": 2,
+   "n": 47,
+   "net_r1_minus_r0": 3,
+   "r0_correct": 40,
+   "r0_only_correct": 2,
+   "r1_correct": 43,
+   "r1_only_correct": 5,
+   "sign_test_p": 0.453125
+  },
+  "modify/Github_medium": {
+   "both_correct": 24,
+   "both_wrong": 1,
+   "n": 28,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 25,
+   "r0_only_correct": 1,
+   "r1_correct": 26,
+   "r1_only_correct": 2,
+   "sign_test_p": 1.0
+  },
+  "modify/Glaiveai2K": {
+   "both_correct": 15,
+   "both_wrong": 0,
+   "n": 15,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 15,
+   "r0_only_correct": 0,
+   "r1_correct": 15,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "modify/Kubernetes": {
+   "both_correct": 31,
+   "both_wrong": 1,
+   "n": 36,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 33,
+   "r0_only_correct": 2,
+   "r1_correct": 33,
+   "r1_only_correct": 2,
+   "sign_test_p": 1.0
+  },
+  "modify/Snowplow": {
+   "both_correct": 7,
+   "both_wrong": 0,
+   "n": 7,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 7,
+   "r0_only_correct": 0,
+   "r1_correct": 7,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "modify/schemas": {
+   "both_correct": 2,
+   "both_wrong": 1,
+   "n": 3,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 2,
+   "r0_only_correct": 0,
+   "r1_correct": 2,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  }
+ },
+ "by_task": {
+  "benchson_create_Github_easy": {
+   "both_correct": 12,
+   "both_wrong": 1,
+   "n": 14,
+   "net_r1_minus_r0": -1,
+   "r0_correct": 13,
+   "r0_only_correct": 1,
+   "r1_correct": 12,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "benchson_create_Github_hard": {
+   "both_correct": 11,
+   "both_wrong": 18,
+   "n": 33,
+   "net_r1_minus_r0": -2,
+   "r0_correct": 14,
+   "r0_only_correct": 3,
+   "r1_correct": 12,
+   "r1_only_correct": 1,
+   "sign_test_p": 0.625
+  },
+  "benchson_create_Github_medium": {
+   "both_correct": 11,
+   "both_wrong": 6,
+   "n": 20,
+   "net_r1_minus_r0": -3,
+   "r0_correct": 14,
+   "r0_only_correct": 3,
+   "r1_correct": 11,
+   "r1_only_correct": 0,
+   "sign_test_p": 0.25
+  },
+  "benchson_create_Glaiveai2K": {
+   "both_correct": 13,
+   "both_wrong": 0,
+   "n": 13,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 13,
+   "r0_only_correct": 0,
+   "r1_correct": 13,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "benchson_create_Kubernetes": {
+   "both_correct": 16,
+   "both_wrong": 4,
+   "n": 23,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 17,
+   "r0_only_correct": 1,
+   "r1_correct": 18,
+   "r1_only_correct": 2,
+   "sign_test_p": 1.0
+  },
+  "benchson_create_Snowplow": {
+   "both_correct": 4,
+   "both_wrong": 1,
+   "n": 6,
+   "net_r1_minus_r0": -1,
+   "r0_correct": 5,
+   "r0_only_correct": 1,
+   "r1_correct": 4,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "benchson_create_schemas": {
+   "both_correct": 9,
+   "both_wrong": 25,
+   "n": 41,
+   "net_r1_minus_r0": 3,
+   "r0_correct": 11,
+   "r0_only_correct": 2,
+   "r1_correct": 14,
+   "r1_only_correct": 5,
+   "sign_test_p": 0.453125
+  },
+  "benchson_fix_Github_easy": {
+   "both_correct": 12,
+   "both_wrong": 1,
+   "n": 14,
+   "net_r1_minus_r0": -1,
+   "r0_correct": 13,
+   "r0_only_correct": 1,
+   "r1_correct": 12,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "benchson_fix_Github_hard": {
+   "both_correct": 29,
+   "both_wrong": 8,
+   "n": 48,
+   "net_r1_minus_r0": 9,
+   "r0_correct": 30,
+   "r0_only_correct": 1,
+   "r1_correct": 39,
+   "r1_only_correct": 10,
+   "sign_test_p": 0.01171875
+  },
+  "benchson_fix_Github_medium": {
+   "both_correct": 21,
+   "both_wrong": 3,
+   "n": 28,
+   "net_r1_minus_r0": -2,
+   "r0_correct": 24,
+   "r0_only_correct": 3,
+   "r1_correct": 22,
+   "r1_only_correct": 1,
+   "sign_test_p": 0.625
+  },
+  "benchson_fix_Glaiveai2K": {
+   "both_correct": 14,
+   "both_wrong": 1,
+   "n": 15,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 14,
+   "r0_only_correct": 0,
+   "r1_correct": 14,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "benchson_fix_Kubernetes": {
+   "both_correct": 19,
+   "both_wrong": 3,
+   "n": 25,
+   "net_r1_minus_r0": 3,
+   "r0_correct": 19,
+   "r0_only_correct": 0,
+   "r1_correct": 22,
+   "r1_only_correct": 3,
+   "sign_test_p": 0.25
+  },
+  "benchson_fix_Snowplow": {
+   "both_correct": 6,
+   "both_wrong": 1,
+   "n": 8,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 6,
+   "r0_only_correct": 0,
+   "r1_correct": 7,
+   "r1_only_correct": 1,
+   "sign_test_p": 1.0
+  },
+  "benchson_fix_schemas": {
+   "both_correct": 8,
+   "both_wrong": 2,
+   "n": 12,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 9,
+   "r0_only_correct": 1,
+   "r1_correct": 9,
+   "r1_only_correct": 1,
+   "sign_test_p": 1.0
+  },
+  "benchson_modify_Github_easy": {
+   "both_correct": 13,
+   "both_wrong": 0,
+   "n": 14,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 13,
+   "r0_only_correct": 0,
+   "r1_correct": 14,
+   "r1_only_correct": 1,
+   "sign_test_p": 1.0
+  },
+  "benchson_modify_Github_hard": {
+   "both_correct": 38,
+   "both_wrong": 2,
+   "n": 47,
+   "net_r1_minus_r0": 3,
+   "r0_correct": 40,
+   "r0_only_correct": 2,
+   "r1_correct": 43,
+   "r1_only_correct": 5,
+   "sign_test_p": 0.453125
+  },
+  "benchson_modify_Github_medium": {
+   "both_correct": 24,
+   "both_wrong": 1,
+   "n": 28,
+   "net_r1_minus_r0": 1,
+   "r0_correct": 25,
+   "r0_only_correct": 1,
+   "r1_correct": 26,
+   "r1_only_correct": 2,
+   "sign_test_p": 1.0
+  },
+  "benchson_modify_Glaiveai2K": {
+   "both_correct": 15,
+   "both_wrong": 0,
+   "n": 15,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 15,
+   "r0_only_correct": 0,
+   "r1_correct": 15,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "benchson_modify_Kubernetes": {
+   "both_correct": 31,
+   "both_wrong": 1,
+   "n": 36,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 33,
+   "r0_only_correct": 2,
+   "r1_correct": 33,
+   "r1_only_correct": 2,
+   "sign_test_p": 1.0
+  },
+  "benchson_modify_Snowplow": {
+   "both_correct": 7,
+   "both_wrong": 0,
+   "n": 7,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 7,
+   "r0_only_correct": 0,
+   "r1_correct": 7,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  },
+  "benchson_modify_schemas": {
+   "both_correct": 2,
+   "both_wrong": 1,
+   "n": 3,
+   "net_r1_minus_r0": 0,
+   "r0_correct": 2,
+   "r0_only_correct": 0,
+   "r1_correct": 2,
+   "r1_only_correct": 0,
+   "sign_test_p": 1.0
+  }
+ },
+ "create_grounding": {
+  "True": {
+   "both_correct": 76,
+   "both_wrong": 55,
+   "n": 150,
+   "net_r1_minus_r0": -3,
+   "r0_correct": 87,
+   "r0_only_correct": 11,
+   "r1_correct": 84,
+   "r1_only_correct": 8,
+   "sign_test_p": 0.6476058959960938
+  }
+ },
+ "create_hard3": {
+  "Github_hard": {
+   "n": 33,
+   "r0_correct": 14,
+   "r1_correct": 12
+  },
+  "Github_medium": {
+   "n": 20,
+   "r0_correct": 14,
+   "r1_correct": 11
+  },
+  "schemas": {
+   "n": 41,
+   "r0_correct": 11,
+   "r1_correct": 14
+  }
+ },
+ "discordant": {
+  "count": 56,
+  "gains_r1_only_correct": 34,
+  "regressions_r0_only_correct": 22
+ },
+ "discordant_failure_flags": {
+  "create": {
+   "gains_r0": {
+    "collateral_edit": 0,
+    "copied_input_unchanged": 0,
+    "empty_output": 0,
+    "extra_fields": 4,
+    "failures": 8,
+    "fenced_output": 0,
+    "invalid_json": 1,
+    "missing_fields": 4,
+    "other": 0,
+    "schema_invalid": 1,
+    "schema_valid_wrong_content": 6,
+    "structurally_incomplete": 1,
+    "syntax_error_complete": 0,
+    "target_change_missed": 0,
+    "type_mismatch": 1,
+    "value_mismatch": 3
+   },
+   "regressions_r1": {
+    "collateral_edit": 0,
+    "copied_input_unchanged": 0,
+    "empty_output": 0,
+    "extra_fields": 2,
+    "failures": 11,
+    "fenced_output": 0,
+    "invalid_json": 1,
+    "missing_fields": 4,
+    "other": 0,
+    "schema_invalid": 3,
+    "schema_valid_wrong_content": 7,
+    "structurally_incomplete": 1,
+    "syntax_error_complete": 0,
+    "target_change_missed": 0,
+    "type_mismatch": 0,
+    "value_mismatch": 6
+   }
+  },
+  "fix": {
+   "gains_r0": {
+    "collateral_edit": 7,
+    "copied_input_unchanged": 2,
+    "empty_output": 0,
+    "extra_fields": 5,
+    "failures": 16,
+    "fenced_output": 0,
+    "invalid_json": 4,
+    "missing_fields": 8,
+    "other": 0,
+    "schema_invalid": 4,
+    "schema_valid_wrong_content": 8,
+    "structurally_incomplete": 4,
+    "syntax_error_complete": 0,
+    "target_change_missed": 5,
+    "type_mismatch": 3,
+    "value_mismatch": 2
+   },
+   "regressions_r1": {
+    "collateral_edit": 1,
+    "copied_input_unchanged": 0,
+    "empty_output": 0,
+    "extra_fields": 1,
+    "failures": 6,
+    "fenced_output": 0,
+    "invalid_json": 1,
+    "missing_fields": 1,
+    "other": 0,
+    "schema_invalid": 1,
+    "schema_valid_wrong_content": 4,
+    "structurally_incomplete": 1,
+    "syntax_error_complete": 0,
+    "target_change_missed": 4,
+    "type_mismatch": 0,
+    "value_mismatch": 3
+   }
+  },
+  "modify": {
+   "gains_r0": {
+    "collateral_edit": 3,
+    "copied_input_unchanged": 1,
+    "empty_output": 0,
+    "extra_fields": 5,
+    "failures": 10,
+    "fenced_output": 0,
+    "invalid_json": 1,
+    "missing_fields": 4,
+    "other": 0,
+    "schema_invalid": 1,
+    "schema_valid_wrong_content": 8,
+    "structurally_incomplete": 1,
+    "syntax_error_complete": 0,
+    "target_change_missed": 8,
+    "type_mismatch": 0,
+    "value_mismatch": 4
+   },
+   "regressions_r1": {
+    "collateral_edit": 1,
+    "copied_input_unchanged": 0,
+    "empty_output": 0,
+    "extra_fields": 0,
+    "failures": 5,
+    "fenced_output": 0,
+    "invalid_json": 4,
+    "missing_fields": 1,
+    "other": 0,
+    "schema_invalid": 0,
+    "schema_valid_wrong_content": 1,
+    "structurally_incomplete": 2,
+    "syntax_error_complete": 2,
+    "target_change_missed": 0,
+    "type_mismatch": 0,
+    "value_mismatch": 0
+   }
+  }
+ },
+ "discordant_failure_stage": {
+  "create": {
+   "gains_r0_failure_stage": {
+    "invalid_json": 1,
+    "schema_invalid": 1,
+    "schema_valid_wrong_content": 6
+   },
+   "regressions_r1_failure_stage": {
+    "invalid_json": 1,
+    "schema_invalid": 3,
+    "schema_valid_wrong_content": 7
+   }
+  },
+  "fix": {
+   "gains_r0_failure_stage": {
+    "invalid_json": 4,
+    "schema_invalid": 4,
+    "schema_valid_wrong_content": 8
+   },
+   "regressions_r1_failure_stage": {
+    "invalid_json": 1,
+    "schema_invalid": 1,
+    "schema_valid_wrong_content": 4
+   }
+  },
+  "modify": {
+   "gains_r0_failure_stage": {
+    "invalid_json": 1,
+    "schema_invalid": 1,
+    "schema_valid_wrong_content": 8
+   },
+   "regressions_r1_failure_stage": {
+    "invalid_json": 4,
+    "schema_valid_wrong_content": 1
+   }
+  }
+ },
+ "document_size_by_outcome": {
+  "create": {
+   "both_correct": {
+    "mean_schema_chars": 1907.0131578947369,
+    "mean_target_chars": 322.42105263157896,
+    "n": 76
+   },
+   "both_wrong": {
+    "mean_schema_chars": 6726.672727272728,
+    "mean_target_chars": 1192.0363636363636,
+    "n": 55
+   },
+   "r0_only_correct": {
+    "mean_schema_chars": 2767.090909090909,
+    "mean_target_chars": 713.2727272727273,
+    "n": 11
+   },
+   "r1_only_correct": {
+    "mean_schema_chars": 7466.5,
+    "mean_target_chars": 828.125,
+    "n": 8
+   }
+  },
+  "fix": {
+   "both_correct": {
+    "mean_schema_chars": 3728.330275229358,
+    "mean_target_chars": 581.954128440367,
+    "n": 109
+   },
+   "both_wrong": {
+    "mean_schema_chars": 6714.789473684211,
+    "mean_target_chars": 1254.0526315789473,
+    "n": 19
+   },
+   "r0_only_correct": {
+    "mean_schema_chars": 1395.1666666666667,
+    "mean_target_chars": 499.1666666666667,
+    "n": 6
+   },
+   "r1_only_correct": {
+    "mean_schema_chars": 5341.3125,
+    "mean_target_chars": 1145.75,
+    "n": 16
+   }
+  },
+  "modify": {
+   "both_correct": {
+    "mean_schema_chars": 3584.730769230769,
+    "mean_target_chars": 522.4846153846154,
+    "n": 130
+   },
+   "both_wrong": {
+    "mean_schema_chars": 7523.6,
+    "mean_target_chars": 1274.4,
+    "n": 5
+   },
+   "r0_only_correct": {
+    "mean_schema_chars": 6401.2,
+    "mean_target_chars": 1092.0,
+    "n": 5
+   },
+   "r1_only_correct": {
+    "mean_schema_chars": 5245.7,
+    "mean_target_chars": 1093.9,
+    "n": 10
+   }
+  }
+ },
+ "failure_flags": {
+  "all": {
+   "r0": {
+    "collateral_edit": 13,
+    "copied_input_unchanged": 6,
+    "empty_output": 0,
+    "extra_fields": 41,
+    "failures": 113,
+    "fenced_output": 0,
+    "invalid_json": 32,
+    "missing_fields": 49,
+    "other": 0,
+    "schema_invalid": 28,
+    "schema_valid_wrong_content": 53,
+    "structurally_incomplete": 27,
+    "syntax_error_complete": 5,
+    "target_change_missed": 24,
+    "type_mismatch": 13,
+    "value_mismatch": 41
+   },
+   "r1": {
+    "collateral_edit": 7,
+    "copied_input_unchanged": 3,
+    "empty_output": 0,
+    "extra_fields": 36,
+    "failures": 101,
+    "fenced_output": 0,
+    "invalid_json": 27,
+    "missing_fields": 45,
+    "other": 0,
+    "schema_invalid": 24,
+    "schema_valid_wrong_content": 50,
+    "structurally_incomplete": 21,
+    "syntax_error_complete": 6,
+    "target_change_missed": 17,
+    "type_mismatch": 8,
+    "value_mismatch": 42
+   }
+  },
+  "create": {
+   "r0": {
+    "collateral_edit": 0,
+    "copied_input_unchanged": 0,
+    "empty_output": 0,
+    "extra_fields": 24,
+    "failures": 63,
+    "fenced_output": 0,
+    "invalid_json": 17,
+    "missing_fields": 28,
+    "other": 0,
+    "schema_invalid": 18,
+    "schema_valid_wrong_content": 28,
+    "structurally_incomplete": 15,
+    "syntax_error_complete": 2,
+    "target_change_missed": 0,
+    "type_mismatch": 8,
+    "value_mismatch": 28
+   },
+   "r1": {
+    "collateral_edit": 0,
+    "copied_input_unchanged": 0,
+    "empty_output": 0,
+    "extra_fields": 26,
+    "failures": 66,
+    "fenced_output": 0,
+    "invalid_json": 14,
+    "missing_fields": 33,
+    "other": 0,
+    "schema_invalid": 19,
+    "schema_valid_wrong_content": 33,
+    "structurally_incomplete": 10,
+    "syntax_error_complete": 4,
+    "target_change_missed": 0,
+    "type_mismatch": 6,
+    "value_mismatch": 34
+   }
+  },
+  "fix": {
+   "r0": {
+    "collateral_edit": 8,
+    "copied_input_unchanged": 4,
+    "empty_output": 0,
+    "extra_fields": 11,
+    "failures": 35,
+    "fenced_output": 0,
+    "invalid_json": 12,
+    "missing_fields": 16,
+    "other": 0,
+    "schema_invalid": 9,
+    "schema_valid_wrong_content": 14,
+    "structurally_incomplete": 9,
+    "syntax_error_complete": 3,
+    "target_change_missed": 15,
+    "type_mismatch": 5,
+    "value_mismatch": 7
+   },
+   "r1": {
+    "collateral_edit": 3,
+    "copied_input_unchanged": 2,
+    "empty_output": 0,
+    "extra_fields": 8,
+    "failures": 25,
+    "fenced_output": 0,
+    "invalid_json": 8,
+    "missing_fields": 9,
+    "other": 0,
+    "schema_invalid": 5,
+    "schema_valid_wrong_content": 12,
+    "structurally_incomplete": 8,
+    "syntax_error_complete": 0,
+    "target_change_missed": 15,
+    "type_mismatch": 2,
+    "value_mismatch": 6
+   }
+  },
+  "modify": {
+   "r0": {
+    "collateral_edit": 5,
+    "copied_input_unchanged": 2,
+    "empty_output": 0,
+    "extra_fields": 6,
+    "failures": 15,
+    "fenced_output": 0,
+    "invalid_json": 3,
+    "missing_fields": 5,
+    "other": 0,
+    "schema_invalid": 1,
+    "schema_valid_wrong_content": 11,
+    "structurally_incomplete": 3,
+    "syntax_error_complete": 0,
+    "target_change_missed": 9,
+    "type_mismatch": 0,
+    "value_mismatch": 6
+   },
+   "r1": {
+    "collateral_edit": 4,
+    "copied_input_unchanged": 1,
+    "empty_output": 0,
+    "extra_fields": 2,
+    "failures": 10,
+    "fenced_output": 0,
+    "invalid_json": 5,
+    "missing_fields": 3,
+    "other": 0,
+    "schema_invalid": 0,
+    "schema_valid_wrong_content": 5,
+    "structurally_incomplete": 3,
+    "syntax_error_complete": 2,
+    "target_change_missed": 2,
+    "type_mismatch": 0,
+    "value_mismatch": 2
+   }
+  }
+ },
+ "inputs_sha256": {
+  "r0_predictions": "faa9f8a512b2791975afb410f579f9c174944ba0f824e962ffd7ae9f5b662c9b",
+  "r1_predictions": "b6829d94186a7235c82a9b4a6d78c4d5799e9174485ba7ea869cd9e7b6a2a81d",
+  "test_create": "fd00290eec86a10495f93532770857511b87a9666253e210b612f6f87cd524dd",
+  "test_fix": "26cb2ce11fb653bbd255523e1dd00356a5a596f252abcf8d02e9724e1542af1b",
+  "test_modify": "a77be98191a72cef974647fc288082ac4d6c05152daf56cfde661ffaa2084b82",
+  "utils": "fd978e46518d184c88466565f574a250103590d4831b0a476febecd14417c9fe"
+ },
+ "metric_means": {
+  "create": {
+   "r0": {
+    "change_fidelity": null,
+    "exact_match": 0.58,
+    "json_validity": 0.8866666666666667,
+    "schema_compliance": 0.7666666666666667,
+    "semantic_fidelity": 0.8323653333333332
+   },
+   "r1": {
+    "change_fidelity": null,
+    "exact_match": 0.56,
+    "json_validity": 0.9066666666666666,
+    "schema_compliance": 0.78,
+    "semantic_fidelity": 0.848216
+   }
+  },
+  "fix": {
+   "r0": {
+    "change_fidelity": 0.8613593333333334,
+    "exact_match": 0.7666666666666667,
+    "json_validity": 0.92,
+    "schema_compliance": 0.86,
+    "semantic_fidelity": 0.9026986666666666
+   },
+   "r1": {
+    "change_fidelity": 0.8999873333333333,
+    "exact_match": 0.8333333333333334,
+    "json_validity": 0.9466666666666667,
+    "schema_compliance": 0.9133333333333333,
+    "semantic_fidelity": 0.9298053333333332
+   }
+  },
+  "modify": {
+   "r0": {
+    "change_fidelity": 0.9289226666666666,
+    "exact_match": 0.9,
+    "json_validity": 0.98,
+    "schema_compliance": 0.9733333333333334,
+    "semantic_fidelity": 0.96802
+   },
+   "r1": {
+    "change_fidelity": 0.9333333333333333,
+    "exact_match": 0.9333333333333333,
+    "json_validity": 0.9666666666666667,
+    "schema_compliance": 0.9666666666666667,
+    "semantic_fidelity": 0.9637726666666668
+   }
+  }
+ },
+ "output_length_chars": {
+  "create": {
+   "r0": {
+    "mean_all": 812.1866666666666,
+    "mean_failed": 1403.936507936508
+   },
+   "r1": {
+    "mean_all": 709.9266666666666,
+    "mean_failed": 1125.0
+   }
+  },
+  "fix": {
+   "r0": {
+    "mean_all": 730.4466666666667,
+    "mean_failed": 1231.0285714285715
+   },
+   "r1": {
+    "mean_all": 721.3066666666666,
+    "mean_failed": 1040.36
+   }
+  },
+  "modify": {
+   "r0": {
+    "mean_all": 599.0733333333334,
+    "mean_failed": 1093.0666666666666
+   },
+   "r1": {
+    "mean_all": 601.9933333333333,
+    "mean_failed": 1135.9
+   }
+  }
+ },
+ "overall": {
+  "both_correct": 315,
+  "both_wrong": 79,
+  "n": 450,
+  "net_r1_minus_r0": 12,
+  "r0_correct": 337,
+  "r0_only_correct": 22,
+  "r1_correct": 349,
+  "r1_only_correct": 34,
+  "sign_test_p": 0.14089542359848076
+ },
+ "pairing": {
+  "checked": [
+   "same (task, doc_id) set",
+   "name",
+   "doc_hash",
+   "prompt_hash",
+   "target_hash",
+   "target",
+   "one-to-one mapping to the published test rows",
+   "name equals the test row's name",
+   "target equals the benchmark's doc_to_target",
+   "all stored metrics equal the benchmark's recomputation"
+  ],
+  "rows": 450
+ },
+ "remote_ref_schemas": {
+  "metric_recomputation_unverifiable_offline": [
+   {
+    "doc_id": 12,
+    "name": "cheatsheets",
+    "recomputed_offline": {
+     "exact_match": 0,
+     "schema_compliance": 0
+    },
+    "remote_refs": [
+     "https://json.schemastore.org/base.json#/definitions/editor",
+     "https://json.schemastore.org/base.json#/definitions/path"
+    ],
+    "run": "R0",
+    "stored": {
+     "exact_match": 1,
+     "schema_compliance": 1
+    },
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 12,
+    "name": "cheatsheets",
+    "recomputed_offline": {
+     "exact_match": 0,
+     "schema_compliance": 0
+    },
+    "remote_refs": [
+     "https://json.schemastore.org/base.json#/definitions/editor",
+     "https://json.schemastore.org/base.json#/definitions/path"
+    ],
+    "run": "R1",
+    "stored": {
+     "exact_match": 1,
+     "schema_compliance": 1
+    },
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 14,
+    "name": "clasp",
+    "recomputed_offline": {
+     "exact_match": 0,
+     "schema_compliance": 0
+    },
+    "remote_refs": [
+     "https://json.schemastore.org/base-04.json#/definitions/path"
+    ],
+    "run": "R0",
+    "stored": {
+     "exact_match": 1,
+     "schema_compliance": 1
+    },
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 14,
+    "name": "clasp",
+    "recomputed_offline": {
+     "exact_match": 0,
+     "schema_compliance": 0
+    },
+    "remote_refs": [
+     "https://json.schemastore.org/base-04.json#/definitions/path"
+    ],
+    "run": "R1",
+    "stored": {
+     "exact_match": 1,
+     "schema_compliance": 1
+    },
+    "task": "benchson_create_schemas"
+   }
+  ],
+  "note": "stored schema_compliance of these rows depends on network access to the referenced schema at scoring time; for the rows listed under metric_recomputation_unverifiable_offline the stored value (1) was used as is, everything else about them was recomputed and verified",
+  "rows": [
+   {
+    "doc_id": 2,
+    "outcome": "both_correct",
+    "r0_exact_match": 1,
+    "r1_exact_match": 1,
+    "remote_refs": [
+     "https://json.schemastore.org/base.json#/definitions/path"
+    ],
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 6,
+    "outcome": "both_wrong",
+    "r0_exact_match": 0,
+    "r1_exact_match": 0,
+    "remote_refs": [
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/env",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/imagePullPolicy",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/moduleSettings/properties/image",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/moduleType",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/restartPolicy",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/startupOrder",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/status",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/properties/$edgeAgent/properties/properties.desired/properties/runtime",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/properties/$edgeAgent/properties/properties.desired/properties/schemaVersion",
+     "https://json.schemastore.org/azure-iot-edgehub-deployment-1.2.json#/properties/$edgeHub"
+    ],
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 12,
+    "outcome": "both_correct",
+    "r0_exact_match": 1,
+    "r1_exact_match": 1,
+    "remote_refs": [
+     "https://json.schemastore.org/base.json#/definitions/editor",
+     "https://json.schemastore.org/base.json#/definitions/path"
+    ],
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 14,
+    "outcome": "both_correct",
+    "r0_exact_match": 1,
+    "r1_exact_match": 1,
+    "remote_refs": [
+     "https://json.schemastore.org/base-04.json#/definitions/path"
+    ],
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 26,
+    "outcome": "both_correct",
+    "r0_exact_match": 1,
+    "r1_exact_match": 1,
+    "remote_refs": [
+     "https://json.schemastore.org/partial-fusion-texture-metadata.json#/definitions/fusion-properties"
+    ],
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 33,
+    "outcome": "both_wrong",
+    "r0_exact_match": 0,
+    "r1_exact_match": 0,
+    "remote_refs": [
+     "https://json.schemastore.org/hatch.json",
+     "https://json.schemastore.org/maturin.json",
+     "https://json.schemastore.org/partial-black.json",
+     "https://json.schemastore.org/partial-cibuildwheel.json",
+     "https://json.schemastore.org/partial-mypy.json",
+     "https://json.schemastore.org/partial-pdm.json",
+     "https://json.schemastore.org/partial-poe.json",
+     "https://json.schemastore.org/partial-poetry.json",
+     "https://json.schemastore.org/partial-pyright.json",
+     "https://json.schemastore.org/partial-repo-review.json",
+     "https://json.schemastore.org/partial-scikit-build.json",
+     "https://json.schemastore.org/partial-setuptools-scm.json",
+     "https://json.schemastore.org/partial-setuptools.json",
+     "https://json.schemastore.org/partial-taskipy.json",
+     "https://json.schemastore.org/partial-tox.json",
+     "https://json.schemastore.org/ruff.json",
+     "https://json.schemastore.org/tombi.json",
+     "https://json.schemastore.org/uv.json"
+    ],
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 1,
+    "outcome": "both_wrong",
+    "r0_exact_match": 0,
+    "r1_exact_match": 0,
+    "remote_refs": [
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/env",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/imagePullPolicy",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/moduleSettings/properties/image",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/moduleType",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/restartPolicy",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/startupOrder",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/definitions/status",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/properties/$edgeAgent/properties/properties.desired/properties/runtime",
+     "https://json.schemastore.org/azure-iot-edgeagent-deployment-1.1.json#/properties/$edgeAgent/properties/properties.desired/properties/schemaVersion",
+     "https://json.schemastore.org/azure-iot-edgehub-deployment-1.2.json#/properties/$edgeHub"
+    ],
+    "task": "benchson_fix_schemas"
+   }
+  ]
+ },
+ "representative_cases": {
+  "create/improvement": [
+   {
+    "doc_id": 39,
+    "name": "vsext",
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 9,
+    "name": "bettercodehub",
+    "task": "benchson_create_schemas"
+   },
+   {
+    "doc_id": 28,
+    "name": "mocharc",
+    "task": "benchson_create_schemas"
+   }
+  ],
+  "create/regression": [
+   {
+    "doc_id": 11,
+    "name": "o7499",
+    "task": "benchson_create_Github_easy"
+   },
+   {
+    "doc_id": 5,
+    "name": "sp_402_Normalized",
+    "task": "benchson_create_Snowplow"
+   },
+   {
+    "doc_id": 12,
+    "name": "o60870",
+    "task": "benchson_create_Github_medium"
+   }
+  ],
+  "fix/improvement": [
+   {
+    "doc_id": 21,
+    "name": "o41500",
+    "task": "benchson_fix_Github_hard"
+   },
+   {
+    "doc_id": 13,
+    "name": "o50685",
+    "task": "benchson_fix_Github_medium"
+   },
+   {
+    "doc_id": 28,
+    "name": "o60171",
+    "task": "benchson_fix_Github_hard"
+   }
+  ],
+  "fix/regression": [
+   {
+    "doc_id": 11,
+    "name": "o7499",
+    "task": "benchson_fix_Github_easy"
+   },
+   {
+    "doc_id": 23,
+    "name": "o7540",
+    "task": "benchson_fix_Github_medium"
+   },
+   {
+    "doc_id": 6,
+    "name": "partial-tox",
+    "task": "benchson_fix_schemas"
+   }
+  ],
+  "modify/improvement": [
+   {
+    "doc_id": 11,
+    "name": "o7499",
+    "task": "benchson_modify_Github_easy"
+   },
+   {
+    "doc_id": 12,
+    "name": "o47656",
+    "task": "benchson_modify_Github_medium"
+   },
+   {
+    "doc_id": 5,
+    "name": "o26197",
+    "task": "benchson_modify_Github_medium"
+   }
+  ],
+  "modify/regression": [
+   {
+    "doc_id": 7,
+    "name": "o27788",
+    "task": "benchson_modify_Github_medium"
+   },
+   {
+    "doc_id": 32,
+    "name": "o60871",
+    "task": "benchson_modify_Github_hard"
+   },
+   {
+    "doc_id": 21,
+    "name": "kb_651_Normalized",
+    "task": "benchson_modify_Kubernetes"
+   }
+  ]
+ },
+ "reproduces_reported_numbers": {
+  "both_correct": true,
+  "both_wrong": true,
+  "r0_correct_337": true,
+  "r0_only_correct": true,
+  "r1_correct_349": true,
+  "r1_only_correct": true,
+  "sign_test_p_0.1409": true
+ },
+ "rows": 450,
+ "stages": {
+  "all": {
+   "r0": {
+    "correct": 337,
+    "invalid_json": 32,
+    "schema_invalid": 28,
+    "schema_valid_wrong_content": 53
+   },
+   "r1": {
+    "correct": 349,
+    "invalid_json": 27,
+    "schema_invalid": 24,
+    "schema_valid_wrong_content": 50
+   }
+  },
+  "create": {
+   "r0": {
+    "correct": 87,
+    "invalid_json": 17,
+    "schema_invalid": 18,
+    "schema_valid_wrong_content": 28
+   },
+   "r1": {
+    "correct": 84,
+    "invalid_json": 14,
+    "schema_invalid": 19,
+    "schema_valid_wrong_content": 33
+   }
+  },
+  "fix": {
+   "r0": {
+    "correct": 115,
+    "invalid_json": 12,
+    "schema_invalid": 9,
+    "schema_valid_wrong_content": 14
+   },
+   "r1": {
+    "correct": 125,
+    "invalid_json": 8,
+    "schema_invalid": 5,
+    "schema_valid_wrong_content": 12
+   }
+  },
+  "modify": {
+   "r0": {
+    "correct": 135,
+    "invalid_json": 3,
+    "schema_invalid": 1,
+    "schema_valid_wrong_content": 11
+   },
+   "r1": {
+    "correct": 140,
+    "invalid_json": 5,
+    "schema_valid_wrong_content": 5
+   }
+  }
+ },
+ "unavailable": [
+  "generation length in tokens / whether the 2048-token limit or the stop sequence ended a generation (not recorded in predictions.jsonl)",
+  "per-example logits / loss (not recorded)",
+  "run-to-run variance (one training run per arm)"
+ ]
+}
