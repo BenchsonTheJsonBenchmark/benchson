@@ -1,0 +1,193 @@
+{
+  "content": {
+    "artifact_sha256": {
+      "adapter/adapter_config.json": "9fffa9756a9845c190212f8a7e7b8d4c930f966a4a533d175e62ab7daf5a0bc6",
+      "adapter/adapter_model.safetensors": "7f2f2cf6a387c72751ef7fd17aaa7524f0e94b16a1a2c674cfa0473f98c8c08a",
+      "checks.json": "1353f3513b2c5fe68b5fd97d0d77f0bbe12125ba6b2d7a74a111ce991e6da1c2",
+      "checksums.json": "0a0f9fb13376e9454e6e575b4aa298df68ce528da0c2a852862839baea7f8606",
+      "diagnostics.json": "916f58f4d7e30715912c12c7fd7c6393b326567b03bf84edf0e7d16edb2c21a1",
+      "gate.json": "799c6605ef4821045f7ac9a195c6d88eead0096770f40a1c54b03491f9c173d6",
+      "observations.json": "304a33655c86917767b223a447e5e746bef5bd17532f5d4e2e2a77ebb2d97264",
+      "preflight.json": "072a04faa1d62c90d1f1f2459772b2d03e03526352b8bbd1dce86d9744b19257",
+      "run_metadata.json": "3f0b757a94d78284e424603f478bc952accebb8426f993498cc22fa92d9ef3b8",
+      "status.json": "41e88dd84436a9551b8a689dfe65d274a4782fe30b5d74c861cca49d60d1b27f",
+      "wrapper_report.json": "01aed1d186846e49806cf6ce45669cd3807495d3e38b4bd7d665728aa375f181"
+    },
+    "audit_observed": {
+      "eval_forwards": 261,
+      "first_violations": [],
+      "n_violating_passes": 0,
+      "rows": {
+        "total": 20835,
+        "with_supervision": 15816,
+        "without_activation_offset": 5010,
+        "without_supervision": 5019
+      },
+      "train_forwards": 9375
+    },
+    "checksums_json_entries_verified": 22,
+    "classification": {
+      "digest": "f3f5cc368c6dff55fa00eafdcc3a61c0d81a9d560442c9fac70fb764faf5e49e",
+      "first_protocol_mismatches": [],
+      "invocation_ids": [
+        100264,
+        78191,
+        100265
+      ],
+      "max_length": 2048,
+      "protocol_mismatches": 0,
+      "rows_classified": 6945,
+      "train": {
+        "by_task": {
+          "create": {
+            "invocation_absent_no_supervision": 401,
+            "invocation_present_supervised": 1875
+          },
+          "fix": {
+            "invocation_absent_no_supervision": 670,
+            "invocation_present_no_supervision": 3,
+            "invocation_present_supervised": 1547
+          },
+          "modify": {
+            "invocation_absent_no_supervision": 426,
+            "invocation_present_supervised": 1328
+          }
+        },
+        "classes": {
+          "invocation_absent_no_supervision": 1497,
+          "invocation_absent_supervised": 0,
+          "invocation_present_no_supervision": 3,
+          "invocation_present_supervised": 4750
+        },
+        "cut_by_truncation_rows": 1497,
+        "inactive_rows": 1497,
+        "never_present_rows": 0,
+        "rows": 6250,
+        "supervised_rows": 4750,
+        "supervised_tokens": 568037,
+        "unsupervised_rows": 1500
+      },
+      "val": {
+        "by_task": {
+          "create": {
+            "invocation_absent_no_supervision": 15,
+            "invocation_present_supervised": 43
+          },
+          "fix": {
+            "invocation_absent_no_supervision": 16,
+            "invocation_present_supervised": 42
+          },
+          "modify": {
+            "invocation_absent_no_supervision": 142,
+            "invocation_present_supervised": 437
+          }
+        },
+        "classes": {
+          "invocation_absent_no_supervision": 173,
+          "invocation_absent_supervised": 0,
+          "invocation_present_no_supervision": 0,
+          "invocation_present_supervised": 522
+        },
+        "cut_by_truncation_rows": 173,
+        "inactive_rows": 173,
+        "never_present_rows": 0,
+        "rows": 695,
+        "supervised_rows": 522,
+        "supervised_tokens": 56928,
+        "unsupervised_rows": 173
+      }
+    },
+    "code": {
+      "archive_sha256": "5a669bc8030858e3093ffe705d008800944c5073c932956df992985046cbebd6",
+      "current_r2_full_sha256": "378429bb1f31b5950c3bfd2df6eb0fb3a54851bd0cc64e342d1fa43cdc0b6d40",
+      "historical_pinned_sha256": {
+        "r2_full.py": "5a669bc8030858e3093ffe705d008800944c5073c932956df992985046cbebd6",
+        "r2_trainer.py": "0d1e9e502e490d376cc05a093265203a0f1d1e79c7c77ddc970ef305c5043045",
+        "run_r2.py": "399208677c070dbe66bfac510bafb1eca7bfb021396f9f71dba6e061fcbb551c"
+      },
+      "original_train_lora_sha256": "da2fb654291706e590a86e7074350b412cc19b442dfd13b0e728858a31845154",
+      "recorded_script_sha256": {
+        "eval_r0_plan.py": "5198a23c29fa61241c8c1f48d18a7119523df9188e9306f1847e4741d2f3b436",
+        "r0_trainer.py": "58f0c56ed0708a0dc471c1d9293adc9d0b545c915f0b7653b4d30785f2716f9f",
+        "r1_plan.py": "628fd7c01de2e90e19b18ac191be1b82741d902145899b706f63c3adb76e58fc",
+        "r2_alora_cpu_check.py": "3d97bae9535f4f419c0b24220f86bd8635c6c05bcf013b273f113fa128ab6f9f",
+        "r2_full.py": "5a669bc8030858e3093ffe705d008800944c5073c932956df992985046cbebd6",
+        "r2_lmeval_probe.py": "095b85ead7b632812032bbb1b40361ba699ee7b872458a40fcc2e4b5c475c93c",
+        "r2_smoke.py": "b2e9fa06e73003cd552220b5114b4cd038d6519cdbfdea8caff420be783dbf35",
+        "r2_smoke_trainer.py": "462e4dda640cfc9c18cf0b18691f831ef5a90b76da414923a6d736990b65bc60",
+        "r2_trainer.py": "0d1e9e502e490d376cc05a093265203a0f1d1e79c7c77ddc970ef305c5043045",
+        "run_r2.py": "399208677c070dbe66bfac510bafb1eca7bfb021396f9f71dba6e061fcbb551c",
+        "run_r2_smoke.py": "cfcac141fc9a000f8784bc77b62e9e11605873cd1d96e6fc9bf3acfe07702f5f",
+        "run_train_lora.py": "783118fa4d956180a6fa3d113b7f673ac65ed47131a017c073a9aceeb15bee3b",
+        "smoke_plan.py": "53ee8b353bd19ff1a1ab647c1bc7242536a8599c7ad5cb9491a87f10d799ee1a",
+        "smoke_trainer.py": "a7d37b414848345eae7fadc1b26962b4ba2e124f1f762fde65083ff98712a71c",
+        "zero_safe_core.py": "f8c7c7e5448760c6a97e64ed1a34ef1ebc2ebe06bbd406535c3889a9cb286d8e",
+        "zero_safe_trainer.py": "da1806046f4a8d5ce092b4dac1cab02b5e69495430171eb4ba9ff21b6f35cb4e"
+      }
+    },
+    "cpu_check": {
+      "job_dir": "25099573",
+      "summary_sha256": "679f07c79a4a704ff2117651a8d5f49b05551694fe2c0d60eb4af97cd9e950cb",
+      "verdict": "PASS"
+    },
+    "expected_counters": {
+      "active_but_unsupervised": 9,
+      "eval_forwards": 261,
+      "total": 20835,
+      "train_forwards": 9375,
+      "with_supervision": 15816,
+      "without_activation_offset": 5010,
+      "without_supervision": 5019
+    },
+    "failed_checks_observed": [
+      {
+        "detail": "5010 row(s) had no activation offset (aLoRA inactive for them)",
+        "essential": true,
+        "name": "R2T05 every real forward pass: PEFT passed the independently computed offsets to all 280 modules, supervised tokens inside the active window (9375 training, 261 evaluation passes)"
+      }
+    ],
+    "inputs": {
+      "data_sha256": "9f8fc58ff78c433e68335b553ef835029655b3ba6cf648c0f042c508fee4caeb",
+      "manifest_sha256": "364b881508af95dc51d39777f1c788a42127053a6a87f657ad21b2e47223588b",
+      "model_revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+      "snapshot_files_sha256": {
+        "chat_template.jinja": "fed2756d2d24e127b951dcf139d0b03ab7db8ef23a456128ebc9c2db4901d476",
+        "special_tokens_map.json": "c08676c49fd7969a3130f72be6d4bf34da66aa484a6e21dffe359893a1bd5f2e",
+        "tokenizer.json": "e2bad66439538cb4d5a7580680932432ed9ece9d3b8577e675512bdf11599253",
+        "tokenizer_config.json": "a5ec5daab12ba090a90f3dd169c8f9c275557013a87b9c1258dc7cb497a35c86"
+      }
+    },
+    "limitations": [
+      "Aggregate runtime evidence only: the original auditor kept counters, not row identifiers, so individual historical forward passes are not reconstructed; the reconciliation compares exact aggregate counts with an independent row-level classification of the frozen inputs.",
+      "sha256 hash binding of the run artifacts and the adapter, not a cryptographic signature: it detects any change after verification, it does not prove who ran it.",
+      "The run's status.json remains FAILED_VERIFICATION (exit 4); only evaluation code that explicitly accepts this record treats the run as usable."
+    ],
+    "pattern_id": "R2T05 unconditional inactive-row clause (job 25101417)",
+    "problems": [],
+    "run_name": "r2-25101417-r0",
+    "status_observed": {
+      "evaluated": false,
+      "exit_code": 4,
+      "n_train": 6250,
+      "n_val": 695,
+      "phases": {
+        "preflight": null,
+        "training": null,
+        "verification": "1 essential check(s) failed: R2T05 every real forward pass: PEFT passed the independently computed offsets to all 280 modules, supervised tokens inside the active window (9375 training, 261 evaluation passes)"
+      },
+      "status": "FAILED_VERIFICATION",
+      "total_steps": 1173,
+      "warnings": []
+    },
+    "train_job": "25101417",
+    "verdict": "PASS",
+    "verifier_sha256": {
+      "r2_alora_cpu_check.py": "3d97bae9535f4f419c0b24220f86bd8635c6c05bcf013b273f113fa128ab6f9f",
+      "r2_retro_verify.py": "66273e7162e8d837ceb1cd2723379c22b25210ca12bd59ce04b900ddad1f47f2",
+      "r2_smoke.py": "b2e9fa06e73003cd552220b5114b4cd038d6519cdbfdea8caff420be783dbf35"
+    }
+  },
+  "created_unix": 1796391470.9078948,
+  "format": "r2-retro-verification/1",
+  "record_sha256": "9f815251cc7b29f18d914403e61e2972b70ed7b8ce6d061dd4e1ca9b950fece4"
+}

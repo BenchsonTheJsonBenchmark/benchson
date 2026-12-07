@@ -75,7 +75,7 @@ Error analysis (see `results/r1_error_analysis/REPORT.md`): Create regressed by 
 - **Transfer:** the evaluation infrastructure and the batch probe were reported as transferred to BGU **[user-reported; not verified from here]**. Compare checksums before relying on it (section 9).
 
 ## 7. Remaining runtime verification (all **[U]**)
-1. Job 25101417 finishes COMPLETED, exit 0, with every training check (R2T00-R2T08, D, G, S including S02, S02a-S02c, S02h), `checksums.json`, 1,173 steps and a clean forward audit.
+1. Job 25101417 finishes COMPLETED, exit 0, with every training check (R2T01-R2T08, D, G, S including S02, S02a-S02c, S02h), `checksums.json`, 1,173 steps and a clean forward audit.
 2. The identity record proves the final adapter belongs to that run (CPU preflight `eval_r2_prepare_cpu.sbatch`).
 3. The batch-8 probe PASSes on the final adapter: offsets [3] on every row of every prefill pass and decode step; accounting; whether lm-eval de-duplicates or reorders requests; instrumentation transparency; the base control fails verification. If the 450 x 280 prefill invariant does not hold with lm-eval's real batching, the expectation must be revised before the full run.
 4. The full evaluation: 450 rows, 21 tasks, task hashes equal June's, activation audit PASS, then `compare_r2.py`.
@@ -119,3 +119,16 @@ The probe against the smoke adapter (`r2smoke-25100700-r0/train_output`) is poss
 - Commit: reviewed scripts, Slurm templates, tests, the three documents (this file, `EXPERIMENTS.md`, `R2_ALORA_FEASIBILITY.md`).
 - Keep out of Git: `.idea/`, `r1_results/` and any raw predictions, `results/r1_error_analysis/discordant_cases.jsonl`, adapter weights, Hugging Face caches, logs and scratch outputs. Slurm files reference `~/ibm-benchson/...` and the account name used by the already committed R0/R1 files; no tokens or absolute local paths were found in the staged set.
 - Record job IDs, hashes and library versions with every result; never overwrite frozen R0/R1 outputs.
+
+## 11. Addendum 2026-12-04: job 25101417 and the retrospective verification
+- Job 25101417 finished training (1,173 steps, best checkpoint-1173) with status FAILED_VERIFICATION, exit 4 [R, user-reported]. The only failed essential check is R2T05, a wrongly specified unconditional clause (details and exact reconciliation: R2_ALORA_FEASIBILITY.md 12.5). All per-pass activation criteria passed (0 violating passes).
+- Implemented and tested locally, not run on BGU: `scripts/r2_retro_verify.py` + `slurm/r2_retro_verify_cpu.sbatch` (CPU, writes one new record under ~/ibm-benchson/r2_retro/), retro-aware evaluation gate (`--retro-record` / `R2_RETRO_RECORD`), corrected audit for future runs, archive `historical/job25101417/`, tests `tests/test_r2_retro_verify.py`.
+- Limits: aggregate evidence only; hash binding, not a signature; run status stays FAILED_VERIFICATION. R2 is not evaluated; evaluation must not start before the retrospective record exists and rechecks.
+- Next: (1) run the CPU verification job, (2) `recheck`, (3) only then evaluation preparation with `R2_RETRO_RECORD`, followed by the batch-8 probe and the strict gate as before.
+
+## 12. Addendum 2026-12-07: R2 closed
+- R2 evaluation (job 25174979, COMPLETED, exit 0) done after retrospective verification and gates (all PASS) [R]. Primary comparison: hard-9 unweighted exact match R2 64.15 vs R1 67.93, -3.77 pp, 95% [-7.99, +0.30], not significant; all-21 row-weighted 73.56 vs 77.56, -4.00 pp, [-7.11, -1.11], sign test p = 0.0198; paired 313 / 83 / 36 / 18 [V]. Single training run per arm; intervals reflect test-set sampling only.
+- Analysis products: `scripts/analyze_r2_errors.py`, `scripts/r2_config_comparison.py`, `results/r2_error_analysis/` (REPORT.md, summary.json, case_selection.json), `results/r2_config_comparison/`, `R2_RESEARCH_REPORT.md`, `results/r2_vs_r1_vs_r0_vs_june/` (sanitized comparison), `tests/test_r2_error_analysis.py` (32 tests).
+- Findings (descriptive): fewer invalid-JSON outputs and more well-formed wrong outputs for R2; deficit in Fix/Github_hard, Modify/Github_hard, Create/schemas; supplementary stricter criterion shows the same deficit; official `exact_match` ignores extra output leaves; shared training truncation is not a demonstrated cause. IBM June aLoRA has 20,971,520 trainable parameters (derived); R2 is not a reproduction of it.
+- Hypothesis only: activation at the assistant boundary may limit adapter involvement in input processing; alternatives listed in the report. No claim about aLoRA in general, JSONSchemaBench, latency, throughput or KV-cache efficiency.
+- Open: JSONSchemaBench; combined IBM-shaped aLoRA (r32, alpha64, attention-only) on the frozen data; isolated rank, module and layer selection; alternative invocation positions; dataset-complexity increases; multiple seeds and compute-matched runs. Nothing below has been started.

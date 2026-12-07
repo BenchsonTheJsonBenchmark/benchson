@@ -238,7 +238,7 @@ class ForwardAudit:
     def __init__(self, max_violations=MAX_OBSERVER_VIOLATIONS):
         self.max_violations = max_violations
         self.counts = {"train": 0, "eval": 0}
-        self.rows = {"with_supervision": 0, "without_supervision": 0, "without_activation_offset": 0, "total": 0}
+        self.rows = {"with_supervision": 0, "without_supervision": 0, "without_activation_offset": 0, "supervised_without_activation_offset": 0, "total": 0}
         self.violations = []
         self.n_violations = 0
 
@@ -254,6 +254,8 @@ class ForwardAudit:
         self.rows["with_supervision"] += sum(1 for x in first_sup if x is not None)
         self.rows["without_supervision"] += sum(1 for x in first_sup if x is None)
         self.rows["without_activation_offset"] += sum(1 for x in first_off if x is None)
+        offs = list(first_off) + [None] * (len(ids) - len(first_off))
+        self.rows["supervised_without_activation_offset"] += sum(1 for s, o in zip(first_sup, offs) if s is not None and o is None)
         if probs:
             self.n_violations += 1
             if len(self.violations) < 20:
@@ -276,8 +278,18 @@ def audit_problems(summary, n_train, n_val, micro_batch=2):
         probs.append(f"only {summary['train_forwards']} training forwards were audited, expected at least {n_train * R.EPOCHS // micro_batch}")
     if summary["eval_forwards"] < 1:
         probs.append("no evaluation forward pass was audited")
-    if summary["rows"]["without_activation_offset"]:
-        probs.append(f"{summary['rows']['without_activation_offset']} row(s) had no activation offset (aLoRA inactive for them)")
+    # CORRECTED 2026-12-04 (see controlled_experiment/historical/job25101417/README.md). The first version of this function failed on ANY row without an activation offset. That is wrong: a row whose invocation
+    # sequence was cut away by the 2048-token truncation has no supervised token (the original masking gives it all -100 labels), so aLoRA is correctly inactive for it. What must never happen is a row WITH
+    # supervised tokens and no activation, which ForwardAudit.add counts exactly and forward_record_problems already rejects pass by pass; both stay mandatory here.
+    rows = summary.get("rows") or {}
+    sup_no_off = rows.get("supervised_without_activation_offset")
+    if sup_no_off is None:
+        probs.append("the audit summary lacks the supervised_without_activation_offset counter (a summary of the historical run 25101417 is verified by r2_retro_verify, not here)")
+    elif sup_no_off:
+        probs.append(f"{sup_no_off} row(s) WITH supervised tokens had no activation offset: aLoRA was inactive where it must be active")
+    inactive, unsupervised = rows.get("without_activation_offset"), rows.get("without_supervision")
+    if inactive is None or unsupervised is None or inactive > unsupervised:
+        probs.append(f"rows without an activation offset ({inactive}) exceed rows without supervised tokens ({unsupervised}): inactivity is only acceptable for rows without supervision")
     return probs
 
 

@@ -1,0 +1,1059 @@
+{
+ "cases": [
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 28,
+   "family": "fix",
+   "input_chars": 1591,
+   "name": "o60171",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 1559,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "invalid_json",
+     "syntax_error_complete"
+    ],
+    "json_error": {
+     "chars": 1592,
+     "kind": "Extra data",
+     "rel_pos": 0.9792713567839196
+    },
+    "leaf_diff_vs_reference": [
+     "output is not valid JSON"
+    ],
+    "pred_chars": 1592,
+    "schema_violation_keyword": null,
+    "stage": "invalid_json"
+   },
+   "schema_chars": 1803,
+   "schema_props": 40,
+   "stratum": "Fix/Github_hard",
+   "stratum_size": 9,
+   "target_chars": 1559,
+   "target_leaves": 43,
+   "task": "benchson_fix_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 13,
+   "family": "fix",
+   "input_chars": 1684,
+   "name": "o30342",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 1688,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 2,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 0,
+    "flags": [
+     "value_mismatch",
+     "collateral_edit"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/name: expected \"crvserver1\", got \"crvserver1_new\"",
+     "/newname: expected \"crvserver1_new\", got \"crvserver1\""
+    ],
+    "pred_chars": 1688,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 4017,
+   "schema_props": 70,
+   "stratum": "Fix/Github_hard",
+   "stratum_size": 9,
+   "target_chars": 1688,
+   "target_leaves": 70,
+   "task": "benchson_fix_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 5,
+   "family": "fix",
+   "input_chars": 939,
+   "name": "o21291",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 931,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 1,
+     "extra_leaves": 1,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 0,
+    "flags": [
+     "schema_invalid",
+     "extra_fields",
+     "value_mismatch",
+     "collateral_edit"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/links: expected {}, got {\"need_ids\": [\"need-12345\"]}",
+     "extra /links/need_ids/0 = \"need-12345\""
+    ],
+    "pred_chars": 957,
+    "schema_violation_keyword": "additionalProperties",
+    "stage": "schema_invalid"
+   },
+   "schema_chars": 15557,
+   "schema_props": 99,
+   "stratum": "Fix/Github_hard",
+   "stratum_size": 9,
+   "target_chars": 931,
+   "target_leaves": 20,
+   "task": "benchson_fix_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 9,
+   "family": "modify",
+   "input_chars": 1722,
+   "instruction": "Could you remove the first 2 items from the \"data\" list?",
+   "name": "o28610",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 56,
+     "targeted_reproduced": 56
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 12,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 18,
+     "targeted_paths": 56,
+     "targeted_reproduced": 37
+    },
+    "exact_match": 0,
+    "flags": [
+     "extra_fields",
+     "value_mismatch",
+     "target_change_missed"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/data: expected [], got [{\"id\": 2, \"material_position\": 20, \"type\": {\"id\": 101, \"nam...",
+     "extra /data/0/id = 2",
+     "extra /data/0/material_position = 20",
+     "extra /data/0/type/id = 101",
+     "extra /data/0/type/name = \"image\"",
+     "extra /data/0/type/display_name = \"Image\"",
+     "... 13 more"
+    ],
+    "pred_chars": 560,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 2867,
+   "schema_props": 48,
+   "stratum": "Modify/Github_hard",
+   "stratum_size": 7,
+   "target_chars": 12,
+   "target_leaves": 1,
+   "task": "benchson_modify_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 14,
+   "family": "modify",
+   "input_chars": 951,
+   "instruction": "Can you increase dhcount by 1?",
+   "name": "o30988",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 951,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 1,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 0,
+    "flags": [
+     "value_mismatch",
+     "collateral_edit"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/tls1: expected \"DISABLED\", got \"ENABLED\""
+    ],
+    "pred_chars": 950,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 2492,
+   "schema_props": 37,
+   "stratum": "Modify/Github_hard",
+   "stratum_size": 7,
+   "target_chars": 951,
+   "target_leaves": 37,
+   "task": "benchson_modify_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 10,
+   "family": "modify",
+   "input_chars": 3087,
+   "instruction": "Please set the attribute4format field to \"URI\".",
+   "name": "o30146",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 3085,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 1,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 0,
+    "flags": [
+     "value_mismatch",
+     "collateral_edit"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/attribute10format: expected \"Basic\", got \"URI\""
+    ],
+    "pred_chars": 3083,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 4673,
+   "schema_props": 92,
+   "stratum": "Modify/Github_hard",
+   "stratum_size": 7,
+   "target_chars": 3085,
+   "target_leaves": 92,
+   "task": "benchson_modify_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 39,
+   "family": "create",
+   "grounding_chars": 696,
+   "input_chars": 696,
+   "name": "vsext",
+   "r1": {
+    "edit": null,
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 331,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "missing_fields"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "missing /extensions/0/name (expected \"ESLint\")"
+    ],
+    "pred_chars": 313,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 1075,
+   "schema_props": 7,
+   "stratum": "Create/schemas",
+   "stratum_size": 6,
+   "target_chars": 331,
+   "target_leaves": 9,
+   "task": "benchson_create_schemas",
+   "tier": "schemas"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 28,
+   "family": "create",
+   "grounding_chars": 1667,
+   "input_chars": 1667,
+   "name": "mocharc",
+   "r1": {
+    "edit": null,
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 837,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "value_mismatch"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/file/0: expected \"test/setup.js\", got \"test/**/*.spec.js\""
+    ],
+    "pred_chars": 841,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 2237,
+   "schema_props": 38,
+   "stratum": "Create/schemas",
+   "stratum_size": 6,
+   "target_chars": 837,
+   "target_leaves": 39,
+   "task": "benchson_create_schemas",
+   "tier": "schemas"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 17,
+   "family": "create",
+   "grounding_chars": 1955,
+   "input_chars": 1955,
+   "name": "embrace-config-schema-1.0.0",
+   "r1": {
+    "edit": null,
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 1401,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "missing_fields",
+     "value_mismatch"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/sdk_config/webview/enable: expected false, got true",
+     "/sdk_config/webview/capture_query_params: expected true, got false",
+     "missing /sdk_config/app_exit_info/app_exit_info_traces_limit (expected false)"
+    ],
+    "pred_chars": 1364,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 6399,
+   "schema_props": 51,
+   "stratum": "Create/schemas",
+   "stratum_size": 6,
+   "target_chars": 1401,
+   "target_leaves": 39,
+   "task": "benchson_create_schemas",
+   "tier": "schemas"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 13,
+   "family": "create",
+   "grounding_chars": 333,
+   "input_chars": 333,
+   "name": "o90441",
+   "r1": {
+    "edit": null,
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 201,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "missing_fields"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "missing /comment (expected \"User session identifier\")"
+    ],
+    "pred_chars": 163,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 339,
+   "schema_props": 8,
+   "stratum": "all other rows",
+   "stratum_size": 27,
+   "target_chars": 201,
+   "target_leaves": 8,
+   "task": "benchson_create_Github_easy",
+   "tier": "Github_easy"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 33,
+   "family": "modify",
+   "input_chars": 1421,
+   "instruction": "Could you remove the \u201cdevices\u201d field inside the \u201cweb_app\u201d object?",
+   "name": "o63369",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 1396,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 1,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 0,
+    "flags": [
+     "missing_fields",
+     "collateral_edit"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "missing /web_app/env_file (expected \".env\")"
+    ],
+    "pred_chars": 1376,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 3172,
+   "schema_props": 45,
+   "stratum": "all other rows",
+   "stratum_size": 27,
+   "target_chars": 1396,
+   "target_leaves": 52,
+   "task": "benchson_modify_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r1_only_correct",
+   "doc_id": 5,
+   "family": "create",
+   "grounding_chars": 917,
+   "input_chars": 917,
+   "name": "kb_159_Normalized",
+   "r1": {
+    "edit": null,
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 439,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "value_mismatch"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/metadata/annotations/description: expected \"Example CSI driver for testing\", got \"Example CSI driver for testing.\""
+    ],
+    "pred_chars": 440,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "schema_chars": 18706,
+   "schema_props": 35,
+   "stratum": "all other rows",
+   "stratum_size": 27,
+   "target_chars": 439,
+   "target_leaves": 12,
+   "task": "benchson_create_Kubernetes",
+   "tier": "Kubernetes"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 2,
+   "family": "fix",
+   "input_chars": 908,
+   "name": "o20452",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 4,
+     "extra_leaves": 0,
+     "targeted_paths": 5,
+     "targeted_reproduced": 5
+    },
+    "exact_match": 0,
+    "flags": [
+     "missing_fields",
+     "collateral_edit"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "missing /users/1/launchpad_id (expected \"lp-bob\")",
+     "missing /users/1/user_name (expected \"Bob Johnson\")",
+     "missing /users/1/emails/0 (expected \"<email>\")",
+     "missing /users/1/emails/1 (expected \"<email>\")"
+    ],
+    "pred_chars": 892,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 5,
+     "targeted_reproduced": 5
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 1010,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 2490,
+   "schema_props": 33,
+   "stratum": "Fix/Github_hard",
+   "stratum_size": 1,
+   "target_chars": 1010,
+   "target_leaves": 34,
+   "task": "benchson_fix_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 8,
+   "family": "modify",
+   "input_chars": 2308,
+   "instruction": "Please change the \"name\" field inside \"image\" to \"spill_image_01 (updated)\".",
+   "name": "o23230",
+   "r1": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "invalid_json",
+     "syntax_error_complete"
+    ],
+    "json_error": {
+     "chars": 2319,
+     "kind": "Extra data",
+     "rel_pos": 0.5584303579128935
+    },
+    "leaf_diff_vs_reference": [
+     "output is not valid JSON"
+    ],
+    "pred_chars": 2319,
+    "schema_violation_keyword": null,
+    "stage": "invalid_json"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 2318,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 8262,
+   "schema_props": 75,
+   "stratum": "Modify/Github_hard",
+   "stratum_size": 1,
+   "target_chars": 2318,
+   "target_leaves": 63,
+   "task": "benchson_modify_Github_hard",
+   "tier": "Github_hard"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 18,
+   "family": "create",
+   "grounding_chars": 744,
+   "input_chars": 744,
+   "name": "gematik-test-patients",
+   "r1": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "invalid_json",
+     "structurally_incomplete"
+    ],
+    "json_error": {
+     "chars": 978,
+     "kind": "Expecting ',' delimiter",
+     "rel_pos": 1.0
+    },
+    "leaf_diff_vs_reference": [
+     "output is not valid JSON"
+    ],
+    "pred_chars": 978,
+    "schema_violation_keyword": null,
+    "stage": "invalid_json"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 1,
+    "flags": [
+     "extra_fields"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 933,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 1939,
+   "schema_props": 25,
+   "stratum": "Create/schemas",
+   "stratum_size": 2,
+   "target_chars": 792,
+   "target_leaves": 28,
+   "task": "benchson_create_schemas",
+   "tier": "schemas"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 0,
+   "family": "create",
+   "grounding_chars": 1672,
+   "input_chars": 1672,
+   "name": "aiproj-1.0",
+   "r1": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "value_mismatch"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/ProgrammingLanguage: expected \"CSharp\", got \"Java\""
+    ],
+    "pred_chars": 1336,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 1338,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 6262,
+   "schema_props": 58,
+   "stratum": "Create/schemas",
+   "stratum_size": 2,
+   "target_chars": 1338,
+   "target_leaves": 41,
+   "task": "benchson_create_schemas",
+   "tier": "schemas"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 11,
+   "family": "fix",
+   "input_chars": 2,
+   "name": "o7499",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 2,
+     "targeted_paths": 11,
+     "targeted_reproduced": 10
+    },
+    "exact_match": 0,
+    "flags": [
+     "schema_invalid",
+     "extra_fields",
+     "target_change_missed"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "extra /changes/0/remove = false",
+     "extra /changes/2/replaceWith = null"
+    ],
+    "pred_chars": 299,
+    "schema_violation_keyword": "type",
+    "stage": "schema_invalid"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 2,
+     "targeted_paths": 11,
+     "targeted_reproduced": 10
+    },
+    "exact_match": 1,
+    "flags": [
+     "extra_fields",
+     "target_change_missed"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 297,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 722,
+   "schema_props": 5,
+   "stratum": "R2-improved categories (net gain over R1), other",
+   "stratum_size": 10,
+   "target_chars": 261,
+   "target_leaves": 10,
+   "task": "benchson_fix_Github_easy",
+   "tier": "Github_easy"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 19,
+   "family": "fix",
+   "input_chars": 350,
+   "name": "o67465",
+   "r1": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "invalid_json",
+     "structurally_incomplete"
+    ],
+    "json_error": {
+     "chars": 376,
+     "kind": "Expecting ':' delimiter",
+     "rel_pos": 0.8962765957446809
+    },
+    "leaf_diff_vs_reference": [
+     "output is not valid JSON"
+    ],
+    "pred_chars": 376,
+    "schema_violation_keyword": null,
+    "stage": "invalid_json"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 377,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 2096,
+   "schema_props": 11,
+   "stratum": "R2-improved categories (net gain over R1), other",
+   "stratum_size": 10,
+   "target_chars": 377,
+   "target_leaves": 10,
+   "task": "benchson_fix_Github_medium",
+   "tier": "Github_medium"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 31,
+   "family": "modify",
+   "input_chars": 1635,
+   "instruction": "Please delete the \u201cselfLink\u201d field from the\u202fmetadata.",
+   "name": "kb_899_Normalized",
+   "r1": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "invalid_json",
+     "structurally_incomplete"
+    ],
+    "json_error": {
+     "chars": 1576,
+     "kind": "Expecting property name enclosed in double quotes",
+     "rel_pos": 0.618020304568528
+    },
+    "leaf_diff_vs_reference": [
+     "output is not valid JSON"
+    ],
+    "pred_chars": 1576,
+    "schema_violation_keyword": null,
+    "stage": "invalid_json"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 1,
+     "targeted_paths": 1,
+     "targeted_reproduced": 0
+    },
+    "exact_match": 1,
+    "flags": [
+     "extra_fields",
+     "copied_input_unchanged",
+     "target_change_missed"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 1635,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 24568,
+   "schema_props": 51,
+   "stratum": "R2-improved categories (net gain over R1), other",
+   "stratum_size": 10,
+   "target_chars": 1578,
+   "target_leaves": 42,
+   "task": "benchson_modify_Kubernetes",
+   "tier": "Kubernetes"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 23,
+   "family": "fix",
+   "input_chars": 2,
+   "name": "o7540",
+   "r1": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 26,
+     "targeted_reproduced": 24
+    },
+    "exact_match": 0,
+    "flags": [
+     "value_mismatch",
+     "target_change_missed"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "/contenido/fuente: expected \"Instituto Nacional de Estad\\u00edstica\", got \"Instituto Nacional de Estadistica\""
+    ],
+    "pred_chars": 360,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 26,
+     "targeted_reproduced": 26
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 365,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 718,
+   "schema_props": 6,
+   "stratum": "all other rows",
+   "stratum_size": 11,
+   "target_chars": 365,
+   "target_leaves": 25,
+   "task": "benchson_fix_Github_medium",
+   "tier": "Github_medium"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 17,
+   "family": "create",
+   "grounding_chars": 590,
+   "input_chars": 590,
+   "name": "kb_835_Normalized",
+   "r1": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "missing_fields"
+    ],
+    "json_error": null,
+    "leaf_diff_vs_reference": [
+     "missing /clusterScope (expected false)"
+    ],
+    "pred_chars": 159,
+    "schema_violation_keyword": null,
+    "stage": "schema_valid_wrong_content"
+   },
+   "r2": {
+    "edit": null,
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 182,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 2356,
+   "schema_props": 5,
+   "stratum": "all other rows",
+   "stratum_size": 11,
+   "target_chars": 182,
+   "target_leaves": 10,
+   "task": "benchson_create_Kubernetes",
+   "tier": "Kubernetes"
+  },
+  {
+   "direction": "r2_only_correct",
+   "doc_id": 0,
+   "family": "fix",
+   "input_chars": 934,
+   "name": "kb_1028_Normalized",
+   "r1": {
+    "edit": null,
+    "exact_match": 0,
+    "flags": [
+     "invalid_json",
+     "structurally_incomplete"
+    ],
+    "json_error": {
+     "chars": 925,
+     "kind": "Expecting ',' delimiter",
+     "rel_pos": 0.8648648648648649
+    },
+    "leaf_diff_vs_reference": [
+     "output is not valid JSON"
+    ],
+    "pred_chars": 925,
+    "schema_violation_keyword": null,
+    "stage": "invalid_json"
+   },
+   "r2": {
+    "edit": {
+     "collateral_leaf_mismatches": 0,
+     "extra_leaves": 0,
+     "targeted_paths": 1,
+     "targeted_reproduced": 1
+    },
+    "exact_match": 1,
+    "flags": [],
+    "json_error": null,
+    "leaf_diff_vs_reference": [],
+    "pred_chars": 926,
+    "schema_violation_keyword": null,
+    "stage": "correct"
+   },
+   "schema_chars": 17836,
+   "schema_props": 41,
+   "stratum": "all other rows",
+   "stratum_size": 11,
+   "target_chars": 926,
+   "target_leaves": 25,
+   "task": "benchson_fix_Kubernetes",
+   "tier": "Kubernetes"
+  }
+ ],
+ "method": "Deterministic, documented selection. Strata (per direction): Fix/Github_hard, Modify/Github_hard, Create/schemas, then 'R2-improved categories' (tasks where R2 has a net gain over R1) for the R2-only direction and 'all other'\n    rows for both. In each stratum up to three rows: the smallest, the median-size and the largest by (schema + reference characters), ties by task and doc id. This covers the size range instead of only the readable\n    cases, and contains cases that challenge the hypothesis (e.g. R1-only successes among the smallest documents, R2-only successes among large ones)."
+}

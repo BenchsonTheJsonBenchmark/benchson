@@ -1,0 +1,268 @@
+{
+ "architecture_source": "r2_alora_cpu_check.EXPECTED_ARCH (pinned snapshot, verified by the CPU check)",
+ "architecture_used": {
+  "head_dim": 64,
+  "hidden_size": 2560,
+  "intermediate_size": 8192,
+  "num_attention_heads": 40,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8
+ },
+ "columns": {
+  "ibm_june_alora": {
+   "adapted_modules": 160,
+   "alpha": 64,
+   "alpha_over_r": 2.0,
+   "checkpoint_selection": "last checkpoint (load_best_model_at_end=False)",
+   "dropout": 0.05,
+   "invocation_tokens": [
+    100264,
+    78191,
+    100265
+   ],
+   "layers": "all 40 (layers_to_transform not set)",
+   "name": "IBM June aLoRA (train_alora.py)",
+   "rank": 32,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+   ],
+   "trainable_parameters_derived": 20971520
+  },
+  "ibm_june_lora": {
+   "adapted_modules": 280,
+   "alpha": 32,
+   "alpha_over_r": 2.0,
+   "checkpoint_selection": "best eval loss (load_best_model_at_end=True)",
+   "dropout": 0.05,
+   "invocation_tokens": null,
+   "layers": "all 40 (layers_to_transform not set)",
+   "name": "IBM June LoRA (train_lora.py)",
+   "rank": 16,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "trainable_parameters_derived": 31129600
+  },
+  "r0": {
+   "adapted_modules": 280,
+   "alpha": 32,
+   "alpha_over_r": 2.0,
+   "checkpoint_selection": "best eval loss (checkpoint-507)",
+   "dropout": 0.05,
+   "invocation_tokens": null,
+   "layers": "all 40 (layers_to_transform not set)",
+   "name": "R0: original train_lora.py on the original 3K data (our run 24563938)",
+   "rank": 16,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "trainable_parameters_derived": 31129600
+  },
+  "r1": {
+   "adapted_modules": 280,
+   "alpha": 32,
+   "alpha_over_r": 2.0,
+   "checkpoint_selection": "best eval loss (best step 782 [R])",
+   "dropout": 0.05,
+   "invocation_tokens": null,
+   "layers": "all 40 (layers_to_transform not set)",
+   "name": "R1: same recipe on the enlarged 6,945-row data (run 25046669)",
+   "rank": 16,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "trainable_parameters_derived": 31129600
+  },
+  "r2": {
+   "adapted_modules": 280,
+   "alpha": 32,
+   "alpha_over_r": 2.0,
+   "checkpoint_selection": "best eval loss (checkpoint-1173)",
+   "dropout": 0.05,
+   "invocation_tokens": [
+    100264,
+    78191,
+    100265
+   ],
+   "layers": "all 40 (layers_to_transform not set)",
+   "name": "R2: aLoRA on the R1 data (train job 25101417)",
+   "rank": 16,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "trainable_parameters_derived": 31129600
+  }
+ },
+ "invocation_ids_in_retro_record": [
+  100264,
+  78191,
+  100265
+ ],
+ "invocation_ids_reencoded": [
+  100264,
+  78191,
+  100265
+ ],
+ "invocation_same_string_in_both_june_scripts_and_in_r2": true,
+ "invocation_template": "<|start_of_role|>assistant<|end_of_role|>",
+ "june_scripts": {
+  "train_alora.py": {
+   "argparse_defaults": {
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "max_seq_length": 2048,
+    "model_name": "ibm-granite/granite-4.1-3b",
+    "num_train_epochs": 2,
+    "per_device_train_batch_size": 1,
+    "seed": 2
+   },
+   "docstring_head": "Train an aLoRA (Activated LoRA) adapter on Benchson chat JSONL.\n\nSame code as train_lora.py (same tokenization, loss masking and collator). What differs:\n  - the adapter is an aLoRA: it only switches on after the invocation tokens\n    \"<|start_of_role|>assistant<|end_of_role|>\", so the prompt is read by the base model\n  - adapter shape and defaults follow the original aLoRA run (June 2026):\n    r=32, alpha=64, q/k/v/o only; 2 epochs; batch 1 x 8; weight decay 0.01; seed 2;\n    last checkpoint kept (no best-checkpoint selection)\n\nThe original aLoRA was trained with a different (internal) traine",
+   "lora_config": {
+    "alora_invocation_tokens": "<expr:response_template_ids>",
+    "bias": "none",
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "r": 32,
+    "target_modules": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj"
+    ],
+    "task_type": "<expr:TaskType.CAUSAL_LM>"
+   },
+   "response_template_literal": "<|start_of_role|>assistant<|end_of_role|>",
+   "sha256": "00f07ac77b854af9056e923b250ee5e60708833bfc7761a0d80da1de0226d1b3",
+   "training_arguments": {
+    "bf16": true,
+    "eval_strategy": "epoch",
+    "gradient_accumulation_steps": "<expr:args.gradient_accumulation_steps>",
+    "gradient_checkpointing": false,
+    "learning_rate": "<expr:args.learning_rate>",
+    "load_best_model_at_end": false,
+    "logging_steps": 20,
+    "lr_scheduler_type": "cosine",
+    "num_train_epochs": "<expr:args.num_train_epochs>",
+    "output_dir": "<expr:args.output_dir>",
+    "per_device_train_batch_size": "<expr:args.per_device_train_batch_size>",
+    "report_to": "none",
+    "save_strategy": "epoch",
+    "save_total_limit": 2,
+    "seed": "<expr:args.seed>",
+    "warmup_steps": 0.05,
+    "weight_decay": 0.01
+   }
+  },
+  "train_lora.py": {
+   "argparse_defaults": {
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "max_seq_length": 2048,
+    "model_name": "ibm-granite/granite-4.1-3b",
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 2
+   },
+   "docstring_head": null,
+   "lora_config": {
+    "bias": "none",
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "r": 16,
+    "target_modules": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "task_type": "<expr:TaskType.CAUSAL_LM>"
+   },
+   "response_template_literal": "<|start_of_role|>assistant<|end_of_role|>",
+   "sha256": "da2fb654291706e590a86e7074350b412cc19b442dfd13b0e728858a31845154",
+   "training_arguments": {
+    "bf16": true,
+    "eval_strategy": "epoch",
+    "gradient_accumulation_steps": "<expr:args.gradient_accumulation_steps>",
+    "learning_rate": "<expr:args.learning_rate>",
+    "load_best_model_at_end": true,
+    "logging_steps": 20,
+    "lr_scheduler_type": "cosine",
+    "metric_for_best_model": "eval_loss",
+    "num_train_epochs": "<expr:args.num_train_epochs>",
+    "output_dir": "<expr:args.output_dir>",
+    "per_device_train_batch_size": "<expr:args.per_device_train_batch_size>",
+    "report_to": "none",
+    "save_strategy": "epoch",
+    "save_total_limit": 2,
+    "warmup_steps": 0.05
+   }
+  }
+ },
+ "other_recipe_differences_in_scripts": {
+  "epochs": [
+   3,
+   2
+  ],
+  "grad_accum": [
+   8,
+   8
+  ],
+  "gradient_checkpointing": [
+   null,
+   false
+  ],
+  "per_device_batch": [
+   2,
+   1
+  ],
+  "seed_default": [
+   null,
+   2
+  ],
+  "weight_decay": [
+   null,
+   0.01
+  ]
+ },
+ "parameter_arithmetic": {
+  "attention_only_params_per_unit_rank": 655360,
+  "june_alora_over_june_lora_trainable_ratio": 0.6736842105263158,
+  "mlp_params_per_unit_rank": 1290240,
+  "note": "Doubling the rank from 16 to 32 on the four attention projections gives 20,971,520 parameters, 67.4% of the 7-module r=16 LoRA; rank 32 on q/k/v/o does not compensate exactly for dropping the MLP modules (rank ~47.5 would be needed to match).",
+  "rank_needed_for_attention_only_to_match_31129600": 47.5
+ },
+ "problems": [],
+ "provenance_caveat": "The docstring of train_alora.py states that the original June aLoRA run used a different, internal trainer and that this script reproduces its adapter configuration and Trainer settings with plain PEFT; the README says train_alora.py is new. Values read from it are therefore the documented reproduction of June's aLoRA recipe, not a verified copy of the code that produced the June adapter. This analysis states no intent for IBM's choices.",
+ "r2_is": "a controlled LoRA-versus-aLoRA comparison on the frozen enlarged data (only the activation differs from R1); it is not a reproduction of the June aLoRA recipe (rank, modules, epochs, batch, weight decay, seed and checkpoint selection all differ).",
+ "scaling_note": "alpha/r = 2.0 for every column, so the LoRA scaling factor is identical; the June aLoRA has a larger rank and fewer modules.",
+ "tokenizer_json_sha256": "e2bad66439538cb4d5a7580680932432ed9ece9d3b8577e675512bdf11599253"
+}

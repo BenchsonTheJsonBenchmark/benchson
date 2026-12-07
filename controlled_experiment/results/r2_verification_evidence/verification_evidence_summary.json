@@ -1,0 +1,307 @@
+{
+ "NOT_A_CERTIFICATE": "This is a derived, sanitized summary. It is not an independently valid verification certificate and can be edited without detection. The verification is established only by the original record (published byte-identical beside it), the BGU artifacts it hashes, and `r2_retro_verify.py recheck`.",
+ "arithmetic_cross_checks": {
+  "adapter_config_sha256_in_record_equals_evaluated": true,
+  "adapter_model_sha256_in_record_equals_evaluated": true,
+  "audit_matches_expected_counters": true,
+  "eval_identity_binds_record_file_sha256": true,
+  "total_equals_with_plus_without_supervision": true,
+  "train_data_sha256_equal": true,
+  "train_manifest_sha256_equal": true,
+  "violating_passes": 0
+ },
+ "claims_not_evidenced_locally": {
+  "items": [
+   "recheck job 25128497 (successful `r2_retro_verify.py recheck` against the BGU artifacts)",
+   "CPU preparation job 25128534",
+   "GPU preflight job 25128555"
+  ],
+  "label": "[R] reported by the user, no artifact in this repository"
+ },
+ "evaluation_activation_audit": {
+  "adapter_identity": {
+   "adapter_config_sha256": "9fffa9756a9845c190212f8a7e7b8d4c930f966a4a533d175e62ab7daf5a0bc6",
+   "adapter_model_sha256": "7f2f2cf6a387c72751ef7fd17aaa7524f0e94b16a1a2c674cfa0473f98c8c08a",
+   "best_checkpoint_adapter_sha256": "7f2f2cf6a387c72751ef7fd17aaa7524f0e94b16a1a2c674cfa0473f98c8c08a",
+   "global_step": 1173,
+   "retro_record_sha256_bound_in_identity": "88b95fd4e2d9dad81a75468e21b217bdc5f62d9759fe403e66c7e188f64a633d",
+   "train_job": "25101417",
+   "train_status_of_training_run": "FAILED_VERIFICATION"
+  },
+  "checks": [
+   {
+    "essential": true,
+    "name": "21 tier tasks evaluated (3 families x 7 tiers)",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "n-samples: all 450 test rows present per task, effective rows = June's (full run) or min(limit, n) (smoke)",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "limit recorded by lm-eval is None",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "per-example samples: every task has exactly its expected rows (450 in total)",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "each task's doc ids are 0..n-1, each once",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "predictions.jsonl: all 21 tasks, the expected number of rows, each doc id once",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "config: model is hf",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "config: batch_size 8",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "config: dtype bfloat16",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "config: bootstrap_iters equal",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "config: seeds equal",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "config: no CLI generation overrides",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "config: device cuda:0",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "base model revision is the pinned c0650403... (via snapshot provenance (lm-eval reported no model_sha))",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "model_args: hub id pretrained, optional pinned revision, and peft = the adapter under test",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "model_num_parameters == 3402836480 (June base) + 31129600 (adapter tensors) = 3433966080",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "adapter tensor elements equal the size derived from the base model config.json and adapter r / target_modules",
+    "ok": true
+   },
+   {
+    "essential": false,
+    "name": "model_num_parameters equals June's v2 adapter run (same LoRA shape)",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "chat template identical to June's (sha256)",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "chat template applied: fewshot_as_multiturn and system_instruction as in June",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "tokenizer special tokens and max_length as in June",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "every task: greedy, max_gen_toks 2048, until 4x newline, 0-shot, test split",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "prompt and scoring entry functions in this run equal those embedded in June's results",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "all metrics finite and within [0, 1]",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "per-example exact_match averages to the reported tier score",
+    "ok": true
+   },
+   {
+    "essential": true,
+    "name": "adapter directory unchanged by the evaluation (file set and sha256)",
+    "ok": true
+   },
+   {
+    "essential": false,
+    "name": "this run's own per-sample hashes reproduce its task_hashes (assumed lm-eval algorithm; informational)",
+    "ok": true
+   },
+   {
+    "essential": false,
+    "name": "task_hashes equal June's (same test docs, rendered prompts and targets)",
+    "ok": true
+   },
+   {
+    "essential": false,
+    "name": "lm-eval version equal to June's",
+    "ok": true
+   },
+   {
+    "essential": false,
+    "name": "transformers version equal to June's evaluation",
+    "ok": true
+   }
+  ],
+  "checks_ok": 30,
+  "checks_total": 30,
+  "essential_ok": 25,
+  "essential_total": 25,
+  "evaluation_status": "COMPLETED",
+  "mode": "r0",
+  "observer": {
+   "by_phase": {
+    "decode": {
+     "T_values": [
+      1
+     ],
+     "call_groups": 2,
+     "offsets": [
+      3
+     ],
+     "total_n": 6611920
+    },
+    "prefill": {
+     "T_values": "varies (prefill lengths)",
+     "call_groups": 57,
+     "offsets": [
+      3
+     ],
+     "total_n": 15960
+    }
+   },
+   "call_groups": 59,
+   "installed": true,
+   "offsets_seen": [
+    3
+   ],
+   "peft_version": "0.19.1",
+   "total_n": 6627880
+  },
+  "r2_context": {
+   "activation_audit_ok": true,
+   "activation_audit_problems": [],
+   "evaluation_exit_code": 0,
+   "r0_runner_exit_code": 0
+  }
+ },
+ "format": "r2-verification-evidence-summary/1",
+ "provenance": {
+  "derived_by": "controlled_experiment/scripts/summarize_r2_verification.py",
+  "evaluation_job": "25174979",
+  "expected_record_file_sha256_checked": "88b95fd4e2d9dad81a75468e21b217bdc5f62d9759fe403e66c7e188f64a633d",
+  "note_hashes": "the file sha256 is what the evaluation identity binds; the internal record_sha256 is the record's self-hash over its format and content; both are valid and distinct",
+  "original_record_created_unix": 1796391470.9078948,
+  "original_record_file": "r2_retro_verification.json",
+  "original_record_file_sha256": "88b95fd4e2d9dad81a75468e21b217bdc5f62d9759fe403e66c7e188f64a633d",
+  "original_record_format": "r2-retro-verification/1",
+  "original_record_internal_record_sha256": "9f815251cc7b29f18d914403e61e2972b70ed7b8ce6d061dd4e1ca9b950fece4",
+  "original_record_job": "25128435",
+  "original_record_unmodified": true
+ },
+ "record_facts": {
+  "audit_observed": {
+   "eval_forwards": 261,
+   "first_violations": [],
+   "n_violating_passes": 0,
+   "rows": {
+    "total": 20835,
+    "with_supervision": 15816,
+    "without_activation_offset": 5010,
+    "without_supervision": 5019
+   },
+   "train_forwards": 9375
+  },
+  "checksums_json_entries_verified": 22,
+  "classification": {
+   "invocation_ids": [
+    100264,
+    78191,
+    100265
+   ],
+   "protocol_mismatches": 0,
+   "rows_classified": 6945,
+   "train": {
+    "cut_by_truncation_rows": 1497,
+    "rows": 6250,
+    "supervised_rows": 4750,
+    "supervised_tokens": 568037,
+    "unsupervised_rows": 1500
+   },
+   "val": {
+    "cut_by_truncation_rows": 173,
+    "rows": 695,
+    "supervised_rows": 522,
+    "supervised_tokens": 56928,
+    "unsupervised_rows": 173
+   }
+  },
+  "cpu_check": {
+   "job_dir": "25099573",
+   "summary_sha256": "679f07c79a4a704ff2117651a8d5f49b05551694fe2c0d60eb4af97cd9e950cb",
+   "verdict": "PASS"
+  },
+  "exit_code_of_training_run": 4,
+  "expected_counters": {
+   "active_but_unsupervised": 9,
+   "eval_forwards": 261,
+   "total": 20835,
+   "train_forwards": 9375,
+   "with_supervision": 15816,
+   "without_activation_offset": 5010,
+   "without_supervision": 5019
+  },
+  "limitations": [
+   "Aggregate runtime evidence only: the original auditor kept counters, not row identifiers, so individual historical forward passes are not reconstructed; the reconciliation compares exact aggregate counts with an independent row-level classification of the frozen inputs.",
+   "sha256 hash binding of the run artifacts and the adapter, not a cryptographic signature: it detects any change after verification, it does not prove who ran it.",
+   "The run's status.json remains FAILED_VERIFICATION (exit 4); only evaluation code that explicitly accepts this record treats the run as usable."
+  ],
+  "model_revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+  "pattern_id": "R2T05 unconditional inactive-row clause (job 25101417)",
+  "problems": [],
+  "run_name": "r2-25101417-r0",
+  "status_of_training_run_itself": "FAILED_VERIFICATION",
+  "train_job": "25101417",
+  "verdict": "PASS"
+ },
+ "revalidation_with_record_problems": [],
+ "what_is_not": "The aggregate audit counted rows, not row identifiers (the record's own limitations); full re-derivation needs the BGU run directory.",
+ "what_is_verified_here": "[V] the published record is byte-identical to the one whose hash the evaluation bound, passes record_problems, and its counters are arithmetically consistent with the evaluation observer. The evaluation produced 59 observed call groups with activation offset 3 only and activation_audit_ok true."
+}

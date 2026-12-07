@@ -485,6 +485,81 @@ def preds(agg, order_seed=0):
     return rows
 
 
+class TestRealSubprocessIntegration(unittest.TestCase):
+    """Job 25129450: run_eval_r0.main calls subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT); the R2 shim had no STDOUT. The preflight-only path returns before that call and the other tests mocked
+    R.main, so nothing executed it. Here the REAL run_eval_r0.main runs through run_eval_r2.main and spawns a REAL child (a tiny stand-in for r2_lm_eval_entry.py); only the heavy preparation is stubbed."""
+
+    FAKE = (
+        "import json, os, sys\n"
+        "print('CHILD-STDOUT-LINE'); print('CHILD-STDERR-LINE', file=sys.stderr)\n"
+        "json.dump({'argv': sys.argv[1:], 'observer': os.environ.get('R2_EVAL_OBSERVER_JSON')}, open(os.environ['FAKE_CHILD_REPORT'], 'w'))\n"
+        "sys.exit(int(os.environ['FAKE_CHILD_RC']))\n")
+
+    def run_case(self, rc):
+        g = TestRunnerGuard()
+        with tempfile.TemporaryDirectory() as d:
+            run, out, idp, base = g.world(d)
+            fake = os.path.join(d, "fake_entry.py")
+            with open(fake, "w") as f:
+                f.write(self.FAKE)
+            report = os.path.join(d, "child_report.json")
+            snap = os.path.join(d, "snap")
+            os.mkdir(snap)
+            prep = {"ok": True, "checks": [], "tasks_dir": os.path.join(d, "tasks"), "facts": {}}
+            orig_guard, orig_sub = E.adapter_problems, RUN.R.subprocess
+            try:
+                with mock.patch.object(RUN.R.PF, "prepare", return_value=prep), mock.patch.object(RUN.R.PF, "default_snapshot_dir", return_value=snap), \
+                        mock.patch.object(RUN.R.E, "model_provenance", return_value={}), mock.patch.object(RUN, "ENTRY", fake), \
+                        mock.patch.dict(os.environ, {"FAKE_CHILD_RC": str(rc), "FAKE_CHILD_REPORT": report}):
+                    code = RUN.main(g.args(run, out, idp, base))
+            finally:
+                E.adapter_problems, RUN.R.subprocess = orig_guard, orig_sub
+            rd = os.path.join(base, "eval-r2-9-r0")
+            log = read(os.path.join(rd, "lm_eval.log"))
+            child = json.loads(read(report)) if os.path.exists(report) else None
+            status = json.loads(read(os.path.join(rd, "status.json")))
+            ctx = json.loads(read(os.path.join(rd, "r2_context.json")))
+            return code, log, child, status, ctx, rd
+
+    def test_child_output_streams_are_merged_into_the_log_and_argv_is_passed_through(self):
+        code, log, child, status, ctx, rd = self.run_case(0)
+        self.assertIn("CHILD-STDOUT-LINE", log)
+        self.assertIn("CHILD-STDERR-LINE", log)                     # stderr=subprocess.STDOUT worked: stderr reached the same log file
+        self.assertEqual(child["observer"], os.path.join(rd, "r2_observer.json"))
+        self.assertTrue(ctx["executed_cmd"][1].endswith("fake_entry.py"))                 # the rewritten command ran the (stand-in) entry point, not -m lm_eval
+        self.assertEqual(ctx["recorded_cmd"][1:3], ["-m", "lm_eval"])
+        self.assertEqual(ctx["executed_cmd"][2:], ctx["recorded_cmd"][3:])
+        self.assertEqual(child["argv"], ctx["recorded_cmd"][3:])
+        self.assertNotEqual(status["status"], "FAILED_EVALUATION")     # the child exit code 0 was not treated as an evaluation failure
+        self.assertNotIn("evaluation", status["phases"])
+        self.assertNotEqual(code, 3)
+
+    def test_nonzero_child_return_code_is_reported_as_failed_evaluation(self):
+        code, log, child, status, ctx, rd = self.run_case(7)
+        self.assertEqual((code, status["status"]), (3, "FAILED_EVALUATION"))
+        self.assertEqual(status["phases"]["evaluation"], "lm_eval exited with 7")
+        self.assertIn("CHILD-STDERR-LINE", log)
+
+    def test_shim_delegates_every_other_attribute_to_the_real_subprocess_module(self):
+        s = RUN.SubprocessShim("o.json", {})
+        for name in ("STDOUT", "PIPE", "DEVNULL", "CalledProcessError", "TimeoutExpired", "Popen", "check_output", "call"):
+            self.assertIs(getattr(s, name), getattr(subprocess, name), name)
+        self.assertIsNot(s.run, subprocess.run)                          # run() stays the rewriting one
+
+    def test_every_subprocess_attribute_used_by_the_reused_runner_exists_on_the_shim(self):
+        import ast
+        for fname in ("run_eval_r0.py", "eval_r0_plan.py", "eval_r0_preflight.py"):
+            with open(os.path.join(SCRIPTS, fname), encoding="utf-8") as f:
+                tree = ast.parse(f.read())
+            names = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "subprocess"}
+            for a in names:
+                self.assertTrue(hasattr(RUN.SubprocessShim("o", {}), a), f"{fname}: subprocess.{a}")
+
+    def test_unexpected_commands_are_still_refused(self):
+        with self.assertRaises(RuntimeError):
+            RUN.SubprocessShim("o.json", {}).run(["py", "-c", "print(1)"])
+
+
 class TestBatchProbe(unittest.TestCase):
     def test_good_probe_passes_and_all_faults_detected(self):
         p = good_probe()

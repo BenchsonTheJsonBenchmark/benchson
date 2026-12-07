@@ -247,12 +247,40 @@ class TestAudit(unittest.TestCase):
         a.add(True, [ids], [labels], bad)
         self.assertTrue(a.exhausted())
 
+    def good_summary(self, **rows):
+        r = {"with_supervision": 15816, "without_supervision": 5019, "without_activation_offset": 5010, "supervised_without_activation_offset": 0, "total": 20835}
+        r.update(rows)
+        return {"n_violating_passes": 0, "first_violations": [], "train_forwards": 9375, "eval_forwards": 261, "rows": r}
+
     def test_audit_problems(self):
-        s = {"n_violating_passes": 0, "first_violations": [], "train_forwards": 9375, "eval_forwards": 348, "rows": {"without_activation_offset": 0}}
+        s = self.good_summary()
         self.assertEqual(F.audit_problems(s, 6250, 695), [])
         for k, v in (("n_violating_passes", 1), ("train_forwards", 10), ("eval_forwards", 0)):
             self.assertTrue(F.audit_problems({**s, k: v}, 6250, 695), k)
-        self.assertTrue(F.audit_problems({**s, "rows": {"without_activation_offset": 2}}, 6250, 695))
+
+    def test_corrected_condition_accepts_inactive_unsupervised_rows_only(self):
+        # historical bug: 5010 inactive rows (no invocation after truncation, no supervised token) made R2T05 fail. They are expected and must not fail now ...
+        self.assertEqual(F.audit_problems(self.good_summary(), 6250, 695), [])
+        # ... but a row WITH supervised tokens and no activation must fail, and so must inactivity beyond the rows without supervision
+        self.assertTrue(any("WITH supervised tokens" in p for p in F.audit_problems(self.good_summary(supervised_without_activation_offset=1), 6250, 695)))
+        self.assertTrue(any("exceed rows without supervised" in p for p in F.audit_problems(self.good_summary(without_activation_offset=5020), 6250, 695)))
+        # a summary written by the historical code lacks the new counter: refused here (it is judged by r2_retro_verify)
+        old = self.good_summary()
+        del old["rows"]["supervised_without_activation_offset"]
+        self.assertTrue(any("lacks" in p for p in F.audit_problems(old, 6250, 695)))
+        self.assertTrue(F.audit_problems({**self.good_summary(), "n_violating_passes": 1, "first_violations": [{"x": 1}]}, 6250, 695))
+
+    def test_truncated_row_without_invocation_is_inactive_not_a_violation(self):
+        ids, labels = [5, 6, 7, 8, 9], [-100] * 5                            # the invocation was cut away: no supervised token, no offset expected
+        a = F.ForwardAudit()
+        self.assertEqual(a.add(True, [ids], [labels], [(i, 1, len(ids), [None]) for i in range(280)]), [])
+        s = a.summary()["rows"]
+        self.assertEqual((s["without_activation_offset"], s["without_supervision"], s["supervised_without_activation_offset"]), (1, 1, 0))
+        # the same row with a supervised token but no activation is a per-pass violation AND is counted
+        sup_ids, sup_labels = [5, 6, 7, 8, 9], [-100, -100, -100, 8, 9]
+        b = F.ForwardAudit()
+        self.assertTrue(b.add(True, [sup_ids], [sup_labels], [(i, 1, 5, [None]) for i in range(280)]))
+        self.assertEqual(b.summary()["rows"]["supervised_without_activation_offset"], 1)
 
 
 class TestStatic(unittest.TestCase):

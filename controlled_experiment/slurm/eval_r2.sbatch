@@ -42,7 +42,7 @@ ADAPTER_DIR="${ADAPTER_DIR:-$TRAIN_RUN_DIR/train_output}"
 OUT_BASE="$HOME/ibm-benchson/eval_runs_r2"
 IDENTITY_JSON="${IDENTITY_JSON:-$OUT_BASE/identity-r2-25101417.json}"
 EVAL_VENV="${EVAL_VENV:-$HOME/.venvs/benchson-eval}"
-for f in run_eval_r2.py eval_r2_plan.py eval_r2_preflight.py r2_lm_eval_entry.py r2_eval_batch_probe.py r2_lmeval_probe.py run_eval_r0.py; do [ -f "$SCRIPTS/$f" ] || fail "transfer root incomplete: $SCRIPTS/$f"; done
+for f in run_eval_r2.py eval_r2_plan.py eval_r2_preflight.py r2_lm_eval_entry.py r2_eval_batch_probe.py r2_lmeval_probe.py r2_retro_verify.py run_eval_r0.py; do [ -f "$SCRIPTS/$f" ] || fail "transfer root incomplete: $SCRIPTS/$f"; done
 [ -f "$ROOT/lm_eval_tasks/utils.py" ] && [ -f "$ROOT/original_training/reference/results_v2.json" ] && [ -d "$ROOT/data_published" ] || fail "transfer root incomplete: $ROOT"
 [ -f "$ADAPTER_DIR/adapter_model.safetensors" ] || fail "adapter missing: $ADAPTER_DIR"
 [ -f "$IDENTITY_JSON" ] || fail "adapter identity record missing: $IDENTITY_JSON (run eval_r2_prepare_cpu.sbatch first)"
@@ -67,6 +67,7 @@ python -m pip freeze > "$OUT_BASE/pip-freeze-$RUN_ID.txt" 2>/dev/null || echo "p
 
 ARGS=(--train-run-dir "$TRAIN_RUN_DIR" --adapter-dir "$ADAPTER_DIR" --identity-json "$IDENTITY_JSON" --out-base "$OUT_BASE" --run-id "$RUN_ID" --repo "$ROOT")
 [ -n "${SNAPSHOT_DIR:-}" ] && ARGS+=(--snapshot-dir "$SNAPSHOT_DIR")
+[ -n "${R2_RETRO_RECORD:-}" ] && ARGS+=(--retro-record "$R2_RETRO_RECORD")     # run 25101417 only (historical R2T05 clause); rechecked by the gate, see r2_retro_verify_cpu.sbatch
 if [ "${EVAL_PREFLIGHT_ONLY:-0}" = "1" ]; then
   ARGS+=(--preflight-only)
 else

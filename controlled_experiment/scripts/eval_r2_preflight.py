@@ -30,7 +30,7 @@ def install_adapter_guard():
     E.adapter_problems = Q.adapter_problems
 
 
-def identify(train_run_dir, adapter_dir, out, r0_eval_run_dir=None):
+def identify(train_run_dir, adapter_dir, out, r0_eval_run_dir=None, retro_record=None):
     checks = []
 
     def add(name, probs):
@@ -45,10 +45,12 @@ def identify(train_run_dir, adapter_dir, out, r0_eval_run_dir=None):
         obs = _json(os.path.join(run, "observations.json"))
         files = E.adapter_snapshot(adapter_dir)
         cfg = _json(os.path.join(adapter_dir, "adapter_config.json"))
+        retro = _json(retro_record) if retro_record else None
+        retro_sha = P.sha256_file(retro_record) if retro_record else None
     except (OSError, ValueError) as e:
         add("training run files readable (status, run_metadata, checks, checksums, gate, observations, adapter)", [repr(e)])
         return {"ok": False, "checks": checks}, None
-    add("training run: clean COMPLETED full run, all checks passing, checksums equal, 6250 / 695 rows, 1173 steps", Q.train_run_problems(status, meta, tchecks, sums, files, adapter_dir, os.path.basename(run), gate))
+    add("training run: clean COMPLETED full run, all checks passing, checksums equal, 6250 / 695 rows, 1173 steps", Q.train_run_problems(status, meta, tchecks, sums, files, adapter_dir, os.path.basename(run), gate, retro, run))
     add("adapter: aLoRA of the recorded recipe (invocation tokens), complete safetensors, pinned base revision", Q.adapter_problems(adapter_dir))
     add("adapter differs from R0's adapter", [] if files.get("adapter_model.safetensors") != Q.Q.R0_ADAPTER_SHA256 else ["same sha256 as R0's adapter_model.safetensors"])
     snaps = sorted(os.listdir(os.path.join(run, "epoch_snapshots"))) if os.path.isdir(os.path.join(run, "epoch_snapshots")) else []
@@ -56,7 +58,7 @@ def identify(train_run_dir, adapter_dir, out, r0_eval_run_dir=None):
     best_sha = None
     if best_dir and os.path.isfile(os.path.join(best_dir, "adapter_model.safetensors")):
         best_sha = P.sha256_file(os.path.join(best_dir, "adapter_model.safetensors"))
-    ident = Q.build_identity(run, adapter_dir, files, cfg, status, meta, obs, snaps, best_sha)
+    ident = Q.build_identity(run, adapter_dir, files, cfg, status, meta, obs, snaps, best_sha, retro_sha if status.get("status") != "COMPLETED" else None)
     add("final adapter equals the adapter of the Trainer's best checkpoint (when that directory is present)", Q.best_checkpoint_problems(ident))
     argv = Q.r2_lm_eval_argv(os.path.realpath(adapter_dir), "<TASKS>", "<OUT>")
     if r0_eval_run_dir:
@@ -89,6 +91,7 @@ def main(argv=None):
     a.add_argument("--adapter-dir", required=True)
     a.add_argument("--out", required=True)
     a.add_argument("--r0-eval-run-dir", default=None)
+    a.add_argument("--retro-record", default=None, help="r2_retro_verification.json: only for a run whose status is FAILED_VERIFICATION because of the historical R2T05 clause (job 25101417)")
     p = sub.add_parser("prepare")
     p.add_argument("--out-dir", required=True)
     p.add_argument("--adapter-dir", required=True)
@@ -109,7 +112,7 @@ def main(argv=None):
         if args.snapshot_dir:
             fwd += ["--snapshot-dir", args.snapshot_dir]
         return PF.main(fwd)
-    rep, ident = identify(args.train_run_dir, args.adapter_dir, os.path.abspath(args.out), args.r0_eval_run_dir)
+    rep, ident = identify(args.train_run_dir, args.adapter_dir, os.path.abspath(args.out), args.r0_eval_run_dir, args.retro_record)
     for c in rep["checks"]:
         print(("PASS " if c["ok"] else "FAIL ") + c["name"] + ("" if c["ok"] else f"  -> {c['detail']}"))
     if rep["ok"]:

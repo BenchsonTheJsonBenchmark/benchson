@@ -1,0 +1,670 @@
+{
+ "checks": [
+  {
+   "detail": "faa9f8a512b27919",
+   "label": "V",
+   "name": "R0 predictions sha256 equals the one the earlier R0-vs-R1 analysis used",
+   "ok": true
+  },
+  {
+   "detail": "b6829d94186a7235",
+   "label": "V",
+   "name": "R1 predictions sha256 equals the one the earlier R0-vs-R1 analysis used",
+   "ok": true
+  },
+  {
+   "detail": "fd978e46518d184c",
+   "label": "V",
+   "name": "utils.py sha256 equals the one the earlier analysis used",
+   "ok": true
+  },
+  {
+   "detail": "create / fix / modify",
+   "label": "V",
+   "name": "published test files sha256 equal the ones the earlier analysis used",
+   "ok": true
+  },
+  {
+   "detail": "status COMPLETED",
+   "label": "V",
+   "name": "R2 evaluation status COMPLETED, no phase failed, full run (smoke_limit None)",
+   "ok": true
+  },
+  {
+   "detail": "30 checks, 25 essential, failed essential: []",
+   "label": "V",
+   "name": "R2 evaluation: every essential check passed",
+   "ok": true
+  },
+  {
+   "detail": "0/0",
+   "label": "V",
+   "name": "R2 evaluation exit code 0 (r2_context)",
+   "ok": true
+  },
+  {
+   "detail": "recorded by the run",
+   "label": "V",
+   "name": "R2 activation audit flag in r2_context",
+   "ok": true
+  },
+  {
+   "detail": "problems []; geometry {'passes': 57.0, 'rows': 450.0, 'T_values': [204, 258, 279, 296, 315, 333, 340, 351, 385, 407, 420, 452, 465, 491, 530, 563, 588, 630, 687, 725, 757, 790, 827, 864, 914, 966, 1015, 1052, 1105, 1145, 1274, 1359, 1486, 1531, 1615, 1698, 1769, 1811, 1880, 1950, 1986, 2078, 2175, 2280, 2587, 2754, 2892, 3183, 3534, 3779, 3917, 4458, 4887, 5543, 5858, 6411, 7358], 'B_values': [2, 8], 'positions': 800432.0}",
+   "label": "V",
+   "name": "R2 activation audit re-derived here from r2_observer.json (offsets [3] on every prefill row and decode step, 450 rows x 280 modules)",
+   "ok": true
+  },
+  {
+   "detail": "11/11 faults detected",
+   "label": "V",
+   "name": "the activation verifier detects each injected fault on the real record (it can fail)",
+   "ok": true
+  },
+  {
+   "detail": "arguments equal",
+   "label": "V",
+   "name": "executed command = recorded `python -m lm_eval` command with the observer entry point and identical arguments",
+   "ok": true
+  },
+  {
+   "detail": "adapter_dir ends with r2-25101417-r0/train_output; identity train_job 25101417",
+   "label": "V",
+   "name": "evaluated adapter is the R2 training run's adapter (adapter_dir, identity train_job)",
+   "ok": true
+  },
+  {
+   "detail": "{'r': 16, 'lora_alpha': 32, 'lora_dropout': 0.05, 'target_modules': ['up_proj', 'v_proj', 'down_proj', 'gate_proj', 'q_proj', 'o_proj', 'k_proj']}",
+   "label": "V",
+   "name": "adapter_config: aLoRA invocation [100264, 78191, 100265], r16 alpha32 dropout 0.05, 7 target modules",
+   "ok": true
+  },
+  {
+   "detail": "problems []; record_sha256 9f815251cc7b29f1",
+   "label": "V",
+   "name": "retrospective verification record: format, self hash, PASS, limitations",
+   "ok": true
+  },
+  {
+   "detail": "7f2f2cf6a387c727 / 7f2f2cf6a387c727 / 7f2f2cf6a387c727",
+   "label": "V",
+   "name": "adapter weights hash: retrospective record == evaluation identity == hash before evaluation",
+   "ok": true
+  },
+  {
+   "detail": "r2-25101417-r0",
+   "label": "V",
+   "name": "retrospective verification run name is the R2 training run and the record binds that training job",
+   "ok": true
+  },
+  {
+   "detail": "job ids and PASS verdicts are user-reported; only the record itself is verifiable from the copied files",
+   "label": "R",
+   "name": "retrospective job 25128435 / recheck 25128497 / CPU prepare 25128534 / GPU preflight 25128555",
+   "ok": true
+  },
+  {
+   "detail": "status COMPLETED, failed essential []",
+   "label": "V",
+   "name": "R1 evaluation status COMPLETED, every essential check passed",
+   "ok": true
+  },
+  {
+   "detail": "30 vs 30 checks; only-in-R1 [], only-in-R2 []",
+   "label": "V",
+   "name": "R1 and R2 ran the same list of evaluation checks (same lm-eval settings verified by name, batch size 8 included)",
+   "ok": true
+  },
+  {
+   "detail": "pair_three raised nothing",
+   "label": "V",
+   "name": "R0, R1, R2: 450 rows each, identical (task, doc_id), name, doc_hash, prompt_hash, target_hash, target; one-to-one with the published test rows",
+   "ok": true
+  },
+  {
+   "detail": "0 problems []; 2 remote-$ref rows unverifiable offline: [('benchson_create_schemas', 12), ('benchson_create_schemas', 14)]",
+   "label": "V",
+   "name": "R0: every stored metric equals the benchmark's recomputation (remote-$ref exceptions listed)",
+   "ok": true
+  },
+  {
+   "detail": "0 problems []; 2 remote-$ref rows unverifiable offline: [('benchson_create_schemas', 12), ('benchson_create_schemas', 14)]",
+   "label": "V",
+   "name": "R1: every stored metric equals the benchmark's recomputation (remote-$ref exceptions listed)",
+   "ok": true
+  },
+  {
+   "detail": "0 problems []; 2 remote-$ref rows unverifiable offline: [('benchson_create_schemas', 12), ('benchson_create_schemas', 14)]",
+   "label": "V",
+   "name": "R2: every stored metric equals the benchmark's recomputation (remote-$ref exceptions listed)",
+   "ok": true
+  },
+  {
+   "detail": "samples 450, prompt hash matches 450, response matches 450",
+   "label": "V",
+   "name": "R2 lm-eval samples: 450 rendered prompts whose sha256 equals prompt_hash, and filtered responses equal predictions.jsonl",
+   "ok": true
+  },
+  {
+   "detail": "status.json mode 'r0', r0_aggregates.json, comparison_vs_june_v2.json and r0_runner_exit_code are the reused R0 runner's own names; the evaluated model is identified by adapter_dir (R2 training run) and r2_context.identity, not by these names",
+   "label": "V",
+   "name": "fields inherited from the reused R0 runner are attributed to R2, not to R0",
+   "ok": true
+  },
+  {
+   "detail": "24/24 quantities match",
+   "label": "V",
+   "name": "the confirmed numbers stated for this analysis are reproduced from the predictions",
+   "ok": true
+  },
+  {
+   "detail": "hard-9 and all-21 differences, paired counts and hard-9 bootstrap interval",
+   "label": "V",
+   "name": "the stored comparison JSON agrees with the recomputation",
+   "ok": true
+  }
+ ],
+ "headline_recomputation": {
+  "aggregates": {
+   "june": {
+    "all21_rowweighted": 0.7711111111111111,
+    "all21_rowweighted_family": {
+     "create": 0.5866666666666667,
+     "fix": 0.82,
+     "modify": 0.9066666666666666
+    },
+    "all21_unweighted_family": {
+     "create": 0.697025080156424,
+     "fix": 0.8474829931972788,
+     "modify": 0.8946663771891735
+    },
+    "all21_unweighted_mean": 0.8130581501809588,
+    "correct": 347,
+    "hard9_rowweighted_family": {
+     "create": 0.43617021276595747,
+     "fix": 0.7613636363636364,
+     "modify": 0.8717948717948718
+    },
+    "hard9_rowweighted_overall": 0.676923076923077,
+    "hard9_unweighted_family": {
+     "create": 0.4738728750923873,
+     "fix": 0.7718253968253969,
+     "modify": 0.8058088483620397
+    },
+    "hard9_unweighted_mean": 0.6838357067599413,
+    "rows": 450
+   },
+   "r0": {
+    "all21_rowweighted": 0.7488888888888889,
+    "all21_rowweighted_family": {
+     "create": 0.58,
+     "fix": 0.7666666666666667,
+     "modify": 0.9
+    },
+    "all21_unweighted_family": {
+     "create": 0.6990814719795176,
+     "fix": 0.800578231292517,
+     "modify": 0.8936893906498771
+    },
+    "all21_unweighted_mean": 0.7977830313073039,
+    "correct": 337,
+    "hard9_rowweighted_family": {
+     "create": 0.4148936170212766,
+     "fix": 0.7159090909090909,
+     "modify": 0.8589743589743589
+    },
+    "hard9_rowweighted_overall": 0.65,
+    "hard9_unweighted_family": {
+     "create": 0.46417836905641785,
+     "fix": 0.7440476190476191,
+     "modify": 0.8035292131036812
+    },
+    "hard9_unweighted_mean": 0.6705850670692394,
+    "rows": 450
+   },
+   "r1": {
+    "all21_rowweighted": 0.7755555555555556,
+    "all21_rowweighted_family": {
+     "create": 0.56,
+     "fix": 0.8333333333333334,
+     "modify": 0.9333333333333333
+    },
+    "all21_unweighted_family": {
+     "create": 0.6516454282474583,
+     "fix": 0.8419557823129251,
+     "modify": 0.9181140541322913
+    },
+    "all21_unweighted_mean": 0.8039050882308916,
+    "correct": 349,
+    "hard9_rowweighted_family": {
+     "create": 0.39361702127659576,
+     "fix": 0.7954545454545454,
+     "modify": 0.9102564102564102
+    },
+    "hard9_rowweighted_overall": 0.6846153846153846,
+    "hard9_unweighted_family": {
+     "create": 0.4183665927568367,
+     "fix": 0.7827380952380952,
+     "modify": 0.8367105707531239
+    },
+    "hard9_unweighted_mean": 0.6792717529160187,
+    "rows": 450
+   },
+   "r2": {
+    "all21_rowweighted": 0.7355555555555555,
+    "all21_rowweighted_family": {
+     "create": 0.52,
+     "fix": 0.7933333333333333,
+     "modify": 0.8933333333333333
+    },
+    "all21_unweighted_family": {
+     "create": 0.6055578946125832,
+     "fix": 0.8260374149659864,
+     "modify": 0.8811694890722246
+    },
+    "all21_unweighted_mean": 0.7709215995502648,
+    "correct": 331,
+    "hard9_rowweighted_family": {
+     "create": 0.3723404255319149,
+     "fix": 0.7272727272727273,
+     "modify": 0.8076923076923077
+    },
+    "hard9_rowweighted_overall": 0.6230769230769231,
+    "hard9_unweighted_family": {
+     "create": 0.41917960088691797,
+     "fix": 0.7351190476190476,
+     "modify": 0.7703478554542383
+    },
+    "hard9_unweighted_mean": 0.6415488346534013,
+    "rows": 450
+   }
+  },
+  "comparison_table": [
+   {
+    "match": true,
+    "quantity": "june_hard9",
+    "recomputed": 68.38,
+    "stated": 68.38
+   },
+   {
+    "match": true,
+    "quantity": "r0_hard9",
+    "recomputed": 67.06,
+    "stated": 67.06
+   },
+   {
+    "match": true,
+    "quantity": "r1_hard9",
+    "recomputed": 67.93,
+    "stated": 67.93
+   },
+   {
+    "match": true,
+    "quantity": "r2_hard9",
+    "recomputed": 64.15,
+    "stated": 64.15
+   },
+   {
+    "match": true,
+    "quantity": "r2_minus_r1_hard9_pp",
+    "recomputed": -3.77,
+    "stated": -3.77
+   },
+   {
+    "match": true,
+    "quantity": "hard9_ci_lo",
+    "recomputed": -7.99,
+    "stated": -7.99
+   },
+   {
+    "match": true,
+    "quantity": "hard9_ci_hi",
+    "recomputed": 0.3,
+    "stated": 0.3
+   },
+   {
+    "match": true,
+    "quantity": "r0_all21_rw",
+    "recomputed": 74.89,
+    "stated": 74.89
+   },
+   {
+    "match": true,
+    "quantity": "r1_all21_rw",
+    "recomputed": 77.56,
+    "stated": 77.56
+   },
+   {
+    "match": true,
+    "quantity": "r2_all21_rw",
+    "recomputed": 73.56,
+    "stated": 73.56
+   },
+   {
+    "match": true,
+    "quantity": "r2_minus_r1_all21_rw_pp",
+    "recomputed": -4.0,
+    "stated": -4.0
+   },
+   {
+    "match": true,
+    "quantity": "all21_ci_lo",
+    "recomputed": -7.11,
+    "stated": -7.11
+   },
+   {
+    "match": true,
+    "quantity": "all21_ci_hi",
+    "recomputed": -1.11,
+    "stated": -1.11
+   },
+   {
+    "match": true,
+    "quantity": "sign_test_p",
+    "recomputed": 0.0198,
+    "stated": 0.0198
+   },
+   {
+    "match": true,
+    "quantity": "both_correct",
+    "recomputed": 313,
+    "stated": 313
+   },
+   {
+    "match": true,
+    "quantity": "both_incorrect",
+    "recomputed": 83,
+    "stated": 83
+   },
+   {
+    "match": true,
+    "quantity": "only_r1_correct",
+    "recomputed": 36,
+    "stated": 36
+   },
+   {
+    "match": true,
+    "quantity": "only_r2_correct",
+    "recomputed": 18,
+    "stated": 18
+   },
+   {
+    "match": true,
+    "quantity": "create_pp",
+    "recomputed": 0.08,
+    "stated": 0.08
+   },
+   {
+    "match": true,
+    "quantity": "fix_pp",
+    "recomputed": -4.76,
+    "stated": -4.76
+   },
+   {
+    "match": true,
+    "quantity": "modify_pp",
+    "recomputed": -6.64,
+    "stated": -6.64
+   },
+   {
+    "match": true,
+    "quantity": "create_ci",
+    "recomputed": [
+     -8.51,
+     8.73
+    ],
+    "stated": [
+     -8.51,
+     8.73
+    ]
+   },
+   {
+    "match": true,
+    "quantity": "fix_ci",
+    "recomputed": [
+     -12.9,
+     2.68
+    ],
+    "stated": [
+     -12.9,
+     2.68
+    ]
+   },
+   {
+    "match": true,
+    "quantity": "modify_ci",
+    "recomputed": [
+     -11.85,
+     -2.13
+    ],
+    "stated": [
+     -11.85,
+     -2.13
+    ]
+   }
+  ],
+  "paired_by_family": {
+   "create": {
+    "both_correct": 70,
+    "both_wrong": 58,
+    "only_a_correct": 8,
+    "only_b_correct": 14,
+    "rows": 150,
+    "sign_test_p": 0.28627872467041016
+   },
+   "fix": {
+    "both_correct": 113,
+    "both_wrong": 19,
+    "only_a_correct": 6,
+    "only_b_correct": 12,
+    "rows": 150,
+    "sign_test_p": 0.237884521484375
+   },
+   "modify": {
+    "both_correct": 130,
+    "both_wrong": 6,
+    "only_a_correct": 4,
+    "only_b_correct": 10,
+    "rows": 150,
+    "sign_test_p": 0.1795654296875
+   }
+  },
+  "paired_r2_vs_r1": {
+   "both_correct": 313,
+   "both_wrong": 83,
+   "only_a_correct": 18,
+   "only_b_correct": 36,
+   "rows": 450,
+   "sign_test_p": 0.019834326728068286
+  },
+  "per_task_r2_vs_r1": {
+   "benchson_create_Github_easy": {
+    "only_a_correct": 0,
+    "only_b_correct": 1,
+    "rows": 14,
+    "sign_test_p": 1.0
+   },
+   "benchson_create_Github_hard": {
+    "only_a_correct": 2,
+    "only_b_correct": 2,
+    "rows": 33,
+    "sign_test_p": 1.0
+   },
+   "benchson_create_Github_medium": {
+    "only_a_correct": 3,
+    "only_b_correct": 1,
+    "rows": 20,
+    "sign_test_p": 0.625
+   },
+   "benchson_create_Glaiveai2K": {
+    "only_a_correct": 0,
+    "only_b_correct": 0,
+    "rows": 13,
+    "sign_test_p": 1.0
+   },
+   "benchson_create_Kubernetes": {
+    "only_a_correct": 1,
+    "only_b_correct": 3,
+    "rows": 23,
+    "sign_test_p": 0.625
+   },
+   "benchson_create_Snowplow": {
+    "only_a_correct": 0,
+    "only_b_correct": 1,
+    "rows": 6,
+    "sign_test_p": 1.0
+   },
+   "benchson_create_schemas": {
+    "only_a_correct": 2,
+    "only_b_correct": 6,
+    "rows": 41,
+    "sign_test_p": 0.2890625
+   },
+   "benchson_fix_Github_easy": {
+    "only_a_correct": 1,
+    "only_b_correct": 0,
+    "rows": 14,
+    "sign_test_p": 1.0
+   },
+   "benchson_fix_Github_hard": {
+    "only_a_correct": 1,
+    "only_b_correct": 9,
+    "rows": 48,
+    "sign_test_p": 0.021484375
+   },
+   "benchson_fix_Github_medium": {
+    "only_a_correct": 3,
+    "only_b_correct": 0,
+    "rows": 28,
+    "sign_test_p": 0.25
+   },
+   "benchson_fix_Glaiveai2K": {
+    "only_a_correct": 0,
+    "only_b_correct": 0,
+    "rows": 15,
+    "sign_test_p": 1.0
+   },
+   "benchson_fix_Kubernetes": {
+    "only_a_correct": 1,
+    "only_b_correct": 2,
+    "rows": 25,
+    "sign_test_p": 1.0
+   },
+   "benchson_fix_Snowplow": {
+    "only_a_correct": 0,
+    "only_b_correct": 0,
+    "rows": 8,
+    "sign_test_p": 1.0
+   },
+   "benchson_fix_schemas": {
+    "only_a_correct": 0,
+    "only_b_correct": 1,
+    "rows": 12,
+    "sign_test_p": 1.0
+   },
+   "benchson_modify_Github_easy": {
+    "only_a_correct": 0,
+    "only_b_correct": 0,
+    "rows": 14,
+    "sign_test_p": 1.0
+   },
+   "benchson_modify_Github_hard": {
+    "only_a_correct": 1,
+    "only_b_correct": 7,
+    "rows": 47,
+    "sign_test_p": 0.0703125
+   },
+   "benchson_modify_Github_medium": {
+    "only_a_correct": 0,
+    "only_b_correct": 2,
+    "rows": 28,
+    "sign_test_p": 0.5
+   },
+   "benchson_modify_Glaiveai2K": {
+    "only_a_correct": 0,
+    "only_b_correct": 0,
+    "rows": 15,
+    "sign_test_p": 1.0
+   },
+   "benchson_modify_Kubernetes": {
+    "only_a_correct": 3,
+    "only_b_correct": 0,
+    "rows": 36,
+    "sign_test_p": 0.25
+   },
+   "benchson_modify_Snowplow": {
+    "only_a_correct": 0,
+    "only_b_correct": 1,
+    "rows": 7,
+    "sign_test_p": 1.0
+   },
+   "benchson_modify_schemas": {
+    "only_a_correct": 0,
+    "only_b_correct": 0,
+    "rows": 3,
+    "sign_test_p": 1.0
+   }
+  },
+  "recomputed": {
+   "all21_ci_hi": -1.11,
+   "all21_ci_lo": -7.11,
+   "both_correct": 313,
+   "both_incorrect": 83,
+   "create_ci": [
+    -8.51,
+    8.73
+   ],
+   "create_pp": 0.08,
+   "fix_ci": [
+    -12.9,
+    2.68
+   ],
+   "fix_pp": -4.76,
+   "hard9_ci_hi": 0.3,
+   "hard9_ci_lo": -7.99,
+   "june_hard9": 68.38,
+   "modify_ci": [
+    -11.85,
+    -2.13
+   ],
+   "modify_pp": -6.64,
+   "only_r1_correct": 36,
+   "only_r2_correct": 18,
+   "r0_all21_rw": 74.89,
+   "r0_hard9": 67.06,
+   "r1_all21_rw": 77.56,
+   "r1_hard9": 67.93,
+   "r2_all21_rw": 73.56,
+   "r2_hard9": 64.15,
+   "r2_minus_r1_all21_rw_pp": -4.0,
+   "r2_minus_r1_hard9_pp": -3.77,
+   "sign_test_p": 0.0198
+  },
+  "stored": {
+   "all21_diff": -4.0,
+   "bootstrap_hard9_mean": [
+    -7.99,
+    0.3
+   ],
+   "hard9_diff": -3.77,
+   "paired": {
+    "both_correct": 313,
+    "both_wrong": 83,
+    "only_a_correct": 18,
+    "only_b_correct": 36
+   }
+  },
+  "stored_comparison_json_agrees": true
+ },
+ "inputs_sha256": {
+  "comparison_json": "63a329f5d25eec2a19b3d27d4b256c332a45f76a305e13f5c1bfde5272911d1c",
+  "r0_predictions": "faa9f8a512b2791975afb410f579f9c174944ba0f824e962ffd7ae9f5b662c9b",
+  "r1_predictions": "b6829d94186a7235c82a9b4a6d78c4d5799e9174485ba7ea869cd9e7b6a2a81d",
+  "r2_predictions": "08a56e62f1fe64f4c98d5898862ddd6dc66271935d6cd0a5be0a609ed20235bc",
+  "retro_record": "88b95fd4e2d9dad81a75468e21b217bdc5f62d9759fe403e66c7e188f64a633d",
+  "test_create": "fd00290eec86a10495f93532770857511b87a9666253e210b612f6f87cd524dd",
+  "test_fix": "26cb2ce11fb653bbd255523e1dd00356a5a596f252abcf8d02e9724e1542af1b",
+  "test_modify": "a77be98191a72cef974647fc288082ac4d6c05152daf56cfde661ffaa2084b82",
+  "utils": "fd978e46518d184c88466565f574a250103590d4831b0a476febecd14417c9fe"
+ },
+ "ok": true
+}

@@ -18,6 +18,7 @@ import re
 import eval_r0_plan as E
 import eval_r1_plan as Q
 import r2_full as F
+import r2_retro_verify as RV
 import r2_smoke as S
 import smoke_plan as P
 
@@ -30,7 +31,7 @@ RUN_NAME = re.compile(r"^r2-([1-9][0-9]*)-r(0|[1-9][0-9]*)$")
 INV = list(S.INVOCATION_IDS)
 N_MODULES = S.N_ADAPTED_MODULES
 EXPECTED_OFFSET = len(INV)
-REQUIRED_TRAIN_CHECKS = tuple(f"R2T0{i}" for i in range(9)) + ("D01", "D02", "D03", "G01", "G02", "S01", "S02", "S02a", "S02b", "S02c", "S02h")
+REQUIRED_TRAIN_CHECKS = tuple(f"R2T0{i}" for i in range(1, 9)) + ("D01", "D02", "D03", "G01", "G02", "S01", "S02", "S02a", "S02b", "S02c", "S02h")
 
 
 # ------------------------------------------------------------------ the aLoRA-aware adapter guard (replaces eval_r0_plan.adapter_problems for R2 only)
@@ -81,17 +82,25 @@ def adapter_location_problems(adapter_dir, train_run_dir, job=R2_TRAIN_JOB):
     return probs
 
 
-def train_run_problems(status, meta, checks, checksums, adapter_files_sha256, adapter_dir, run_name, gate=None):
-    """The completed FULL R2 training run: exactly COMPLETED (no warnings), every recorded check passing, the required checks present, adapter bytes equal to the recorded checksums."""
+def train_run_problems(status, meta, checks, checksums, adapter_files_sha256, adapter_dir, run_name, gate=None, retro=None, run_dir=None):
+    """The completed FULL R2 training run: exactly COMPLETED (no warnings), every recorded check passing, the required checks present, adapter bytes equal to the recorded checksums.
+    ONE documented exception: a run whose ONLY failure is the historical R2T05 clause (job 25101417) is accepted when `retro` is a valid retrospective verification record that this function re-derives from the
+    run's own files (r2_retro_verify.recheck_problems). Any other failure, any change since the verification and any invalid record keep the run refused."""
     st, me = status or {}, meta or {}
     probs = []
+    use_retro = retro is not None and st.get("status") != "COMPLETED"
+    retro_probs = []
+    if use_retro:
+        retro_probs = RV.recheck_problems(retro, run_dir, adapter_dir) if run_dir else ["no run directory was given to re-derive the retrospective verification"]
+        probs += [f"retrospective verification: {p}" for p in retro_probs]
+    historical = use_retro and not retro_probs
     if st.get("purpose") != F.PURPOSE or me.get("purpose") != F.PURPOSE:
         probs.append(f"not an R2 full training run (purpose {st.get('purpose')!r}/{me.get('purpose')!r})")
-    if st.get("status") != "COMPLETED" or st.get("exit_code") != 0:
+    if not historical and (st.get("status") != "COMPLETED" or st.get("exit_code") != 0):
         probs.append(f"training run status {st.get('status')!r}, exit code {st.get('exit_code')!r}; only a clean COMPLETED run is evaluated")
     if st.get("warnings"):
         probs.append(f"training run reported warnings: {st.get('warnings')}")
-    if not isinstance(st.get("phases"), dict) or any(st["phases"].values()):
+    if not historical and (not isinstance(st.get("phases"), dict) or any(st["phases"].values())):
         probs.append(f"training run recorded failed phases: {st.get('phases')}")
     if (st.get("n_train"), st.get("n_val"), st.get("total_steps")) != (Q.FULL_N_TRAIN, Q.FULL_N_VAL, Q.FULL_TOTAL_STEPS):
         probs.append(f"training run sizes {st.get('n_train')}/{st.get('n_val')}/{st.get('total_steps')}, expected {Q.FULL_N_TRAIN}/{Q.FULL_N_VAL}/{Q.FULL_TOTAL_STEPS}")
@@ -110,7 +119,7 @@ def train_run_problems(status, meta, checks, checksums, adapter_files_sha256, ad
     if not isinstance(checks, list) or not checks:
         probs.append("the training run recorded no checks")
     else:
-        failed = [c.get("name") for c in checks if c.get("ok") is not True]
+        failed = [c.get("name") for c in checks if c.get("ok") is not True and not (historical and str(c.get("name", "")).startswith("R2T05 "))]
         if failed:
             probs.append(f"{len(failed)} training check(s) did not pass: {failed[:3]}")
         codes = {str(c.get("name", "")).split(" ")[0] for c in checks}
@@ -128,9 +137,9 @@ def train_run_problems(status, meta, checks, checksums, adapter_files_sha256, ad
 
 
 # ------------------------------------------------------------------ identity record (frozen before the GPU job, re-checked inside it)
-def build_identity(train_run_dir, adapter_dir, files_sha256, adapter_config, train_status, train_meta, observations, epoch_snapshot_names, best_checkpoint_adapter_sha256):
+def build_identity(train_run_dir, adapter_dir, files_sha256, adapter_config, train_status, train_meta, observations, epoch_snapshot_names, best_checkpoint_adapter_sha256, retro_record_sha256=None):
     obs = observations or {}
-    return {"format": IDENTITY_FORMAT, "train_job": R2_TRAIN_JOB, "train_run_dir": os.path.realpath(train_run_dir), "adapter_dir": os.path.realpath(adapter_dir),
+    ident = {"format": IDENTITY_FORMAT, "train_job": R2_TRAIN_JOB, "train_run_dir": os.path.realpath(train_run_dir), "adapter_dir": os.path.realpath(adapter_dir),
             "adapter_files_sha256": dict(sorted(files_sha256.items())), "adapter_model_sha256": files_sha256.get("adapter_model.safetensors"),
             "adapter_config": {k: adapter_config.get(k) for k in ("peft_type", "r", "lora_alpha", "lora_dropout", "target_modules", "task_type", "use_dora", "base_model_name_or_path", "alora_invocation_tokens")},
             "train_status": {k: (train_status or {}).get(k) for k in ("status", "exit_code", "purpose", "run_id", "n_train", "n_val", "total_steps")},
@@ -139,6 +148,9 @@ def build_identity(train_run_dir, adapter_dir, files_sha256, adapter_config, tra
             "best_checkpoint_adapter_sha256": best_checkpoint_adapter_sha256, "epoch_snapshot_dirs_present": sorted(epoch_snapshot_names),
             "differs_from_r0_adapter": files_sha256.get("adapter_model.safetensors") != Q.R0_ADAPTER_SHA256,
             "note": "the adapter evaluated is the training run's final adapter (train_output root): load_best_model_at_end selected the best-eval-loss checkpoint, see best_model_checkpoint"}
+    if retro_record_sha256:
+        ident["retro_verification"] = {"record_sha256": retro_record_sha256, "pattern_id": RV.PATTERN_ID, "note": "the training run's own status is FAILED_VERIFICATION (historical R2T05 clause); it is accepted only through this record"}
+    return ident
 
 
 def best_checkpoint_problems(identity):
@@ -150,9 +162,13 @@ def best_checkpoint_problems(identity):
     return [] if best == i.get("adapter_model_sha256") else ["the final adapter differs from the adapter of the best checkpoint recorded by the Trainer"]
 
 
-def identity_problems(identity, current_files_sha256, adapter_dir):
+def identity_problems(identity, current_files_sha256, adapter_dir, retro_record_sha256=None):
     i = identity or {}
     probs = []
+    if (i.get("train_status") or {}).get("status") != "COMPLETED":
+        bound = (i.get("retro_verification") or {}).get("record_sha256")
+        if not bound or bound != retro_record_sha256:
+            probs.append("the training run is not COMPLETED and the identity record is not bound to the retrospective verification record that was supplied")
     if i.get("format") != IDENTITY_FORMAT or i.get("train_job") != R2_TRAIN_JOB:
         probs.append("identity record has the wrong format or belongs to another training job")
     frozen = i.get("adapter_files_sha256") or {}

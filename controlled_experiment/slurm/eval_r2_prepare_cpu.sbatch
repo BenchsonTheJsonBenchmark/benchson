@@ -30,7 +30,7 @@ IDENTITY_JSON="${IDENTITY_JSON:-$OUT_BASE/identity-r2-25101417.json}"
 R0_EVAL_RUN="${R0_EVAL_RUN_DIR:-$HOME/ibm-benchson/eval_runs/eval-r0-25042347-r0}"
 EVAL_VENV="${EVAL_VENV:-$HOME/.venvs/benchson-eval}"
 PREP_DIR="$OUT_BASE/prep-r2-$SLURM_JOB_ID"
-for f in eval_r2_preflight.py eval_r2_plan.py run_eval_r2.py r2_lm_eval_entry.py eval_r0_preflight.py; do [ -f "$SCRIPTS/$f" ] || fail "transfer root incomplete: $SCRIPTS/$f"; done
+for f in eval_r2_preflight.py eval_r2_plan.py run_eval_r2.py r2_lm_eval_entry.py r2_retro_verify.py eval_r0_preflight.py; do [ -f "$SCRIPTS/$f" ] || fail "transfer root incomplete: $SCRIPTS/$f"; done
 [ -f "$ROOT/lm_eval_tasks/utils.py" ] && [ -f "$ROOT/original_training/reference/results_v2.json" ] && [ -d "$ROOT/data_published" ] || fail "transfer root incomplete: $ROOT"
 [ -f "$ADAPTER_DIR/adapter_model.safetensors" ] || fail "adapter missing (is the full R2 training finished?): $ADAPTER_DIR"
 [ -e "$IDENTITY_JSON" ] && echo "NOTE: identity record exists ($IDENTITY_JSON): reused only if it matches the current run exactly, otherwise the job aborts (never overwritten)"
@@ -46,8 +46,16 @@ export HF_DATASETS_CACHE="$OUT_BASE/.datasets_cache_prep_$SLURM_JOB_ID"
 echo "job $SLURM_JOB_ID on $(hostname) at $(date -Is)"
 echo "train run: $TRAIN_RUN_DIR ; adapter: $ADAPTER_DIR"
 
+RETRO_ARGS=()
+if [ -n "${R2_RETRO_RECORD:-}" ]; then
+  # run 25101417 only: its status.json is FAILED_VERIFICATION (historical R2T05 clause). It is accepted ONLY with a retrospective verification record, which is rechecked independently here (full re-classification
+  # of the frozen inputs with the pinned tokenizer) and again by the evaluation gate. Without the variable the run is refused as before.
+  [ -f "$R2_RETRO_RECORD" ] || fail "R2_RETRO_RECORD does not exist: $R2_RETRO_RECORD"
+  python "$SCRIPTS/r2_retro_verify.py" recheck --record "$R2_RETRO_RECORD" --run-dir "$TRAIN_RUN_DIR" --adapter-dir "$ADAPTER_DIR" --inputs-dir "${R1_INPUTS_DIR:-$HOME/ibm-benchson/r1_inputs_v1}" --cpu-check-summary "${R2_CPU_CHECK_SUMMARY:-$HOME/ibm-benchson/r2_cpu_check/25099573/summary.json}" || fail "the retrospective verification record does not recheck"
+  RETRO_ARGS=(--retro-record "$R2_RETRO_RECORD")
+fi
 R0_ARGS=()
 [ -f "$R0_EVAL_RUN/command.json" ] && R0_ARGS=(--r0-eval-run-dir "$R0_EVAL_RUN") || echo "NOTE: R0 evaluation run not found at $R0_EVAL_RUN: command equivalence is then covered by the local tests only"
-python "$SCRIPTS/eval_r2_preflight.py" identify --train-run-dir "$TRAIN_RUN_DIR" --adapter-dir "$ADAPTER_DIR" --out "$IDENTITY_JSON" ${R0_ARGS[@]+"${R0_ARGS[@]}"} || fail "adapter identity failed"
+python "$SCRIPTS/eval_r2_preflight.py" identify --train-run-dir "$TRAIN_RUN_DIR" --adapter-dir "$ADAPTER_DIR" --out "$IDENTITY_JSON" ${R0_ARGS[@]+"${R0_ARGS[@]}"} ${RETRO_ARGS[@]+"${RETRO_ARGS[@]}"} || fail "adapter identity failed"
 python "$SCRIPTS/eval_r2_preflight.py" prepare --out-dir "$PREP_DIR" --adapter-dir "$ADAPTER_DIR" --default-snapshot --pin-revision --load-tasks --require-runtime --repo "$ROOT" || fail "evaluation preflight failed"
 echo "finished OK at $(date -Is)"

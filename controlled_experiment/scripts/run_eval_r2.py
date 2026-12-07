@@ -33,6 +33,10 @@ class SubprocessShim:
     def __init__(self, obs_path, record):
         self.obs_path, self.record = obs_path, record
 
+    def __getattr__(self, name):
+        # everything except run() is the real subprocess module's own attribute (run_eval_r0 uses subprocess.STDOUT; a shim exposing only run() failed there, job 25129450)
+        return getattr(subprocess, name)
+
     def run(self, cmd, **kw):
         if list(cmd[1:3]) != ["-m", "lm_eval"]:
             raise RuntimeError(f"unexpected command {cmd[:3]}")
@@ -52,6 +56,7 @@ def main(argv=None):
     ap.add_argument("--snapshot-dir", default=None)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--preflight-only", action="store_true")
+    ap.add_argument("--retro-record", default=None, help="r2_retro_verification.json (valid, re-derived here) for a training run whose only failure is the historical R2T05 clause (job 25101417)")
     ap.add_argument("--batch-probe-json", default=None, help="full run: batch_probe.json (verdict PASS) of this adapter, from a preflight-only run")
     args = ap.parse_args(argv)
     refuse = Q.eval_location_problems(args.out_base, args.run_id) + Q.adapter_location_problems(args.adapter_dir, args.train_run_dir)
@@ -63,11 +68,16 @@ def main(argv=None):
             with open(os.path.join(run, n), encoding="utf-8") as f:
                 return json.load(f)
         files = E.adapter_snapshot(args.adapter_dir)
-        refuse += Q.train_run_problems(j("status.json"), j("run_metadata.json"), j("checks.json"), j("checksums.json"), files, args.adapter_dir, os.path.basename(run), j("gate.json"))
+        retro = retro_sha = None
+        if args.retro_record:
+            with open(args.retro_record, encoding="utf-8") as f:
+                retro = json.load(f)
+            retro_sha = P.sha256_file(args.retro_record)
+        refuse += Q.train_run_problems(j("status.json"), j("run_metadata.json"), j("checks.json"), j("checksums.json"), files, args.adapter_dir, os.path.basename(run), j("gate.json"), retro, run)
         refuse += Q.adapter_problems(args.adapter_dir)
         with open(args.identity_json, encoding="utf-8") as f:
             ident = json.load(f)
-        refuse += Q.identity_problems(ident, files, args.adapter_dir)
+        refuse += Q.identity_problems(ident, files, args.adapter_dir, retro_sha)
         if not args.preflight_only:
             if not args.batch_probe_json:
                 refuse.append("a full evaluation needs --batch-probe-json: a PASS batch-8 activation probe of this adapter (run the GPU preflight first)")
