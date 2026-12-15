@@ -222,3 +222,5 @@ slurm-*.out
 *_logs/
 # Temporary outputs
 *.tmp
+
+/claude/
