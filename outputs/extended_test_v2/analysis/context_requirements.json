@@ -1,0 +1,255 @@
+{
+ "candidates": 1765,
+ "kind": "context_requirements/1",
+ "long_candidates": 221,
+ "longest_candidates": [
+  {
+   "candidate_id": "schemas-c6ff4b9998902aab",
+   "generator_tokens": 38514,
+   "probe_error": null,
+   "size_bytes": 20793,
+   "stratum": "long",
+   "tier": "schemas",
+   "validator_tokens": 35922
+  },
+  {
+   "candidate_id": "Github_hard-71d4e67794a821cc",
+   "generator_tokens": 34023,
+   "probe_error": null,
+   "size_bytes": 19941,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 16164
+  },
+  {
+   "candidate_id": "Github_hard-5dc320160f056270",
+   "generator_tokens": 33566,
+   "probe_error": null,
+   "size_bytes": 22198,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 33431
+  },
+  {
+   "candidate_id": "Github_hard-b5ee41239f4e02ce",
+   "generator_tokens": 33540,
+   "probe_error": null,
+   "size_bytes": 21146,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 18479
+  },
+  {
+   "candidate_id": "Github_hard-83b0d1ca1f9255fa",
+   "generator_tokens": 32975,
+   "probe_error": null,
+   "size_bytes": 19792,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 16348
+  },
+  {
+   "candidate_id": "Github_hard-1f8933f6bd1db016",
+   "generator_tokens": 32923,
+   "probe_error": null,
+   "size_bytes": 21740,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 17512
+  },
+  {
+   "candidate_id": "Github_hard-8eb7d8cad187712e",
+   "generator_tokens": 32588,
+   "probe_error": null,
+   "size_bytes": 21379,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 17219
+  },
+  {
+   "candidate_id": "Github_hard-40264842e00e4c63",
+   "generator_tokens": 32133,
+   "probe_error": null,
+   "size_bytes": 20548,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 16758
+  },
+  {
+   "candidate_id": "Github_hard-a14f2fe9ed1fa695",
+   "generator_tokens": 31952,
+   "probe_error": null,
+   "size_bytes": 19943,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 16417
+  },
+  {
+   "candidate_id": "Github_hard-4e60c1f09901fc06",
+   "generator_tokens": 31570,
+   "probe_error": null,
+   "size_bytes": 19243,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 15631
+  },
+  {
+   "candidate_id": "Github_hard-00dba8f6370f1392",
+   "generator_tokens": 30731,
+   "probe_error": null,
+   "size_bytes": 17342,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 14803
+  },
+  {
+   "candidate_id": "Github_hard-bd27ddaf4c211c8f",
+   "generator_tokens": 30275,
+   "probe_error": null,
+   "size_bytes": 18149,
+   "stratum": "long",
+   "tier": "Github_hard",
+   "validator_tokens": 14903
+  }
+ ],
+ "probe_errors": 1,
+ "repair_allowance_tokens": 6000,
+ "summary": {
+  "generator": {
+   "largest_prompt_tokens_upper_bound": 38514,
+   "p50": 2711,
+   "p99": 25884,
+   "windows": {
+    "window=32768,max_tokens=12288": {
+     "by_tier": {
+      "Github_hard": 49,
+      "Kubernetes": 5,
+      "schemas": 36
+     },
+     "candidates_over": 90,
+     "long_candidates_over": 87
+    },
+    "window=32768,max_tokens=16384": {
+     "by_tier": {
+      "Github_hard": 85,
+      "Kubernetes": 68,
+      "Snowplow": 3,
+      "schemas": 51
+     },
+     "candidates_over": 207,
+     "long_candidates_over": 182
+    },
+    "window=32768,max_tokens=8192": {
+     "by_tier": {
+      "Github_hard": 30,
+      "schemas": 26
+     },
+     "candidates_over": 56,
+     "long_candidates_over": 56
+    },
+    "window=49152,max_tokens=12288": {
+     "by_tier": {
+      "Github_hard": 9,
+      "schemas": 1
+     },
+     "candidates_over": 10,
+     "long_candidates_over": 10
+    },
+    "window=49152,max_tokens=16384": {
+     "by_tier": {
+      "Github_hard": 15,
+      "schemas": 1
+     },
+     "candidates_over": 16,
+     "long_candidates_over": 16
+    },
+    "window=49152,max_tokens=8192": {
+     "by_tier": {
+      "schemas": 1
+     },
+     "candidates_over": 1,
+     "long_candidates_over": 1
+    },
+    "window=65536,max_tokens=12288": {
+     "by_tier": {},
+     "candidates_over": 0,
+     "long_candidates_over": 0
+    },
+    "window=65536,max_tokens=16384": {
+     "by_tier": {},
+     "candidates_over": 0,
+     "long_candidates_over": 0
+    },
+    "window=65536,max_tokens=8192": {
+     "by_tier": {},
+     "candidates_over": 0,
+     "long_candidates_over": 0
+    }
+   }
+  },
+  "validator": {
+   "largest_prompt_tokens_upper_bound": 35922,
+   "p50": 4001,
+   "p99": 21266,
+   "windows": {
+    "window=32768,max_tokens=2048": {
+     "by_tier": {
+      "Github_hard": 2,
+      "schemas": 6
+     },
+     "candidates_over": 8,
+     "long_candidates_over": 8
+    },
+    "window=32768,max_tokens=4096": {
+     "by_tier": {
+      "Github_hard": 2,
+      "schemas": 10
+     },
+     "candidates_over": 12,
+     "long_candidates_over": 12
+    },
+    "window=32768,max_tokens=8192": {
+     "by_tier": {
+      "Github_hard": 5,
+      "schemas": 26
+     },
+     "candidates_over": 31,
+     "long_candidates_over": 31
+    },
+    "window=49152,max_tokens=2048": {
+     "by_tier": {},
+     "candidates_over": 0,
+     "long_candidates_over": 0
+    },
+    "window=49152,max_tokens=4096": {
+     "by_tier": {},
+     "candidates_over": 0,
+     "long_candidates_over": 0
+    },
+    "window=49152,max_tokens=8192": {
+     "by_tier": {
+      "schemas": 1
+     },
+     "candidates_over": 1,
+     "long_candidates_over": 1
+    },
+    "window=65536,max_tokens=2048": {
+     "by_tier": {},
+     "candidates_over": 0,
+     "long_candidates_over": 0
+    },
+    "window=65536,max_tokens=4096": {
+     "by_tier": {},
+     "candidates_over": 0,
+     "long_candidates_over": 0
+    },
+    "window=65536,max_tokens=8192": {
+     "by_tier": {},
+     "candidates_over": 0,
+     "long_candidates_over": 0
+    }
+   }
+  }
+ },
+ "token_counts": "upper bound (2 ASCII bytes per token); exact counts need the served tokenizer"
+}

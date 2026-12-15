@@ -1,0 +1,74 @@
+{
+  "_comment": "Alternative: both models behind OpenAI-compatible vLLM servers (exact /tokenize counts). max_model_len must equal the server's --max-model-len; the guard refuses to run on a mismatch.",
+  "frozen_dir": "outputs/extended_test_v2/frozen",
+  "release_dir": "release/scale-only-7k",
+  "run_dir": "outputs/extended_test_v2/run1",
+  "seed": 0,
+  "concurrency": 8,
+  "max_retries": 3,
+  "max_fallback_per_family_tier": 40,
+  "llm_provider": {
+    "module": "src.llm.openai.openai_provider",
+    "class": "OpenAIProvider",
+    "params": {
+      "api_key": "${EXT_GENERATOR_API_KEY:-EMPTY}",
+      "base_url": "${EXT_GENERATOR_BASE_URL}",
+      "model": "${EXT_GENERATOR_MODEL_ID}",
+      "drop_empty_assistant_turn": true,
+      "timeout": 600,
+      "model_params": {
+        "max_tokens": 16384,
+        "temperature": 0.7,
+        "top_p": 0.95
+      }
+    }
+  },
+  "validator_provider": {
+    "module": "src.llm.openai.openai_provider",
+    "class": "OpenAIProvider",
+    "params": {
+      "api_key": "${EXT_VALIDATOR_API_KEY:-EMPTY}",
+      "base_url": "${EXT_VALIDATOR_BASE_URL}",
+      "model": "${EXT_VALIDATOR_MODEL_ID}",
+      "drop_empty_assistant_turn": true,
+      "timeout": 600,
+      "model_params": {
+        "max_tokens": 4096,
+        "temperature": 0.0
+      }
+    }
+  },
+  "generation": {
+    "standard_ratio": 1.0,
+    "complex_ratio": 0.0,
+    "standard_modify_strategy": "original"
+  },
+  "validation": {
+    "test": {
+      "deterministic_gates": true,
+      "min_populated_fields": 2,
+      "grounding_threshold": 0.9,
+      "round_trip": true,
+      "round_trip_threshold": 0.9,
+      "max_build_attempts": 3,
+      "naturalize_instruction": true,
+      "naturalize_attempts": 2
+    }
+  },
+  "expected_models": {
+    "original_generator": "openai/gpt-oss-120b",
+    "original_validator": "Qwen/Qwen3.5-397B-A17B-FP8",
+    "scale_only_7k_generator": "ibm-granite/granite-4.0-h-small"
+  },
+  "gates_note": "validation.test equals the builder defaults that produced the original test split (round_trip on, threshold 0.9); the original build config itself is not in the repository. Do not weaken any value.",
+  "context": {
+    "generator": {
+      "max_model_len": 131072,
+      "counter": "provider"
+    },
+    "validator": {
+      "max_model_len": 262144,
+      "counter": "provider"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+ "candidate_budget": {
+  "Github_easy": {
+   "fallback_reserve": 0,
+   "max_family_need": 26,
+   "primary": 44,
+   "reserve": 28,
+   "strata": {
+    "long": {
+     "fallback_reserve": 0,
+     "max_family_need": 0,
+     "primary": 0,
+     "reserve": 0,
+     "total": 0
+    },
+    "short": {
+     "fallback_reserve": 0,
+     "max_family_need": 26,
+     "primary": 44,
+     "reserve": 28,
+     "total": 72
+    }
+   },
+   "total": 72
+  },
+  "Github_hard": {
+   "fallback_reserve": 40,
+   "max_family_need": 167,
+   "primary": 285,
+   "reserve": 193,
+   "strata": {
+    "long": {
+     "fallback_reserve": 0,
+     "max_family_need": 19,
+     "primary": 38,
+     "reserve": 32,
+     "total": 70
+    },
+    "short": {
+     "fallback_reserve": 40,
+     "max_family_need": 148,
+     "primary": 247,
+     "reserve": 161,
+     "total": 448
+    }
+   },
+   "total": 518
+  },
+  "Github_medium": {
+   "fallback_reserve": 40,
+   "max_family_need": 190,
+   "primary": 317,
+   "reserve": 206,
+   "strata": {
+    "long": {
+     "fallback_reserve": 0,
+     "max_family_need": 0,
+     "primary": 0,
+     "reserve": 0,
+     "total": 0
+    },
+    "short": {
+     "fallback_reserve": 40,
+     "max_family_need": 190,
+     "primary": 317,
+     "reserve": 206,
+     "total": 563
+    }
+   },
+   "total": 563
+  },
+  "Glaiveai2K": {
+   "fallback_reserve": 0,
+   "max_family_need": 27,
+   "primary": 45,
+   "reserve": 30,
+   "strata": {
+    "long": {
+     "fallback_reserve": 0,
+     "max_family_need": 0,
+     "primary": 0,
+     "reserve": 0,
+     "total": 0
+    },
+    "short": {
+     "fallback_reserve": 0,
+     "max_family_need": 27,
+     "primary": 45,
+     "reserve": 30,
+     "total": 75
+    }
+   },
+   "total": 75
+  },
+  "Kubernetes": {
+   "fallback_reserve": 0,
+   "max_family_need": 39,
+   "primary": 80,
+   "reserve": 62,
+   "strata": {
+    "long": {
+     "fallback_reserve": 0,
+     "max_family_need": 25,
+     "primary": 50,
+     "reserve": 42,
+     "total": 92
+    },
+    "short": {
+     "fallback_reserve": 0,
+     "max_family_need": 18,
+     "primary": 30,
+     "reserve": 20,
+     "total": 50
+    }
+   },
+   "total": 142
+  },
+  "Snowplow": {
+   "fallback_reserve": 0,
+   "max_family_need": 64,
+   "primary": 107,
+   "reserve": 69,
+   "strata": {
+    "long": {
+     "fallback_reserve": 0,
+     "max_family_need": 0,
+     "primary": 0,
+     "reserve": 0,
+     "total": 0
+    },
+    "short": {
+     "fallback_reserve": 0,
+     "max_family_need": 64,
+     "primary": 107,
+     "reserve": 69,
+     "total": 176
+    }
+   },
+   "total": 176
+  },
+  "schemas": {
+   "fallback_reserve": 0,
+   "max_family_need": 77,
+   "primary": 134,
+   "reserve": 93,
+   "strata": {
+    "long": {
+     "fallback_reserve": 0,
+     "max_family_need": 16,
+     "primary": 32,
+     "reserve": 27,
+     "total": 59
+    },
+    "short": {
+     "fallback_reserve": 0,
+     "max_family_need": 61,
+     "primary": 102,
+     "reserve": 66,
+     "total": 168
+    }
+   },
+   "total": 227
+  }
+ },
+ "classification": {
+  "excluded": {
+   "exact_hash_overlap|jsb|Github_easy": 95,
+   "exact_hash_overlap|jsb|Github_hard": 330,
+   "exact_hash_overlap|jsb|Github_medium": 196,
+   "exact_hash_overlap|jsb|Glaiveai2K": 100,
+   "exact_hash_overlap|jsb|Kubernetes": 403,
+   "exact_hash_overlap|jsb|Snowplow": 54,
+   "exact_hash_overlap|jsb|schemas": 160,
+   "exact_hash_overlap|local|schemas": 435,
+   "structure_only_overlap|jsb|Github_easy": 4,
+   "structure_only_overlap|jsb|Github_hard": 1,
+   "structure_only_overlap|jsb|Github_medium": 4,
+   "structure_only_overlap|jsb|Glaiveai2K": 382,
+   "structure_only_overlap|jsb|Kubernetes": 27,
+   "structure_only_overlap|jsb|schemas": 27,
+   "structure_only_overlap|local|schemas": 1
+  },
+  "kept_rows": 7290,
+  "rows_in": 9509
+ },
+ "eligible_classes_by_tier": {
+  "Github_easy": 0,
+  "Github_hard": 0,
+  "Github_medium": 0,
+  "Glaiveai2K": 0,
+  "Kubernetes": 0,
+  "Snowplow": 0,
+  "schemas": 0
+ },
+ "eligible_classes_by_tier_stratum": {
+  "Github_easy|long": 0,
+  "Github_easy|short": 1340,
+  "Github_hard|long": 163,
+  "Github_hard|short": 693,
+  "Github_medium|long": 6,
+  "Github_medium|short": 1352,
+  "Glaiveai2K|long": 0,
+  "Glaiveai2K|short": 518,
+  "Kubernetes|long": 131,
+  "Kubernetes|short": 154,
+  "Snowplow|long": 6,
+  "Snowplow|short": 276,
+  "schemas|long": 78,
+  "schemas|short": 160
+ },
+ "over_generation_cap_classes_by_tier": {
+  "Github_easy": 0,
+  "Github_hard": 9,
+  "Github_medium": 4,
+  "Glaiveai2K": 0,
+  "Kubernetes": 88,
+  "Snowplow": 0,
+  "schemas": 159
+ },
+ "reconciliation_schemas_tier": {
+  "arithmetic": "302 + 255 - 65 = 492",
+  "jss_clean_classes": 302,
+  "local_clean_classes": 255,
+  "local_clean_files": 264,
+  "local_files_collapsed_by_structure": 9,
+  "shared_classes": 65,
+  "union_classes": 492
+ },
+ "retained_summary": {
+  "n_excluded": 14,
+  "n_retained": {
+   "create": 148,
+   "fix": 146,
+   "modify": 142
+  },
+  "n_structure_only_flagged": 14
+ },
+ "selected_by_tier": {
+  "Github_easy": 72,
+  "Github_hard": 518,
+  "Github_medium": 563,
+  "Glaiveai2K": 75,
+  "Kubernetes": 142,
+  "Snowplow": 176,
+  "schemas": 219
+ },
+ "selected_by_tier_stratum": {
+  "Github_easy|long": 0,
+  "Github_easy|short": 72,
+  "Github_hard|long": 70,
+  "Github_hard|short": 448,
+  "Github_medium|long": 0,
+  "Github_medium|short": 563,
+  "Glaiveai2K|long": 0,
+  "Glaiveai2K|short": 75,
+  "Kubernetes|long": 92,
+  "Kubernetes|short": 50,
+  "Snowplow|long": 0,
+  "Snowplow|short": 176,
+  "schemas|long": 59,
+  "schemas|short": 160
+ },
+ "shortfall_vs_budget": {
+  "Github_easy|long": 0,
+  "Github_easy|short": 0,
+  "Github_hard|long": 0,
+  "Github_hard|short": 0,
+  "Github_medium|long": 0,
+  "Github_medium|short": 0,
+  "Glaiveai2K|long": 0,
+  "Glaiveai2K|short": 0,
+  "Kubernetes|long": 0,
+  "Kubernetes|short": 0,
+  "Snowplow|long": 0,
+  "Snowplow|short": 0,
+  "schemas|long": 0,
+  "schemas|short": 8
+ }
+}

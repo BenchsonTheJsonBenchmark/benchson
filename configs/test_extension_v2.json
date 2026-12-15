@@ -1,0 +1,78 @@
+{
+  "_comment": "Benchson V2 extended test set, new rows. Default route: IBM watsonx.ai for BOTH roles (same project, two model ids). Credentials come only from environment variables (names below); nothing secret is written here. The sampling values are OUR chosen experimental configuration; the original build's values are not recoverable and are not claimed.",
+  "llm_provider": {
+    "module": "src.llm.watsonx.watsonx_chat_provider",
+    "class": "WatsonxChatProvider",
+    "params": {
+      "api_key": "${WATSONX_API_KEY}",
+      "project_id": "${WATSONX_PROJECT_ID}",
+      "model": "${EXT_GENERATOR_MODEL_ID:-openai/gpt-oss-120b}",
+      "api_endpoint": "${WATSONX_URL:-https://us-south.ml.cloud.ibm.com/}",
+      "max_attempts": 4,
+      "model_params": {
+        "max_tokens": 16384,
+        "temperature": 0.7,
+        "top_p": 0.95
+      }
+    }
+  },
+  "validator_provider": {
+    "module": "src.llm.watsonx.watsonx_chat_provider",
+    "class": "WatsonxChatProvider",
+    "params": {
+      "api_key": "${WATSONX_API_KEY}",
+      "project_id": "${WATSONX_PROJECT_ID}",
+      "model": "${EXT_VALIDATOR_MODEL_ID}",
+      "api_endpoint": "${WATSONX_URL:-https://us-south.ml.cloud.ibm.com/}",
+      "max_attempts": 4,
+      "model_params": {
+        "max_tokens": 8192,
+        "temperature": 0.0
+      }
+    }
+  },
+  "context": {
+    "_comment": "Per role: window = prompt + output tokens (reasoning tokens count as output). counter 'estimate' = conservative upper bound (no tokenizer endpoint on watsonx chat). Verify the numbers against `src/check_watsonx_models.py` before the run.",
+    "generator": {
+      "max_model_len": 131072,
+      "counter": "estimate",
+      "ascii_bytes_per_token": 2.0
+    },
+    "validator": {
+      "max_model_len": 131072,
+      "counter": "estimate",
+      "ascii_bytes_per_token": 2.0
+    }
+  },
+  "generation": {
+    "standard_ratio": 1.0,
+    "complex_ratio": 0.0,
+    "standard_modify_strategy": "original"
+  },
+  "validation": {
+    "test": {
+      "deterministic_gates": true,
+      "min_populated_fields": 2,
+      "grounding_threshold": 0.9,
+      "round_trip": true,
+      "round_trip_threshold": 0.9,
+      "max_build_attempts": 3,
+      "naturalize_instruction": true,
+      "naturalize_attempts": 2
+    }
+  },
+  "expected_models": {
+    "original_generator": "openai/gpt-oss-120b",
+    "original_validator": "Qwen/Qwen3.5-397B-A17B-FP8",
+    "this_run_generator": "openai/gpt-oss-120b (watsonx model id) - unchanged from the original",
+    "this_run_validator": "NOT the original unless EXT_VALIDATOR_MODEL_ID names a Qwen3.5-397B endpoint: see docs/test_extension.md"
+  },
+  "max_retries": 3,
+  "seed": 0,
+  "concurrency": 4,
+  "max_fallback_per_family_tier": 40,
+  "release_dir": "release/scale-only-7k",
+  "frozen_dir": "outputs/extended_test_v2/frozen",
+  "run_dir": "outputs/extended_test_v2/run1",
+  "gates_note": "validation.test equals the builder defaults that produced the original test split (round_trip on, threshold 0.9); do not weaken any value."
+}
