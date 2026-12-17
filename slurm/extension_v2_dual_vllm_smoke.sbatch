@@ -52,10 +52,13 @@ trap edv_on_term TERM
 
 echo "=== GPU ==="; nvidia-smi || exit 11
 edv_start_everything
+edv_abort_if_termed "server startup"
+[ "$(edv_scratch_state)" = ok ] || { edv_scratch_diag "before worker"; echo "scratch lost before the worker could start" >&2; exit 11; }
 echo "=== Smoke checks ==="
 setsid "$BENCHSON_PYTHON" src/smoke_extension_servers.py --config "$CONFIG" --report "$SMOKE_REPORT" \
     --run-dir "$SMOKE_RUN_DIR" --candidates "$SMOKE_CANDIDATES" &
 WORK_PID=$!
+[ "$TERMED" -eq 0 ] || kill -TERM -- "-$WORK_PID" 2>/dev/null || true   # TERM landed between launch and WORK_PID: forward it
 edv_wait_worker
 RC=$?
 WORK_PID=""

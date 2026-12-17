@@ -429,6 +429,200 @@ class SlurmScriptTest(unittest.TestCase):
         self.assertIn('["context"]', lib)
         self.assertNotRegex(lib, r"max-model-len\s+\d")
 
+    def test_nvidia_smi_is_required_only_for_gpu_execution(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("setsid", "curl", "timeout"):
+                path = os.path.join(d, name)
+                open(path, "w").write("#!/bin/sh\nexit 0\n")
+                os.chmod(path, 0o755)
+
+            def run(mode):   # PATH holds only the stubs: no nvidia-smi anywhere
+                return bash(f'source {LIB}; PATH="{d}"; MODE={mode}; edv_require_tools; echo ok')
+
+            for mode in ("cluster", "local"):   # CPU-only preflight on a login node
+                r = run(mode)
+                self.assertEqual((r.returncode, r.stdout.strip()), (0, "ok"), (mode, r.stderr))
+            job = run("job")   # real GPU execution must still insist on nvidia-smi
+            self.assertEqual(job.returncode, 10)
+            self.assertIn("nvidia-smi is not on PATH", job.stderr)
+            path = os.path.join(d, "nvidia-smi")
+            open(path, "w").write("#!/bin/sh\nexit 0\n")
+            os.chmod(path, 0o755)
+            self.assertEqual(run("job").returncode, 0)
+            os.remove(os.path.join(d, "curl"))   # the other tool checks are preserved in every non-local mode
+            self.assertEqual(run("cluster").returncode, 10)
+
+    def test_generator_attention_backend_is_pinned_for_generator_only(self):
+        d = bash(f'source {LIB}; unset GEN_ATTENTION_BACKEND GEN_VLLM_EXTRA_ARGS; edv_gen_extra_args')
+        self.assertEqual(d.stdout.strip(), "--attention-backend TRITON_ATTN")
+        o = bash(f'source {LIB}; GEN_ATTENTION_BACKEND=FLASH_ATTN GEN_VLLM_EXTRA_ARGS="--enforce-eager"; edv_gen_extra_args')
+        self.assertEqual(o.stdout.strip(), "--attention-backend FLASH_ATTN --enforce-eager")
+        for bad in ("--attention-backend FLASHINFER", "-ac.backend FLASHINFER", "--attention-config.backend X", "--attention-config {}"):
+            r = bash(f'source {LIB}; GEN_VLLM_EXTRA_ARGS="{bad}"; edv_gen_extra_args; echo unreachable')
+            self.assertEqual(r.returncode, 10, bad)
+            self.assertNotIn("unreachable", r.stdout)
+        self.assertEqual(bash(f'source {LIB}; GEN_ATTENTION_BACKEND="X;rm"; edv_gen_extra_args').returncode, 10)
+        lib = read(LIB)
+        # smoke and production share one launch path, and the validator line never gets the generator flag
+        self.assertEqual(read(GEN_SB).count("edv_start_everything"), 1)
+        self.assertEqual(read(SMOKE_SB).count("edv_start_everything"), 1)
+        self.assertIn('"$GEN_LOG" "$GEN_EXTRA_ARGS"', lib)
+        self.assertIn('"$VAL_LOG" "${VAL_VLLM_EXTRA_ARGS:-}"', lib)
+
+    def test_server_launch_passes_backend_to_generator_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            fake = os.path.join(d, "vllm")
+            open(fake, "w").write('#!/bin/sh\necho "$@" > "$OUT_FILE"\n')
+            os.chmod(fake, 0o755)
+            script = (f'source {LIB}; VLLM_BIN={fake}; unset GEN_VLLM_EXTRA_ARGS VAL_VLLM_EXTRA_ARGS; GEN_EXTRA_ARGS=$(edv_gen_extra_args); '
+                      f'OUT_FILE={d}/gen.txt edv_start_server GEN 0 20000 /m g k 65536 0.85 {d}/g.log "$GEN_EXTRA_ARGS"; wait; '
+                      f'OUT_FILE={d}/val.txt edv_start_server VAL 1 20001 /m v k 49152 0.60 {d}/v.log "${{VAL_VLLM_EXTRA_ARGS:-}}"; wait')
+            self.assertEqual(bash(script).returncode, 0)
+            gen, val = read(os.path.join(d, "gen.txt")), read(os.path.join(d, "val.txt"))
+            self.assertIn("--attention-backend TRITON_ATTN", gen)
+            self.assertIn("--max-model-len 65536", gen)
+            self.assertNotIn("attention", val)
+            self.assertIn("--max-model-len 49152", val)
+
+    # ---- reliability fix after the production requeue failure (job 25601681-r1)
+    def _fake_cgroup(self, d, max_here="max", limit_parent="68719476736"):
+        job = os.path.join(d, "job"); step = os.path.join(job, "step"); os.makedirs(step)
+        open(os.path.join(job, "memory.max"), "w").write(limit_parent + "\n")
+        for name, val in (("memory.current", str(30 << 30)), ("memory.peak", str(40 << 30)), ("memory.max", max_here)):
+            open(os.path.join(step, name), "w").write(val + "\n")
+        open(os.path.join(step, "memory.stat"), "w").write(f"anon {10 << 30}\nfile {25 << 30}\nshmem {1 << 20}\nfile_mapped {5 << 30}\n")
+        open(os.path.join(step, "memory.events"), "w").write("low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\n")
+        return step
+
+    def test_memory_report_handles_unlimited_max_and_splits_anon_from_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            step = self._fake_cgroup(d)
+            out = bash(f'source {LIB}; edv_cgroup() {{ echo "{step}"; }}; edv_mem_report').stdout
+        self.assertIn("cgroup memory.peak: 40960 MiB", out)
+        self.assertIn("memory.max here: max", out)
+        self.assertIn("effective limit: 65536 MiB (set at", out)         # taken from the ancestor, not printed as "0 MiB"
+        self.assertNotIn("memory.max: 0 MiB", out)
+        self.assertIn("anon=10240 file=25600 shmem=1 file_mapped=5120", out)
+        with tempfile.TemporaryDirectory() as d:                          # no numeric limit anywhere: say so
+            step = self._fake_cgroup(d, limit_parent="max")
+            out = bash(f'source {LIB}; edv_cgroup() {{ echo "{step}"; }}; edv_mem_report').stdout
+        self.assertIn("none found in this cgroup or its ancestors", out)
+
+    def test_memory_sampler_keeps_column_two_and_records_scratch_state(self):
+        with tempfile.TemporaryDirectory() as d:
+            step = self._fake_cgroup(d); scratch = os.path.join(d, "s"); os.mkdir(scratch)
+            log = os.path.join(d, "mem.log")
+            bash(f'source {LIB}; edv_cgroup() {{ echo "{step}"; }}; JOB_SCRATCH="{scratch}"; SCRATCH_INODE=$(ls -di "{scratch}" | awk "{{print \\$1}}"); '
+                 f'edv_mem_sampler "{log}"; sleep 1; kill $MEM_PID')
+            fields = read(log).split()
+        self.assertEqual(fields[1:], ["30720", "10240", "25600", "1"])      # MiB current, anon, file, scratch intact
+
+    def test_scratch_state_distinguishes_ok_missing_and_replaced(self):
+        with tempfile.TemporaryDirectory() as d:
+            sc = os.path.join(d, "benchson-extv2-1-r0.abc"); os.mkdir(sc)
+            pre = f'source {LIB}; JOB_SCRATCH="{sc}"; SCRATCH_PARENT="{d}"; SCRATCH_INODE=$(ls -di "{sc}" | awk "{{print \\$1}}"); '
+            self.assertEqual(bash(pre + "edv_scratch_state").stdout.strip(), "ok")
+            self.assertEqual(bash(f'source {LIB}; unset JOB_SCRATCH; edv_scratch_state').stdout.strip(), "unset")
+            other = os.path.join(d, "other"); os.mkdir(other)
+            res = bash(pre + f'rmdir "{sc}"; ln -s "{other}" "{sc}"; edv_scratch_state').stdout.strip()   # a path that is not our directory
+            self.assertEqual(res, "mismatch")
+            os.remove(sc)
+            res = bash(pre.replace('SCRATCH_INODE=$(ls -di', 'SCRATCH_INODE=1; : $(ls -di') + 'edv_scratch_state; edv_scratch_diag t; echo "after: $(ls -d "$JOB_SCRATCH" 2>&1)"')
+            self.assertIn("missing", res.stdout)
+            self.assertIn("SCRATCH DIRECTORY IS GONE", res.stderr)
+            self.assertIn("No such file", res.stdout)                         # diagnostics did not recreate it
+
+    def test_cleanup_tells_missing_scratch_from_a_foreign_one_and_never_removes_unverified_paths(self):
+        def run(setup):
+            return bash(f'source {LIB}; WORK_PID=; GEN_PID=; VAL_PID=; MEM_PID=; WATCHDOG_PID=; RUN_ID=7-r0; {setup}; true; edv_cleanup')
+        with tempfile.TemporaryDirectory() as d:
+            base = f'SCRATCH_PARENT="{d}"; JOB_SCRATCH="{d}/benchson-extv2-7-r0.XYZ"'
+            missing = run(base + "; SCRATCH_INODE=5")                         # vanished earlier: reported, not a cleanup failure
+            self.assertEqual(missing.returncode, 0, missing.stderr)
+            self.assertIn("already missing", missing.stderr)
+            foreign = os.path.join(d, "foreign"); os.makedirs(foreign); open(os.path.join(foreign, "keep"), "w").write("x")
+            link = os.path.join(d, "benchson-extv2-7-r0.XYZ"); os.symlink(foreign, link)
+            bad = run(base + "; SCRATCH_INODE=5")                             # exists but is not ours: refused, left alone
+            self.assertEqual(bad.returncode, 3)
+            self.assertIn("NOT removed", bad.stderr)
+            self.assertTrue(os.path.exists(os.path.join(foreign, "keep")) and os.path.islink(link))
+            os.remove(link)
+            good = os.path.join(d, "benchson-extv2-7-r0.XYZ"); os.makedirs(os.path.join(good, "tmp_gen"))
+            ok = run(base + f'; SCRATCH_INODE=$(ls -di "{good}" | awk "{{print \\$1}}")')
+            self.assertEqual(ok.returncode, 0, ok.stderr)
+            self.assertFalse(os.path.exists(good))                            # the verified directory is removed as before
+
+    def test_readiness_aborts_explicitly_when_scratch_disappears_and_does_not_recreate_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            gone = os.path.join(d, "benchson-extv2-1-r0.gone")
+            r = bash(f'source {LIB}; JOB_SCRATCH="{gone}"; SCRATCH_PARENT="{d}"; SCRATCH_INODE=9; TERMED=0; READY_TIMEOUT_SEC=3600; GEN_KEY=a; VAL_KEY=b; '
+                     f'edv_wait_ready; echo unreachable')
+            self.assertEqual(r.returncode, 11)
+            self.assertNotIn("unreachable", r.stdout)
+            self.assertIn("SCRATCH DIRECTORY IS GONE", r.stderr)
+            self.assertFalse(os.path.exists(gone))
+
+    def test_term_before_the_worker_exists_stops_startup_and_the_runner_is_gated(self):
+        self.assertEqual(bash(f'source {LIB}; TERMED=0; edv_abort_if_termed x; echo go').stdout.strip(), "go")
+        r = bash(f'source {LIB}; TERMED=1; edv_abort_if_termed "server startup"; echo unreachable')
+        self.assertEqual(r.returncode, 143)
+        self.assertNotIn("unreachable", r.stdout)
+        with tempfile.TemporaryDirectory() as d:                              # the readiness loop honours it before touching any server
+            sc = os.path.join(d, "benchson-extv2-1-r0.ok"); os.mkdir(sc)
+            r = bash(f'source {LIB}; JOB_SCRATCH="{sc}"; SCRATCH_PARENT="{d}"; SCRATCH_INODE=$(ls -di "{sc}" | awk "{{print \\$1}}"); TERMED=1; '
+                     f'READY_TIMEOUT_SEC=3600; edv_wait_ready; echo unreachable')
+            self.assertEqual(r.returncode, 143)
+        for path, runner in ((GEN_SB, 'RETRY_ARGS=()'), (SMOKE_SB, 'setsid "$BENCHSON_PYTHON" src/smoke_extension_servers.py')):
+            text = read(path)
+            self.assertLess(text.index('edv_abort_if_termed "server startup"'), text.index(runner), path)
+            self.assertLess(text.index("WORK_PID=$!"), text.index('[ "$TERMED" -eq 0 ] || kill -TERM -- "-$WORK_PID"'), path)
+
+    def test_readiness_timeouts_are_configurable_validated_and_logged(self):
+        out = bash(f'source {LIB}; unset VLLM_ENGINE_READY_TIMEOUT_S READY_TIMEOUT_SEC; edv_timeouts; echo "$ENGINE_READY_TIMEOUT_SEC $READY_TIMEOUT_SEC"')
+        self.assertIn("VLLM_ENGINE_READY_TIMEOUT_S=1800 READY_TIMEOUT_SEC=3600", out.stdout)
+        self.assertTrue(out.stdout.strip().endswith("1800 3600"))
+        ok = bash(f'source {LIB}; VLLM_ENGINE_READY_TIMEOUT_S=900 READY_TIMEOUT_SEC=2000; edv_timeouts')
+        self.assertEqual(ok.returncode, 0)
+        for env in ("VLLM_ENGINE_READY_TIMEOUT_S=abc", "VLLM_ENGINE_READY_TIMEOUT_S=0", "VLLM_ENGINE_READY_TIMEOUT_S=300",
+                    "READY_TIMEOUT_SEC=2000", "READY_TIMEOUT_SEC=-5", "VLLM_ENGINE_READY_TIMEOUT_S=3000 READY_TIMEOUT_SEC=3500"):
+            r = bash(f'source {LIB}; {env}; export VLLM_ENGINE_READY_TIMEOUT_S READY_TIMEOUT_SEC; edv_timeouts; echo unreachable')
+            self.assertEqual(r.returncode, 10, env)
+        self.assertIn("edv_timeouts\n", read(LIB).split("edv_prepare() {")[1])   # validated by every preflight, cluster mode included
+        self.assertNotIn(":-2400", read(LIB))                                  # the old hard-coded outer deadline is gone
+
+    def test_each_server_gets_its_own_tmpdir_cache_and_engine_timeout(self):
+        with tempfile.TemporaryDirectory() as d:
+            fake = os.path.join(d, "vllm")
+            open(fake, "w").write('#!/bin/sh\necho "$TMPDIR|$XDG_CACHE_HOME|$VLLM_CACHE_ROOT|$VLLM_ENGINE_READY_TIMEOUT_S" > "$OUT_FILE"\n')
+            os.chmod(fake, 0o755)
+            lib = read(LIB)
+            self.assertIn('TMPDIR="$JOB_SCRATCH/tmp_gen" XDG_CACHE_HOME="$JOB_SCRATCH/cache_gen" edv_start_server GEN', lib)
+            self.assertIn('TMPDIR="$JOB_SCRATCH/tmp_val" XDG_CACHE_HOME="$JOB_SCRATCH/cache_val" edv_start_server VAL', lib)
+            script = (f'source {LIB}; VLLM_BIN={fake}; ENGINE_READY_TIMEOUT_SEC=1800; '
+                      f'OUT_FILE={d}/g.txt VLLM_CACHE_ROOT=/s/vllm_gen TMPDIR=/s/tmp_gen XDG_CACHE_HOME=/s/cache_gen edv_start_server GEN 0 1 /m g k 8 0.8 {d}/g.log ""; wait; '
+                      f'OUT_FILE={d}/v.txt VLLM_CACHE_ROOT=/s/vllm_val TMPDIR=/s/tmp_val XDG_CACHE_HOME=/s/cache_val edv_start_server VAL 1 2 /m v k 8 0.6 {d}/v.log ""; wait')
+            self.assertEqual(bash(script).returncode, 0)
+            self.assertEqual(read(os.path.join(d, "g.txt")).strip(), "/s/tmp_gen|/s/cache_gen|/s/vllm_gen|1800")
+            self.assertEqual(read(os.path.join(d, "v.txt")).strip(), "/s/tmp_val|/s/cache_val|/s/vllm_val|1800")
+
+    def test_preflight_dry_run_never_touches_an_existing_run_directory(self):
+        env = dict(os.environ, PYTHONPATH=os.environ.get("PYTHONPATH", ""))
+        for k in [k for k in env if k.startswith("EXT_")]:
+            env.pop(k)
+        with tempfile.TemporaryDirectory() as d:
+            run = os.path.join(d, "run1"); os.makedirs(run)
+            files = {"ledger.jsonl": '{"ev":"start","cid":"x"}\n', "accepted.jsonl": "", "run_state.json": '{"config_sha256": "abc"}',
+                     "checkpoint.json": "{}", "usage_generator.jsonl": "{}\n"}
+            for n, c in files.items():
+                open(os.path.join(run, n), "w").write(c)
+            before = {n: (read(os.path.join(run, n)), os.stat(os.path.join(run, n)).st_mtime_ns) for n in os.listdir(run)}
+            p = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "src", "run_test_extension.py"), "--config", CONFIG, "--repo-root", ROOT,
+                                "--run-dir", run], capture_output=True, text=True, env=env, timeout=120)
+            self.assertEqual(p.returncode, 0, p.stderr[-300:])
+            self.assertIn('"existing_run": true', p.stdout)
+            after = {n: (read(os.path.join(run, n)), os.stat(os.path.join(run, n)).st_mtime_ns) for n in os.listdir(run)}
+            self.assertEqual(before, after)                                   # same files, same bytes, same mtimes: no reset, no new lock
+
     def test_gpu_selection_uses_what_slurm_exposes(self):
         ok = bash(f'source {LIB}; CUDA_VISIBLE_DEVICES="2,3"; edv_pick_gpus; echo "$GEN_GPU $VAL_GPU"')
         self.assertEqual(ok.stdout.strip(), "2 3")

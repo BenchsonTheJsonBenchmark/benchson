@@ -16,18 +16,66 @@ edv_proc_state() { local s; [ -r "/proc/$1/stat" ] || { echo gone; return; }; s=
 edv_alive() { case "$(edv_proc_state "$1")" in gone|Z|X) return 1 ;; esac; kill -0 "$1" 2>/dev/null; }
 
 edv_cgroup() { echo "/sys/fs/cgroup$(sed -n 's/^0:://p' /proc/self/cgroup 2>/dev/null | head -n 1)"; }
-edv_mem_report() {   # host RAM of this job's cgroup (the quantity --mem limits): current, peak, limit, OOM events
-    local cg f; cg=$(edv_cgroup)
-    for f in memory.current memory.peak memory.max; do
-        [ -r "$cg/$f" ] && echo "cgroup $f: $(( $(head -c 30 "$cg/$f" | grep -E '^[0-9]+$' || echo 0) / 1048576 )) MiB" || true
+edv_mem_limit() {   # effective host-RAM limit: memory.max of this cgroup, or of the nearest ancestor that sets one ("max" = unlimited at that level)
+    local d; d=$(edv_cgroup)
+    for _ in 1 2 3 4 5; do
+        if [ -r "$d/memory.max" ]; then
+            local v; v=$(head -c 30 "$d/memory.max")
+            if [[ "$v" =~ ^[0-9]+$ ]]; then echo "$((v / 1048576)) MiB (set at ${d#/sys/fs/cgroup})"; return 0; fi
+        fi
+        d=$(dirname "$d"); [ "$d" != /sys/fs ] && [ "$d" != /sys ] && [ "$d" != / ] || break
     done
+    echo "none found in this cgroup or its ancestors (memory.max = max)"
+}
+edv_mem_stat() {   # anonymous (process) vs file-backed (page cache, reclaimable) memory of this cgroup, in MiB
+    local cg; cg=$(edv_cgroup)
+    [ -r "$cg/memory.stat" ] || return 0
+    awk '$1 == "anon" {a = $2} $1 == "file" {f = $2} $1 == "shmem" {s = $2} $1 == "file_mapped" {m = $2}
+         END { printf "anon=%d file=%d shmem=%d file_mapped=%d\n", a / 1048576, f / 1048576, s / 1048576, m / 1048576 }' "$cg/memory.stat"
+}
+edv_mem_report() {   # host RAM of this job's cgroup (the quantity --mem limits): current, peak, limit, OOM events
+    local cg f v; cg=$(edv_cgroup)
+    for f in memory.current memory.peak; do
+        [ -r "$cg/$f" ] || continue
+        v=$(head -c 30 "$cg/$f")
+        if [[ "$v" =~ ^[0-9]+$ ]]; then echo "cgroup $f: $((v / 1048576)) MiB"; else echo "cgroup $f: unreadable ($v)"; fi
+    done
+    [ -r "$cg/memory.max" ] && echo "cgroup memory.max here: $(head -c 30 "$cg/memory.max"); effective limit: $(edv_mem_limit)" || true
+    [ -r "$cg/memory.stat" ] && echo "cgroup memory.stat (MiB): $(edv_mem_stat)" || true
     [ -r "$cg/memory.events" ] && echo "cgroup memory.events: $(tr '\n' ' ' < "$cg/memory.events")" || true
 }
-edv_mem_sampler() {   # one line every 30 s: epoch, cgroup memory.current in MiB (for sizing --mem from evidence)
+edv_mem_sampler() {   # one line every 30 s: epoch, memory.current MiB, anon MiB, file MiB, scratch state (1 = intact, 0 = gone/changed); column 2 stays the sizing figure
     local cg out="$1"; cg=$(edv_cgroup)
     [ -r "$cg/memory.current" ] || return 0
-    ( while :; do echo "$(date +%s) $(( $(cat "$cg/memory.current") / 1048576 ))" >> "$out"; sleep 30; done ) &
+    ( while :; do
+        st=0; [ "$(edv_scratch_state)" = ok ] && st=1
+        echo "$(date +%s) $(( $(cat "$cg/memory.current") / 1048576 )) $(awk '$1=="anon"{a=$2} $1=="file"{f=$2} END{printf "%d %d", a/1048576, f/1048576}' "$cg/memory.stat" 2>/dev/null || echo "0 0") $st" >> "$out"; sleep 30
+      done ) &
     MEM_PID=$!
+}
+
+# ---- scratch lifecycle: state, diagnostics, TERM gate
+edv_scratch_state() {   # prints unset | missing | mismatch | ok. Never creates, repairs or removes anything.
+    [ -n "${JOB_SCRATCH:-}" ] || { echo unset; return; }
+    if [ ! -e "$JOB_SCRATCH" ] && [ ! -L "$JOB_SCRATCH" ]; then echo missing; return; fi
+    if [[ -d "$JOB_SCRATCH" && -O "$JOB_SCRATCH" && ! -L "$JOB_SCRATCH" && -n "${SCRATCH_INODE:-}" &&
+          "$(ls -di -- "$JOB_SCRATCH" 2>/dev/null | awk '{print $1}')" == "$SCRATCH_INODE" ]]; then echo ok; else echo mismatch; fi
+}
+edv_scratch_diag() {   # $1 = label. One compact block: state, path/length, inode now vs expected, owner, filesystem, free space, subdirectories
+    local st now owner fsline sub present=""
+    st=$(edv_scratch_state)
+    now=$(ls -di -- "$JOB_SCRATCH" 2>/dev/null | awk '{print $1}')
+    owner=$(ls -ldn -- "$JOB_SCRATCH" 2>/dev/null | awk '{print $3}')
+    echo "scratch[$1]: state=$st path=$JOB_SCRATCH (${#JOB_SCRATCH} chars) inode=${now:-none} expected=${SCRATCH_INODE:-none} owner_uid=${owner:-none} my_uid=$(id -u)"
+    fsline=$(df -Pk "${JOB_SCRATCH:-/}" 2>/dev/null | awk 'NR==2 {printf "fs=%s avail_MiB=%d mount=%s", $1, $4 / 1024, $6}')
+    [ -n "$fsline" ] || fsline=$(df -Pk "${SCRATCH_PARENT:-/}" 2>/dev/null | awk 'NR==2 {printf "parent_fs=%s avail_MiB=%d mount=%s", $1, $4 / 1024, $6}')
+    echo "scratch[$1]: $fsline parent=$([ -d "${SCRATCH_PARENT:-}" ] && echo present || echo MISSING)"
+    for sub in tmp tmp_gen tmp_val vllm_gen vllm_val; do [ -d "$JOB_SCRATCH/$sub" ] && present="$present $sub"; done
+    echo "scratch[$1]: subdirs present:${present:- none}"
+    [ "$st" != missing ] || echo "scratch[$1]: SCRATCH DIRECTORY IS GONE. It was not recreated; the servers' temp, IPC and cache paths lived in it." >&2
+}
+edv_abort_if_termed() {   # $1 = what was in progress. TERM (preemption / scancel / time limit) already requested: start nothing new
+    [ "${TERMED:-0}" -eq 0 ] || { echo "TERM was requested during $1: not continuing; cleanup stops everything and the job can be requeued"; exit 143; }
 }
 
 edv_gpu_report() {   # $1 = label; memory per GPU and host RAM, for the log and for sizing decisions
@@ -60,7 +108,7 @@ edv_start_server() {   # $1 name GEN|VAL  $2 gpu  $3 port  $4 model path  $5 ser
     local name="$1" gpu="$2" port="$3" path="$4" served="$5" key="$6" mlen="$7" util="$8" log="$9" extra="${10:-}"
     # The key is passed through the environment of this one process (vLLM reads VLLM_API_KEY); it is not on any command line.
     # shellcheck disable=SC2086
-    CUDA_VISIBLE_DEVICES="$gpu" VLLM_API_KEY="$key" PYTHONUNBUFFERED=1 setsid "$VLLM_BIN" serve "$path" \
+    CUDA_VISIBLE_DEVICES="$gpu" VLLM_API_KEY="$key" VLLM_ENGINE_READY_TIMEOUT_S="$ENGINE_READY_TIMEOUT_SEC" PYTHONUNBUFFERED=1 setsid "$VLLM_BIN" serve "$path" \
         --served-model-name "$served" --host 127.0.0.1 --port "$port" \
         --tensor-parallel-size 1 --max-model-len "$mlen" --gpu-memory-utilization "$util" --max-num-seqs "${MAX_NUM_SEQS:-16}" \
         $extra > "$log" 2>&1 &
@@ -68,9 +116,11 @@ edv_start_server() {   # $1 name GEN|VAL  $2 gpu  $3 port  $4 model path  $5 ser
 }
 
 edv_wait_ready() {   # both servers, one deadline; exits 11 with diagnostics for the one that failed
-    local deadline="${READY_TIMEOUT_SEC:-2400}" next=$((SECONDS + 60)) gen_ok=0 val_ok=0
+    local deadline="$READY_TIMEOUT_SEC" next=$((SECONDS + 60)) gen_ok=0 val_ok=0
     READY_START=$SECONDS
     while :; do
+        edv_abort_if_termed "server startup"
+        if [ "$(edv_scratch_state)" != ok ]; then edv_scratch_diag "readiness"; echo "aborting: private scratch is gone or changed during startup (exit 11)" >&2; exit 11; fi
         if [ "$gen_ok" -eq 0 ]; then
             printf 'header = "Authorization: Bearer %s"\n' "$GEN_KEY" | curl -qsf --noproxy 127.0.0.1 --connect-timeout 3 --max-time 10 -K - "http://127.0.0.1:${GEN_PORT}/v1/models" >/dev/null && { gen_ok=1; echo "generator server ready after $((SECONDS - READY_START))s"; }
         fi
@@ -86,7 +136,7 @@ edv_wait_ready() {   # both servers, one deadline; exits 11 with diagnostics for
             exit 11
         fi
         if [ "$SECONDS" -ge "$next" ]; then
-            echo "waiting: $((SECONDS - READY_START))s/${deadline}s generator_ready=$gen_ok validator_ready=$val_ok"; next=$((SECONDS + 60))
+            echo "waiting: $((SECONDS - READY_START))s/${deadline}s generator_ready=$gen_ok validator_ready=$val_ok scratch=$(edv_scratch_state)"; next=$((SECONDS + 60))
         fi
         sleep 10
     done
@@ -127,14 +177,39 @@ edv_cleanup() {   # kills BOTH server process groups and the worker; removes onl
         kill -0 -- "-$pid" 2>/dev/null && kill -KILL -- "-$pid" 2>/dev/null || true
         wait "$pid" 2>/dev/null || true
     done
-    if [[ -n "$SCRATCH_INODE" && "$JOB_SCRATCH" == "$SCRATCH_PARENT"/benchson-extv2-"$RUN_ID".* &&
-          -d "$JOB_SCRATCH" && -O "$JOB_SCRATCH" && ! -L "$JOB_SCRATCH" &&
-          "$(ls -di -- "$JOB_SCRATCH" | awk '{print $1}')" == "$SCRATCH_INODE" ]]; then
-        rm -rf -- "$JOB_SCRATCH" || { echo "Scratch cleanup failed: $JOB_SCRATCH" >&2; [ "$rc" -ne 0 ] || rc=3; }
-    elif [ -n "$JOB_SCRATCH" ]; then
-        echo "Scratch identity check failed: $JOB_SCRATCH" >&2; [ "$rc" -ne 0 ] || rc=3
+    if [ -n "$JOB_SCRATCH" ]; then
+        case "$(edv_scratch_state)" in
+            ok)   # the path pattern is part of the safety check: only this run's own directory is ever removed
+                if [[ "$JOB_SCRATCH" == "$SCRATCH_PARENT"/benchson-extv2-"$RUN_ID".* ]]; then
+                    rm -rf -- "$JOB_SCRATCH" || { echo "Scratch cleanup failed: $JOB_SCRATCH" >&2; [ "$rc" -ne 0 ] || rc=3; }
+                else echo "Scratch identity check failed (unexpected path): $JOB_SCRATCH" >&2; [ "$rc" -ne 0 ] || rc=3; fi ;;
+            missing) echo "Scratch already missing, nothing to remove: $JOB_SCRATCH" >&2 ;;   # not a cleanup failure: it vanished earlier, see the readiness diagnostics
+            *) echo "Scratch identity check failed (exists, but is not the directory this job created; NOT removed): $JOB_SCRATCH" >&2; [ "$rc" -ne 0 ] || rc=3 ;;
+        esac
     fi
     exit "$rc"
+}
+
+edv_require_tools() {   # nvidia-smi is a GPU-execution requirement only: the CPU-only cluster preflight runs on a login node without GPUs
+    local tools="setsid curl timeout" tool
+    [ "$MODE" = job ] && tools="$tools nvidia-smi"
+    for tool in $tools; do command -v "$tool" >/dev/null || [ "$MODE" = local ] || edv_fail "$tool is not on PATH"; done
+}
+
+edv_gen_extra_args() {   # generator-only flags: FlashInfer (auto-selected on SM120) is not usable in the BGU env, so the backend is pinned. Prints the flags.
+    local backend="${GEN_ATTENTION_BACKEND:-TRITON_ATTN}" extra="${GEN_VLLM_EXTRA_ARGS:-}"
+    [[ "$backend" =~ ^[A-Z0-9_]+$ ]] || edv_fail "invalid GEN_ATTENTION_BACKEND: $backend"
+    case " $extra " in *" --attention-backend"*|*" --attention-config"*|*" -ac"*) edv_fail "GEN_VLLM_EXTRA_ARGS must not set the attention backend; use GEN_ATTENTION_BACKEND (the two flags are mutually exclusive in vLLM)";; esac
+    echo "--attention-backend $backend $extra"
+}
+
+edv_timeouts() {   # validated readiness timeouts; the effective values are logged
+    # vLLM's own engine-core startup wait (default 600 s was too short for the generator) and this script's outer readiness loop
+    ENGINE_READY_TIMEOUT_SEC="${VLLM_ENGINE_READY_TIMEOUT_S:-1800}"; READY_TIMEOUT_SEC="${READY_TIMEOUT_SEC:-3600}"
+    [[ "$ENGINE_READY_TIMEOUT_SEC" =~ ^[1-9][0-9]*$ && "$READY_TIMEOUT_SEC" =~ ^[1-9][0-9]*$ ]] || edv_fail "VLLM_ENGINE_READY_TIMEOUT_S and READY_TIMEOUT_SEC must be positive integers"
+    [ "$ENGINE_READY_TIMEOUT_SEC" -ge 600 ] || edv_fail "VLLM_ENGINE_READY_TIMEOUT_S must be at least 600 (vLLM's default)"
+    [ "$READY_TIMEOUT_SEC" -ge $((ENGINE_READY_TIMEOUT_SEC + 600)) ] || edv_fail "READY_TIMEOUT_SEC ($READY_TIMEOUT_SEC) must exceed VLLM_ENGINE_READY_TIMEOUT_S ($ENGINE_READY_TIMEOUT_SEC) by at least 600 s"
+    echo "effective timeouts: VLLM_ENGINE_READY_TIMEOUT_S=$ENGINE_READY_TIMEOUT_SEC READY_TIMEOUT_SEC=$READY_TIMEOUT_SEC"
 }
 
 edv_prepare() {   # common preflight + scratch + keys + model paths. Needs: MODE (job|cluster|local), JOB, RUN_ID, CONFIG
@@ -149,7 +224,8 @@ edv_prepare() {   # common preflight + scratch + keys + model paths. Needs: MODE
     [ "$BRANCH" = improve-data-generation ] || edv_fail "expected improve-data-generation; found $BRANCH"
     [ -x "$BENCHSON_PYTHON" ] || edv_fail "benchson python not found: $BENCHSON_PYTHON"
     [ -x "$VLLM_PYTHON" ] && [ -x "$VLLM_BIN" ] || edv_fail "vLLM environment not found: $VLLM_ENV"
-    for tool in setsid curl timeout nvidia-smi; do command -v "$tool" >/dev/null || [ "$MODE" = local ] || edv_fail "$tool is not on PATH"; done
+    edv_require_tools
+    GEN_EXTRA_ARGS=$(edv_gen_extra_args) || exit 10   # fails preflight on a conflicting flag, before any GPU time is spent
     "$BENCHSON_PYTHON" -c 'import openai, jsonschema, deepdiff' || edv_fail "benchson python lacks openai/jsonschema/deepdiff"
     "$VLLM_PYTHON" -c 'import huggingface_hub, vllm' || edv_fail "vLLM python lacks huggingface_hub/vllm"
     [ -n "$MODEL_CACHE_DIR" ] || edv_fail "MODEL_CACHE_DIR is required (the job never downloads models)"
@@ -161,6 +237,7 @@ import json, sys
 c = json.load(open(sys.argv[1]))["context"]
 print(c["generator"]["max_model_len"], c["validator"]["max_model_len"])' "$CONFIG") || edv_fail "cannot read context windows from $CONFIG"
     [[ "$GEN_MAX_MODEL_LEN" =~ ^[1-9][0-9]*$ && "$VAL_MAX_MODEL_LEN" =~ ^[1-9][0-9]*$ ]] || edv_fail "invalid context windows in $CONFIG"
+    edv_timeouts
 }
 
 edv_start_everything() {   # scratch, keys, GPUs, model paths, both servers, readiness. Sets GEN_/VAL_ vars and EXT_* exports.
@@ -175,7 +252,8 @@ edv_start_everything() {   # scratch, keys, GPUs, model paths, both servers, rea
     [[ "$SCRATCH_INODE" =~ ^[0-9]+$ ]] || edv_fail "cannot identify private scratch"
     export HF_HOME="$JOB_SCRATCH/huggingface" XDG_CACHE_HOME="$JOB_SCRATCH/cache" TMPDIR="$JOB_SCRATCH/tmp"
     export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1   # the servers must never reach for the network
-    mkdir -p "$HF_HOME" "$XDG_CACHE_HOME" "$TMPDIR" "$JOB_SCRATCH/vllm_gen" "$JOB_SCRATCH/vllm_val" || edv_fail "cannot create cache directories"
+    mkdir -p "$HF_HOME" "$XDG_CACHE_HOME" "$TMPDIR" "$JOB_SCRATCH/vllm_gen" "$JOB_SCRATCH/vllm_val" "$JOB_SCRATCH/tmp_gen" "$JOB_SCRATCH/tmp_val" "$JOB_SCRATCH/cache_gen" "$JOB_SCRATCH/cache_val" || edv_fail "cannot create cache directories"
+    edv_scratch_diag "startup"
     GEN_PORT=$((20000 + (JOB + ATTEMPT * 1009) % 20000)); VAL_PORT=$((GEN_PORT + 1))
     [ "$VAL_PORT" -le 65535 ] || VAL_PORT=$((GEN_PORT - 1))
     GEN_KEY=$("$BENCHSON_PYTHON" -c 'import secrets; print(secrets.token_urlsafe(32))') || edv_fail "could not create API key"
@@ -189,12 +267,15 @@ edv_start_everything() {   # scratch, keys, GPUs, model paths, both servers, rea
     edv_gpu_report "before start"
     GEN_LOG="logs/extv2-${RUN_ID}-generator-vllm.log"; VAL_LOG="logs/extv2-${RUN_ID}-validator-vllm.log"
     for path in "$GEN_LOG" "$VAL_LOG"; do [[ ! -e "$path" && ! -L "$path" ]] || edv_fail "job path already exists: $path"; done
+    echo "per-server TMPDIR/XDG_CACHE_HOME/VLLM_CACHE_ROOT under $JOB_SCRATCH (tmp_gen|tmp_val, cache_gen|cache_val, vllm_gen|vllm_val); engine ready timeout ${ENGINE_READY_TIMEOUT_SEC}s, outer ${READY_TIMEOUT_SEC}s"
+    echo "generator extra vllm args: $GEN_EXTRA_ARGS | validator extra vllm args: ${VAL_VLLM_EXTRA_ARGS:-<none>}"
     echo "=== Starting generator ($GEN_ID, window $GEN_MAX_MODEL_LEN, util $GEN_UTIL) on 127.0.0.1:$GEN_PORT and validator ($VAL_ID, window $VAL_MAX_MODEL_LEN, util $VAL_UTIL) on 127.0.0.1:$VAL_PORT ==="
-    VLLM_CACHE_ROOT="$JOB_SCRATCH/vllm_gen" edv_start_server GEN "$GEN_GPU" "$GEN_PORT" "$GEN_MODEL_PATH" "$GEN_ID" "$GEN_KEY" "$GEN_MAX_MODEL_LEN" "$GEN_UTIL" "$GEN_LOG" "${GEN_VLLM_EXTRA_ARGS:-}"
-    VLLM_CACHE_ROOT="$JOB_SCRATCH/vllm_val" edv_start_server VAL "$VAL_GPU" "$VAL_PORT" "$VAL_MODEL_PATH" "$VAL_ID" "$VAL_KEY" "$VAL_MAX_MODEL_LEN" "$VAL_UTIL" "$VAL_LOG" "${VAL_VLLM_EXTRA_ARGS:-}"
+    VLLM_CACHE_ROOT="$JOB_SCRATCH/vllm_gen" TMPDIR="$JOB_SCRATCH/tmp_gen" XDG_CACHE_HOME="$JOB_SCRATCH/cache_gen" edv_start_server GEN "$GEN_GPU" "$GEN_PORT" "$GEN_MODEL_PATH" "$GEN_ID" "$GEN_KEY" "$GEN_MAX_MODEL_LEN" "$GEN_UTIL" "$GEN_LOG" "$GEN_EXTRA_ARGS"
+    VLLM_CACHE_ROOT="$JOB_SCRATCH/vllm_val" TMPDIR="$JOB_SCRATCH/tmp_val" XDG_CACHE_HOME="$JOB_SCRATCH/cache_val" edv_start_server VAL "$VAL_GPU" "$VAL_PORT" "$VAL_MODEL_PATH" "$VAL_ID" "$VAL_KEY" "$VAL_MAX_MODEL_LEN" "$VAL_UTIL" "$VAL_LOG" "${VAL_VLLM_EXTRA_ARGS:-}"
     edv_mem_sampler "logs/extv2-${RUN_ID}-memory.log"
     edv_wait_ready
     edv_gpu_report "both servers ready"
+    edv_scratch_diag "both servers ready"
     export EXT_GENERATOR_BASE_URL="http://127.0.0.1:${GEN_PORT}/v1" EXT_GENERATOR_MODEL_ID="$GEN_ID" EXT_GENERATOR_API_KEY="$GEN_KEY"
     export EXT_VALIDATOR_BASE_URL="http://127.0.0.1:${VAL_PORT}/v1" EXT_VALIDATOR_MODEL_ID="$VAL_ID" EXT_VALIDATOR_API_KEY="$VAL_KEY"
 }

@@ -9,7 +9,9 @@
 #   MODEL_CACHE_DIR=<dir with both models> bash slurm/extension_v2_dual_vllm.sbatch --preflight cluster     (CPU only)
 #   MODEL_CACHE_DIR=<dir> sbatch slurm/extension_v2_dual_vllm.sbatch        (submit one job; repeat until the run reports complete)
 # Optional: --time=<hh:mm:ss> on sbatch (default below), SCRATCH_DIR, MAX_LLM_CALLS, DRAIN_SEC, RETRY_INTERRUPTED=1,
-#   GEN_VLLM_EXTRA_ARGS / VAL_VLLM_EXTRA_ARGS (extra `vllm serve` flags, e.g. a backend choice, decided from the smoke log),
+#   GEN_ATTENTION_BACKEND (generator only, default TRITON_ATTN; FlashInfer failed in the BGU smoke job 25600705),
+#   GEN_VLLM_EXTRA_ARGS / VAL_VLLM_EXTRA_ARGS (other extra `vllm serve` flags; GEN must not repeat the attention backend),
+#   VLLM_ENGINE_READY_TIMEOUT_S (vLLM engine-core startup wait, default 1800), READY_TIMEOUT_SEC (outer readiness loop, default 3600, at least engine + 600),
 #   GEN_GPU_MEMORY_UTILIZATION (0.85) / VAL_GPU_MEMORY_UTILIZATION (0.60), MAX_NUM_SEQS (16).
 #   exit codes: 0 run COMPLETE | 2 not complete yet (submit another job) | 3 technical | 10 preflight | 11 vLLM/model
 #
@@ -88,11 +90,14 @@ echo "$JOB $ATTEMPT $(hostname) $(date -u +%FT%TZ)" > "$OWNER_FILE" || edv_fail 
 echo "=== GPU ==="; nvidia-smi || exit 11
 edv_start_everything
 
+edv_abort_if_termed "server startup"
+[ "$(edv_scratch_state)" = ok ] || { edv_scratch_diag "before worker"; echo "scratch lost before the worker could start" >&2; exit 11; }
 RETRY_ARGS=(); [ "${RETRY_INTERRUPTED:-0}" = 1 ] && RETRY_ARGS=(--retry-interrupted)
 echo "=== Running extension generation (persistent run dir $RUN_DIR, max ${MAX_LLM_CALLS} calls this job) ==="
 setsid "$BENCHSON_PYTHON" src/run_test_extension.py --config "$CONFIG" --run-dir "$RUN_DIR" --execute \
     --max-llm-calls "$MAX_LLM_CALLS" --record-calls "$CALLS_DIR/calls_${RUN_ID}.jsonl" ${RETRY_ARGS[@]+"${RETRY_ARGS[@]}"} &
 WORK_PID=$!
+[ "$TERMED" -eq 0 ] || kill -TERM -- "-$WORK_PID" 2>/dev/null || true   # TERM landed between launch and WORK_PID: forward it
 edv_wait_worker
 RC=$?
 WORK_PID=""
