@@ -1,0 +1,14 @@
+controlled_experiment/historical/job25101417/r2_full.py
+controlled_experiment/scripts/r0_trainer.py
+controlled_experiment/scripts/r2_smoke_trainer.py
+controlled_experiment/scripts/r2_trainer.py
+controlled_experiment/scripts/run_r2.py
+controlled_experiment/scripts/run_r2_smoke.py
+controlled_experiment/scripts/run_train_lora.py
+controlled_experiment/scripts/smoke_trainer.py
+controlled_experiment/scripts/zero_safe_core.py
+controlled_experiment/scripts/zero_safe_trainer.py
+original_training/reference/results_alora.json
+original_training/reference/results_base.json
+original_training/reference/results_v2.json
+data_published/7962b0947f7d/published_manifest.json
