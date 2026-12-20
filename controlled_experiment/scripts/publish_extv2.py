@@ -71,8 +71,8 @@ def _main_problems(api, repo, heads):
     """main must be the baseline commit or a later commit whose history contains it (the evaluation/ upload); the baseline tree must be the six original data files plus cards."""
     ps = []
     head = heads.get("main")
-    if head not in (B.BASE_COMMIT, B.MAIN_AFTER_EVALUATION):
-        ps.append(f"main is at {head}, expected {B.BASE_COMMIT} or {B.MAIN_AFTER_EVALUATION}")
+    if head not in B.ACCEPTED_MAIN_HEADS:
+        ps.append(f"main is at {head}, expected one of the reviewed heads {', '.join(B.ACCEPTED_MAIN_HEADS)}")
     hist = [c.commit_id for c in api.list_repo_commits(repo, repo_type="dataset", revision="main")]
     if B.BASE_COMMIT not in hist:
         ps.append(f"the baseline commit {B.BASE_COMMIT} is not in the history of main")
@@ -100,7 +100,7 @@ def cmd_upload(a):
     prov = json.load(open(os.path.join(a.release_dir, B.ROOT, "PROVENANCE.json")))
     plan = sorted(set(prov["files"]) | {f"{B.ROOT}/PROVENANCE.json"})
     print(f"\nInherited files that this commit DELETES on the new branch only: {list(B.INHERITED_DELETE)}")
-    print(f"About to create branch {B.BRANCH} from main ({B.BASE_COMMIT}) in {a.repo_id} (private) with ONE commit of {len(plan)} files:")
+    print(f"About to create branch {B.BRANCH} from the verified baseline commit {B.BASE_COMMIT} (main is NOT the branch point) in {a.repo_id} (private) with ONE commit of {len(plan)} files:")
     for f in plan:
         print(f"   {f}  ({os.path.getsize(os.path.join(a.release_dir, f))} bytes)")
     print("Existing branches (read only):", {k: v[:12] for k, v in before.items()})

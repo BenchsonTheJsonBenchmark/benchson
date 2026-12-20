@@ -22,6 +22,9 @@ REPO_ID = "benchson-research/benchson-data-experiments"
 BRANCH = "extended-test-v2"
 BASE_COMMIT = "1e8aad270c7f0e1f82d139bbe1e32a345188b697"          # verified baseline `main` commit (same parent as the scale-only-7k branch)
 MAIN_AFTER_EVALUATION = "113fcf79d5e00f3129b63bd245dc040b26611e86"   # [R] later head of main (adds evaluation/); the new branch is created from BASE_COMMIT, not from it
+MAIN_REVIEWED_HEAD = "7c74b2203a69fdf77614cc66fcbf12751de6b350"      # [V by read-only inspection 2026-12-20] 113fcf79 -> 7c74b220 modifies only evaluation/README.md and evaluation/manifest.json
+# The ONLY main heads the gate accepts: the baseline, the evaluation/ upload, and that one reviewed later head. A new head is never accepted automatically.
+ACCEPTED_MAIN_HEADS = (BASE_COMMIT, MAIN_AFTER_EVALUATION, MAIN_REVIEWED_HEAD)
 # Files of the baseline commit that the branch inherits and must NOT keep: the original 3,000-example training files and the 450-row historical test files.
 INHERITED_DELETE = tuple(f"{t}/{s}.jsonl" for t in ("create", "fix", "modify") for s in ("train", "test"))
 # Files of the baseline commit that the branch keeps: README.md is replaced by this release; the rest is attribution/provenance of the original copy.
