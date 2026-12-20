@@ -230,11 +230,17 @@ Configs `create`, `fix` and `modify` have different columns, so each is its own 
 
 The branch is created from the verified baseline copy of the original Benchson dataset (commit `{BASE_COMMIT}` of this repository). The upload commit **deletes on this branch only** the six inherited data files `create|fix|modify/train.jsonl` and `create|fix|modify/test.jsonl` (the original 3,000-example training data and the 450-row historical test split), so that the branch holds no training data and no second test set; they remain unchanged on `main`.
 The branch keeps `ORIGINAL_DATASET_CARD.md`, `NOTICE.md` and `PROVENANCE.json` at its root (attribution and the record of the baseline copy; they describe the original dataset, not this one) and replaces the root `README.md` by this card. The folder `evaluation/` of later `main` commits is not inherited. The data of this release is only under `{ROOT}/`.
+**The current tree of this branch contains evaluation files only, but the branch inherits the repository history.** The commits before the upload commit (the baseline commit `{BASE_COMMIT}` and its ancestors) still contain the original training and historical test files, and they stay reachable through the Git history of this branch and through `main` to everyone with access to the private repository. Deleting them from the tree does not remove them from history. Use only the files under `{ROOT}/` as evaluation data, and never train on anything in this repository that overlaps with this test set.
 
 ## Limitations and licensing
 
-- License: MIT, as declared by the card of the original dataset (card of `aviv1ron1/Benchson`); JSONSchemaBench and JSONSchemaStore are MIT per that card. The licenses of the underlying schema sources (GitHub, Kubernetes, SchemaStore, Snowplow, Glaive) are not audited separately; the same unresolved caveat as the original Benchson applies.
-  The generator and the validator are declared Apache 2.0 on their model cards (read from stored copies of the public pages). Generated text carries no further attribution requirement that the cards state.
+- Licensing, by component (nothing here is legal advice; the licenses of the sources have not been audited):
+  - The original Benchson dataset (`aviv1ron1/Benchson`) declares MIT on its card. That declaration covers the original dataset as published by its authors; it is the basis for the 436 retained original rows.
+  - The MIT license of that card does **not** automatically apply to every artifact from which the data derives. The schemas come from independently sourced collections (GitHub, Kubernetes, SchemaStore, Snowplow and Glaive-derived material, accessed through JSONSchemaBench and JSONSchemaStore). JSONSchemaBench and JSONSchemaStore are declared MIT on the original card, but the licenses of the individual schemas inside them are not stated separately and were not checked; they may differ from MIT, and the same unresolved caveat applies to the original Benchson.
+  - The 1,664 new examples are model-generated rewrites and variations built on such schemas; the schema content in them remains subject to its own upstream terms, and the generated text was not checked for license status.
+  - `openai/gpt-oss-120b` and `Qwen/Qwen3.5-35B-A3B-FP8` declare Apache 2.0 on their model cards (read from stored copies of the public pages); the cards state no attribution requirement for generated output.
+  - Our own additions (the id map, groups, features, derived provenance and this card) are offered under the same MIT terms as the original card, without any claim about upstream material.
+  - Use of the dataset beyond private internal evaluation requires a license review of the upstream schema sources first.
 - The validator is smaller than the original one (see above). Generated examples were accepted by automatic gates only; there is no human validation of the new rows.
 - Examples were produced by language models; do not infer real-world schema prevalence from the tier counts, which are a designed allocation.
 - Do not redistribute: the repository is private and the dataset is not published.
@@ -251,7 +257,7 @@ original dataset card of `aviv1ron1/Benchson`.
 
 - Original dataset: `aviv1ron1/Benchson` @ `7962b0947f7d96eb3a0e6b9b928d939c7f3061a6`, MIT per its card. The 436 retained original examples are unchanged.
 - Schemas of the new examples: `epfl-dlab/JSONSchemaBench` @ `5bd0f4640badc6f3f02df796421d21cb0ca0b141` (MIT per its card; arXiv:2501.10868), JSONSchemaStore (MIT per the original card) and the Benchson corpus.
-  Licenses of the underlying schema sources were not audited independently.
+  Licenses of the underlying schema sources were not audited independently and may differ from MIT; the MIT declaration of the original dataset card does not automatically cover every source artifact.
 - Generation: `openai/gpt-oss-120b` (Apache 2.0 per its model card). Validation: `Qwen/Qwen3.5-35B-A3B-FP8` (Apache 2.0 per its model card). Model-card licenses were read from stored copies of the public pages.
 - This folder contains no model predictions, generation call logs, model weights, credentials or private notes. Nothing in the original dataset repository is modified.
 """
