@@ -1,0 +1,465 @@
+{
+ "checks": [
+  {
+   "name": "results archive sha256 equals the recorded checksum (extv2_r0_r1_results.tar.gz)",
+   "ok": true,
+   "detail": "2c795e1525370dd0f9e5c5984d3eb8b3d8f0b2d12766b1065ee5bf4792980a25"
+  },
+  {
+   "name": "results archive sha256 equals the recorded checksum (extv2_base_results.tar.gz)",
+   "ok": true,
+   "detail": "d30fe0ddd7da30a5e02e1d5a900f64c2062a9589fdea9afccee071b091e9f7cc"
+  },
+  {
+   "name": "frozen groups directory files match its SHA256SUMS.txt",
+   "ok": true,
+   "detail": "['features.jsonl', 'groups.jsonl', 'groups_manifest.json', 'summary.json']"
+  },
+  {
+   "name": "frozen groups and features cover the same 2,100 example ids",
+   "ok": true,
+   "detail": "2100 groups, 2100 features"
+  },
+  {
+   "name": "sensitivity sets: 436 originals, 1,664 new, 14 structure-only flagged (all original), 8 references over 2,048 tokens",
+   "ok": true,
+   "detail": "{'original': 436, 'new': 1664} flagged=14 longref=8"
+  },
+  {
+   "name": "frozen groups schema hashes equal the dataset's example_index",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] status COMPLETED, every recorded check ok, dataset revision pinned",
+   "ok": true,
+   "detail": "COMPLETED checks=9"
+  },
+  {
+   "name": "[R0] 2,100 prediction rows with 2,100 unique example ids",
+   "ok": true,
+   "detail": "2100 rows 2100 unique"
+  },
+  {
+   "name": "[R0] 700 rows per family",
+   "ok": true,
+   "detail": "{'create': 700, 'fix': 700, 'modify': 700}"
+  },
+  {
+   "name": "[R0] 21 tasks with the frozen task sizes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] example ids equal the frozen group ids",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] dataset revision in every row and in example_map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] group labels in the predictions equal the frozen groups (no recomputation)",
+   "ok": true,
+   "detail": "0 differ"
+  },
+  {
+   "name": "[R0] origin and schema identity equal the frozen features",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] example_map equals the map rebuilt from the frozen dataset (document hashes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] metric values are present, finite, in [0,1] and binary where defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] exact match implies valid JSON and schema compliance",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[R0] change_fidelity is defined for every fix and modify row and for no create row",
+   "ok": true,
+   "detail": "Counter({('create', False): 700, ('fix', True): 700, ('modify', True): 700})"
+  },
+  {
+   "name": "[R0] metrics and prompt hashes in predictions.jsonl equal the raw lm-eval samples (all rows)",
+   "ok": true,
+   "detail": "2100 samples"
+  },
+  {
+   "name": "[R0] lm-eval per-task exact match equals the recomputed means; n-samples equal the task sizes",
+   "ok": true,
+   "detail": "max diff 0.00e+00"
+  },
+  {
+   "name": "[R0] every logged sample used the V2 generation arguments (greedy, temperature 0, 4096 tokens, stop four newlines)",
+   "ok": true,
+   "detail": "{'{\"do_sample\": false, \"max_gen_toks\": 4096, \"temperature\": 0.0, \"until\": [\"\\\\n\\\\n\\\\n\\\\n\"]}': 2100}"
+  },
+  {
+   "name": "[R0] command: lm_eval hf, benchson_tiers, chat template, batch 8, log samples, cache prefix inside the run's cache directory",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] base model id and revision equal the pinned values",
+   "ok": true,
+   "detail": "{'pretrained': 'ibm-granite/granite-4.1-3b', 'revision': 'c0650403e44e78ec0262dab1c90914c65b196c4e', 'peft': '<run-directory>'}"
+  },
+  {
+   "name": "[R0] adapter identity: adapter_model.safetensors sha256 equals the pinned r0 value; run metadata in every row agrees",
+   "ok": true,
+   "detail": "09c1a1c4df847133178598baddb9436800a45500753be1548be276861ad05c6e"
+  },
+  {
+   "name": "[R0] adapter location equals the pinned training run",
+   "ok": true,
+   "detail": "<run-directory>"
+  },
+  {
+   "name": "[R0] rows carry kind, max_gen_toks 4096 and this run id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0] cache and preemption history: arithmetic, continuity, final state",
+   "ok": true,
+   "detail": "4 attempts"
+  },
+  {
+   "name": "[R0] cache accounting: 2,100 unique example ids validated, cache directory bound to this run's identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] status COMPLETED, every recorded check ok, dataset revision pinned",
+   "ok": true,
+   "detail": "COMPLETED checks=9"
+  },
+  {
+   "name": "[R1] 2,100 prediction rows with 2,100 unique example ids",
+   "ok": true,
+   "detail": "2100 rows 2100 unique"
+  },
+  {
+   "name": "[R1] 700 rows per family",
+   "ok": true,
+   "detail": "{'create': 700, 'fix': 700, 'modify': 700}"
+  },
+  {
+   "name": "[R1] 21 tasks with the frozen task sizes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] example ids equal the frozen group ids",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] dataset revision in every row and in example_map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] group labels in the predictions equal the frozen groups (no recomputation)",
+   "ok": true,
+   "detail": "0 differ"
+  },
+  {
+   "name": "[R1] origin and schema identity equal the frozen features",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] example_map equals the map rebuilt from the frozen dataset (document hashes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] metric values are present, finite, in [0,1] and binary where defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] exact match implies valid JSON and schema compliance",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[R1] change_fidelity is defined for every fix and modify row and for no create row",
+   "ok": true,
+   "detail": "Counter({('create', False): 700, ('fix', True): 700, ('modify', True): 700})"
+  },
+  {
+   "name": "[R1] metrics and prompt hashes in predictions.jsonl equal the raw lm-eval samples (all rows)",
+   "ok": true,
+   "detail": "2100 samples"
+  },
+  {
+   "name": "[R1] lm-eval per-task exact match equals the recomputed means; n-samples equal the task sizes",
+   "ok": true,
+   "detail": "max diff 0.00e+00"
+  },
+  {
+   "name": "[R1] every logged sample used the V2 generation arguments (greedy, temperature 0, 4096 tokens, stop four newlines)",
+   "ok": true,
+   "detail": "{'{\"do_sample\": false, \"max_gen_toks\": 4096, \"temperature\": 0.0, \"until\": [\"\\\\n\\\\n\\\\n\\\\n\"]}': 2100}"
+  },
+  {
+   "name": "[R1] command: lm_eval hf, benchson_tiers, chat template, batch 8, log samples, cache prefix inside the run's cache directory",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] base model id and revision equal the pinned values",
+   "ok": true,
+   "detail": "{'pretrained': 'ibm-granite/granite-4.1-3b', 'revision': 'c0650403e44e78ec0262dab1c90914c65b196c4e', 'peft': '<run-directory>'}"
+  },
+  {
+   "name": "[R1] adapter identity: adapter_model.safetensors sha256 equals the pinned r1 value; run metadata in every row agrees",
+   "ok": true,
+   "detail": "0d7042036d1be9db47a5e8063beb60f64ea0969f927bf1d5f96fb7bac3b1e594"
+  },
+  {
+   "name": "[R1] adapter location equals the pinned training run",
+   "ok": true,
+   "detail": "<run-directory>"
+  },
+  {
+   "name": "[R1] rows carry kind, max_gen_toks 4096 and this run id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1] cache and preemption history: arithmetic, continuity, final state",
+   "ok": true,
+   "detail": "5 attempts"
+  },
+  {
+   "name": "[R1] cache accounting: 2,100 unique example ids validated, cache directory bound to this run's identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] status COMPLETED, every recorded check ok, dataset revision pinned",
+   "ok": true,
+   "detail": "COMPLETED checks=9"
+  },
+  {
+   "name": "[Base] 2,100 prediction rows with 2,100 unique example ids",
+   "ok": true,
+   "detail": "2100 rows 2100 unique"
+  },
+  {
+   "name": "[Base] 700 rows per family",
+   "ok": true,
+   "detail": "{'create': 700, 'fix': 700, 'modify': 700}"
+  },
+  {
+   "name": "[Base] 21 tasks with the frozen task sizes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] example ids equal the frozen group ids",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] dataset revision in every row and in example_map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] group labels in the predictions equal the frozen groups (no recomputation)",
+   "ok": true,
+   "detail": "0 differ"
+  },
+  {
+   "name": "[Base] origin and schema identity equal the frozen features",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] example_map equals the map rebuilt from the frozen dataset (document hashes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] metric values are present, finite, in [0,1] and binary where defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] exact match implies valid JSON and schema compliance",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[Base] change_fidelity is defined for every fix and modify row and for no create row",
+   "ok": true,
+   "detail": "Counter({('create', False): 700, ('fix', True): 700, ('modify', True): 700})"
+  },
+  {
+   "name": "[Base] metrics and prompt hashes in predictions.jsonl equal the raw lm-eval samples (all rows)",
+   "ok": true,
+   "detail": "2100 samples"
+  },
+  {
+   "name": "[Base] lm-eval per-task exact match equals the recomputed means; n-samples equal the task sizes",
+   "ok": true,
+   "detail": "max diff 0.00e+00"
+  },
+  {
+   "name": "[Base] every logged sample used the V2 generation arguments (greedy, temperature 0, 4096 tokens, stop four newlines)",
+   "ok": true,
+   "detail": "{'{\"do_sample\": false, \"max_gen_toks\": 4096, \"temperature\": 0.0, \"until\": [\"\\\\n\\\\n\\\\n\\\\n\"]}': 2100}"
+  },
+  {
+   "name": "[Base] command: lm_eval hf, benchson_tiers, chat template, batch 8, log samples, cache prefix inside the run's cache directory",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] base model id and revision equal the pinned values",
+   "ok": true,
+   "detail": "{'pretrained': 'ibm-granite/granite-4.1-3b', 'revision': 'c0650403e44e78ec0262dab1c90914c65b196c4e'}"
+  },
+  {
+   "name": "[Base] base run: no adapter anywhere (no peft model argument, no adapter directory or hash in the command, status or rows)",
+   "ok": true,
+   "detail": "{'pretrained': 'ibm-granite/granite-4.1-3b', 'revision': 'c0650403e44e78ec0262dab1c90914c65b196c4e'}"
+  },
+  {
+   "name": "[Base] rows carry kind, max_gen_toks 4096 and this run id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[Base] cache and preemption history: arithmetic, continuity, final state",
+   "ok": true,
+   "detail": "3 attempts"
+  },
+  {
+   "name": "[Base] cache accounting: 2,100 unique example ids validated, cache directory bound to this run's identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs R1] identical example ids, prompt, reference and document hashes and dataset revision",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[R0 vs R1] identical example_map (doc ids, document hashes, schema hashes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs R1] identical frozen group labels per example",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs R1] derived lm-eval task directories (yaml and utils.py) are byte-identical",
+   "ok": true,
+   "detail": "29 files"
+  },
+  {
+   "name": "[R0 vs R1] identical decoding and runtime command (apart from run-specific paths and the adapter path)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs R1] identical base-model provenance, tokenizer and chat template",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs R1] different adapters (a run without adapter differs from every adapter run) and separate response caches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs Base] identical example ids, prompt, reference and document hashes and dataset revision",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[R0 vs Base] identical example_map (doc ids, document hashes, schema hashes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs Base] identical frozen group labels per example",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs Base] derived lm-eval task directories (yaml and utils.py) are byte-identical",
+   "ok": true,
+   "detail": "29 files"
+  },
+  {
+   "name": "[R0 vs Base] identical decoding and runtime command (apart from run-specific paths and the adapter path)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs Base] identical base-model provenance, tokenizer and chat template",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R0 vs Base] different adapters (a run without adapter differs from every adapter run) and separate response caches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1 vs Base] identical example ids, prompt, reference and document hashes and dataset revision",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[R1 vs Base] identical example_map (doc ids, document hashes, schema hashes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1 vs Base] identical frozen group labels per example",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1 vs Base] derived lm-eval task directories (yaml and utils.py) are byte-identical",
+   "ok": true,
+   "detail": "29 files"
+  },
+  {
+   "name": "[R1 vs Base] identical decoding and runtime command (apart from run-specific paths and the adapter path)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1 vs Base] identical base-model provenance, tokenizer and chat template",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[R1 vs Base] different adapters (a run without adapter differs from every adapter run) and separate response caches",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "failed": []
+}

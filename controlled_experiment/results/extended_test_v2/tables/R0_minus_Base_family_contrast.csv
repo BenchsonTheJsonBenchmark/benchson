@@ -1,0 +1,4 @@
+contrast,diff_in_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_p,holm_p
+modify_minus_create_rowweighted_em,1.86,-3.11,6.80,0.4576,0.4576
+fix_minus_create_rowweighted_em,-7.43,-11.91,-2.95,0.0014,0.0028
+modify_minus_fix_rowweighted_em,9.29,4.62,13.95,0.0002,0.0005999

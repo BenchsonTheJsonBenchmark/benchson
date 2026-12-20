@@ -1,0 +1,4 @@
+group,n,n_schemas,small_cell,both_correct,both_incorrect,R1_only,Base_only,A_pct,B_pct,diff_pp,ci_lo_pp,ci_hi_pp,relative_pct,rel_ci_lo_pct,rel_ci_hi_pct,bootstrap_p,holm_p_within_dimension,mcnemar_p_supplementary,json_validity_diff_pp,schema_compliance_diff_pp,semantic_fidelity_diff_pp
+create,700,700,0,268,287,113,32,54.43,42.86,11.57,8.29,14.86,27.00,18.52,36.23,0.0002,0.0005999,8.497e-12,-8.43,-5.57,-2.24
+fix,700,700,0,456,111,86,47,77.43,71.86,5.57,2.29,8.72,7.75,3.12,12.60,0.0016,0.0016,0.0009132,-8.14,-3.43,-5.61
+modify,700,700,0,465,35,162,38,89.57,71.86,17.71,14.00,21.57,24.65,18.77,31.19,0.0002,0.0005999,1.984e-19,-3.86,0.43,2.47

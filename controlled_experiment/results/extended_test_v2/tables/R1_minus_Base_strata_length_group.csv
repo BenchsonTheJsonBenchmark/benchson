@@ -1,0 +1,4 @@
+group,n,n_schemas,small_cell,both_correct,both_incorrect,R1_only,Base_only,A_pct,B_pct,diff_pp,ci_lo_pp,ci_hi_pp,relative_pct,rel_ci_lo_pct,rel_ci_hi_pct,bootstrap_p,holm_p_within_dimension,mcnemar_p_supplementary,json_validity_diff_pp,schema_compliance_diff_pp,semantic_fidelity_diff_pp
+long,585,345,0,197,219,110,59,52.48,43.76,8.72,4.48,12.98,19.92,9.88,31.20,0.0002,0.0005999,0.0001074,-16.07,-9.74,-10.44
+medium,558,329,0,271,134,115,38,69.18,55.38,13.80,9.47,17.91,24.92,16.36,33.96,0.0002,0.0005999,3.39e-10,-7.89,-1.79,-2.50
+short,957,471,0,721,80,136,20,89.55,77.43,12.12,9.66,14.62,15.65,12.19,19.41,0.0002,0.0005999,2.148e-22,-0.52,0.73,3.92
