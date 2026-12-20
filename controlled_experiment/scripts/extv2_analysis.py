@@ -206,8 +206,9 @@ def cache_history_problems(cache, total=2100):
 def integrity_checks(runs, frozen, dataset_dir=None, archive=None):
     """Returns a list of {name, ok, detail}. Nothing is repaired or excluded; the caller must stop when any check fails."""
     checks = []
-    if archive:
-        _chk(checks, "results archive sha256 equals the recorded checksum", archive["actual"] == archive["expected"], archive["actual"])
+    for k, arch in enumerate(archive if isinstance(archive, list) else [archive] if archive else []):
+        _chk(checks, "results archive sha256 equals the recorded checksum" + (f" ({os.path.basename(arch['path'])})" if arch.get("path") else ""),
+             arch["actual"] == arch["expected"], arch["actual"])
     _chk(checks, "frozen groups directory files match its SHA256SUMS.txt", not frozen["sha_problems"] and len(frozen["sha_files"]) == 4, frozen["sha_problems"] or frozen["sha_files"])
     feats, grp = frozen["features"], frozen["groups"]
     _chk(checks, "frozen groups and features cover the same 2,100 example ids", set(feats) == set(grp) and len(grp) == X.TOTAL_ROWS, f"{len(grp)} groups, {len(feats)} features")
@@ -274,6 +275,9 @@ def integrity_checks(runs, frozen, dataset_dir=None, archive=None):
         ma = _model_args(c)
         kind = st.get("kind")
         _chk(checks, p + "base model id and revision equal the pinned values", ma.get("pretrained") == EXPECTED_BASE["pretrained"] and ma.get("revision") == EXPECTED_BASE["revision"], ma)
+        if kind == "base":
+            _chk(checks, p + "base run: no adapter anywhere (no peft model argument, no adapter directory or hash in the command, status or rows)",
+                 "peft" not in ma and st.get("adapter_dir") is None and not cmd.get("adapter_sha256_before") and {r["run"].get("adapter_sha256") for r in rows} == {None}, ma)
         if kind in EXPECTED_ADAPTER_SHA256:
             sha = cmd["adapter_sha256_before"].get("adapter_model.safetensors")
             row_sha = {r["run"]["adapter_sha256"] for r in rows}
@@ -301,8 +305,8 @@ def integrity_checks(runs, frozen, dataset_dir=None, archive=None):
                  and {k: v for k, v in _model_args(A["command"]["cmd"]).items() if k != "peft"} == {k: v for k, v in _model_args(B["command"]["cmd"]).items() if k != "peft"}, "")
             _chk(checks, tag + "identical base-model provenance, tokenizer and chat template",
                  A["command"]["model_provenance"] == B["command"]["model_provenance"] and (A["lm_eval_results"] or {}).get("chat_template_sha") == (B["lm_eval_results"] or {}).get("chat_template_sha"), "")
-            _chk(checks, tag + "different adapters and separate response caches",
-                 A["command"]["adapter_sha256_before"].get("adapter_model.safetensors") != B["command"]["adapter_sha256_before"].get("adapter_model.safetensors")
+            _chk(checks, tag + "different adapters (a run without adapter differs from every adapter run) and separate response caches",
+                 (A["command"].get("adapter_sha256_before") or {}).get("adapter_model.safetensors") != (B["command"].get("adapter_sha256_before") or {}).get("adapter_model.safetensors")
                  and A["status"]["cache"]["identity_sha256"] != B["status"]["cache"]["identity_sha256"] and A["status"]["cache"]["dir"] != B["status"]["cache"]["dir"], "")
     return checks
 

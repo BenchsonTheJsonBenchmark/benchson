@@ -8,6 +8,8 @@ Public output (aggregates only, safe to track after review): results.json, table
 Private output (per-example, contains predictions; keep OUTSIDE Git): per_example_paired.jsonl, discordant_examples.jsonl, representative_examples.md.
 """
 import argparse
+import concurrent.futures
+import multiprocessing
 import csv
 import hashlib
 import json
@@ -233,10 +235,26 @@ def write_private(priv, rows_a, rows_b, cats, res, runs, frozen, out):
     open(os.path.join(out, f"{res['pair']}_representative_examples.md"), "w", encoding="utf-8").write("\n".join(lines))
 
 
+def cross_pair_multiplicity(pairs):
+    """Hard-9 unweighted EM across the compared pairs. R1 vs R0 is the original pre-specified primary test (single test, unadjusted).
+    Every other pair is an additional comparison: Holm-adjusted over the additional pairs (m = their number), and, as a more conservative view, over all pairs.
+    Secondary endpoints, strata and sensitivity analyses are adjusted only within their own pair and dimension (see analyse_pair); they are not adjusted across pairs."""
+    ps = {n: v["sensitivity"]["all"]["endpoints"]["hard9_unweighted_em"] for n, v in pairs.items()}
+    primary = "R1_minus_R0"
+    extra = {n: e["p"] for n, e in ps.items() if n != primary}
+    adj_extra = A.holm(extra) if extra else {}
+    adj_all = A.holm({n: e["p"] for n, e in ps.items()})
+    return {"definition": "primary = R1_minus_R0 Hard-9 unweighted EM (original pre-specified test, unadjusted); additional = every other pair, Holm over the additional pairs; "
+                          "conservative view = Holm over all pairs; other endpoints are adjusted only inside their own pair and dimension",
+            "primary_pair": primary if primary in ps else None,
+            "hard9_unweighted_em": {n: {"diff": e["diff"], "ci95": e["ci95"], "p": e["p"], "class": "primary (pre-specified)" if n == primary else "additional comparison",
+                                        "holm_p_additional_pairs": adj_extra.get(n), "holm_p_all_pairs": adj_all[n]} for n, e in ps.items()}}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--archive")
-    ap.add_argument("--archive-sha256-file")
+    ap.add_argument("--archive", nargs="+", help="one or more results archives (verified before anything is analysed)")
+    ap.add_argument("--archive-sha256-file", nargs="+", help="checksum files, same order as --archive")
     ap.add_argument("--runs", nargs="+", required=True, help="NAME=run_dir")
     ap.add_argument("--pair", nargs="+", required=True, help="A:B means A minus B")
     ap.add_argument("--frozen-groups", required=True)
@@ -244,6 +262,7 @@ def main(argv=None):
     ap.add_argument("--public-out", required=True)
     ap.add_argument("--private-out", required=True)
     ap.add_argument("--bootstrap", type=int, default=BOOT)
+    ap.add_argument("--workers", type=int, default=0, help="processes for independent pairs (0 = one per pair, 1 = sequential); results do not depend on it")
     a = ap.parse_args(argv)
     runs = {}
     for spec in a.runs:
@@ -252,8 +271,10 @@ def main(argv=None):
     frozen = A.load_frozen(a.frozen_groups)
     archive = None
     if a.archive:
-        exp = open(a.archive_sha256_file).read().split()[0] if a.archive_sha256_file else None
-        archive = {"actual": A.sha256_file(a.archive), "expected": exp}
+        sums = a.archive_sha256_file or [None] * len(a.archive)
+        if len(sums) != len(a.archive):
+            ap.error("--archive-sha256-file must be given once per --archive")
+        archive = [{"path": f, "actual": A.sha256_file(f), "expected": open(c).read().split()[0] if c else None} for f, c in zip(a.archive, sums)]
     checks = A.integrity_checks(runs, frozen, a.dataset_dir, archive)
     os.makedirs(a.public_out, exist_ok=True)
     json.dump({"checks": checks, "failed": [c for c in checks if not c["ok"]]}, open(os.path.join(a.public_out, "integrity_report.json"), "w"), indent=1)
@@ -266,15 +287,22 @@ def main(argv=None):
         return 2
     results = {"meta": {"seed": SEED, "bootstrap_replicates": a.bootstrap, "cluster": "schema_hash (canonical schema identity, frozen features)", "dataset_revision": X.DATASET_REVISION,
                         "numpy": np.__version__, "python": platform.python_version(), "time_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                        "runs": {n: r["name"] for n, r in runs.items()}, "archive_sha256": archive and archive["actual"],
+                        "runs": {n: r["name"] for n, r in runs.items()}, "archive_sha256": {os.path.basename(x["path"]): x["actual"] for x in archive} if archive else None,
                         "code_sha256": {f: A.sha256_file(os.path.join(HERE, f)) for f in ("extv2_analysis.py", "analyze_extv2.py", "extv2_eval.py")},
                         "frozen_groups_files": {f: A.sha256_file(os.path.join(frozen["dir"], f)) for f in frozen["sha_files"]}}, "pairs": {}}
-    for spec in a.pair:
-        na, _, nb = spec.partition(":")
-        res, priv, cats = analyse_pair(na, nb, runs, frozen, a.bootstrap)
+    specs = [tuple(spec.partition(":")[::2]) for spec in a.pair]
+    # pairs are independent and every bootstrap call derives its own seed from (seed, label), so running them in parallel processes gives the same numbers as running them one after another
+    if len(specs) > 1 and a.workers != 1 and "fork" in multiprocessing.get_all_start_methods():
+        with concurrent.futures.ProcessPoolExecutor(max_workers=min(len(specs), a.workers or len(specs)), mp_context=multiprocessing.get_context("fork")) as ex:
+            futures = [ex.submit(analyse_pair, na, nb, runs, frozen, a.bootstrap) for na, nb in specs]
+            outcomes = [f.result() for f in futures]
+    else:
+        outcomes = [analyse_pair(na, nb, runs, frozen, a.bootstrap) for na, nb in specs]
+    for (na, nb), (res, priv, cats) in zip(specs, outcomes):
         results["pairs"][res["pair"]] = res
         write_tables(res, a.public_out)
         write_private(priv, runs[na]["rows"], runs[nb]["rows"], cats, res, runs, frozen, a.private_out)
+    results["multiplicity_across_pairs"] = cross_pair_multiplicity(results["pairs"])
     results["cache_history"] = {n: {"attempts": len(r["status"]["cache"]["attempt_history"]) // 2, "requests_from_cache_final_attempt": r["status"]["cache"]["requests_from_cache"],
                                     "requests_generated_final_attempt": r["status"]["cache"]["requests_generated_now"], "job_id": r["status"]["cache"]["attempt_history"][0]["job_id"],
                                     "attempts_detail": [{"run_id": h["run_id"], "outcome": h["outcome"], "db_entries_before": h["db_entries_before"], "db_entries_after": h["db_entries_after"],
