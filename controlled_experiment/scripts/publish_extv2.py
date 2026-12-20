@@ -67,6 +67,22 @@ def _heads(api, repo):
     return {b.name: b.target_commit for b in refs.branches}
 
 
+def _main_problems(api, repo, heads):
+    """main must be the baseline commit or a later commit whose history contains it (the evaluation/ upload); the baseline tree must be the six original data files plus cards."""
+    ps = []
+    head = heads.get("main")
+    if head not in (B.BASE_COMMIT, B.MAIN_AFTER_EVALUATION):
+        ps.append(f"main is at {head}, expected {B.BASE_COMMIT} or {B.MAIN_AFTER_EVALUATION}")
+    hist = [c.commit_id for c in api.list_repo_commits(repo, repo_type="dataset", revision="main")]
+    if B.BASE_COMMIT not in hist:
+        ps.append(f"the baseline commit {B.BASE_COMMIT} is not in the history of main")
+    base = {t.path for t in api.list_repo_tree(repo, repo_type="dataset", revision=B.BASE_COMMIT, recursive=True) if getattr(t, "size", None) is not None}
+    missing = [f for f in B.INHERITED_DELETE if f not in base]
+    if missing:
+        ps.append(f"inherited data files not found in the baseline commit: {missing}")
+    return ps
+
+
 def cmd_upload(a):
     problems = local_problems(a.release_dir)
     if problems:
@@ -77,14 +93,14 @@ def cmd_upload(a):
     if not info.private:
         ps.append("the repository is PUBLIC; this tool never changes visibility")
     before = _heads(api, a.repo_id)
-    if before.get("main") != B.BASE_COMMIT:
-        ps.append(f"main is at {before.get('main')}, expected {B.BASE_COMMIT}")
+    ps += _main_problems(api, a.repo_id, before)
     if B.BRANCH in before:
         ps.append(f"branch {B.BRANCH} already exists; nothing is overwritten")
     hfb._report(ps, "pre-upload checks")
     prov = json.load(open(os.path.join(a.release_dir, B.ROOT, "PROVENANCE.json")))
     plan = sorted(set(prov["files"]) | {f"{B.ROOT}/PROVENANCE.json"})
-    print(f"\nAbout to create branch {B.BRANCH} from main ({B.BASE_COMMIT}) in {a.repo_id} (private) with ONE commit of {len(plan)} files:")
+    print(f"\nInherited files that this commit DELETES on the new branch only: {list(B.INHERITED_DELETE)}")
+    print(f"About to create branch {B.BRANCH} from main ({B.BASE_COMMIT}) in {a.repo_id} (private) with ONE commit of {len(plan)} files:")
     for f in plan:
         print(f"   {f}  ({os.path.getsize(os.path.join(a.release_dir, f))} bytes)")
     print("Existing branches (read only):", {k: v[:12] for k, v in before.items()})
@@ -96,7 +112,7 @@ def cmd_upload(a):
     api.create_branch(a.repo_id, branch=B.BRANCH, repo_type="dataset", revision=B.BASE_COMMIT, exist_ok=False)
     try:
         commit = api.upload_folder(repo_id=a.repo_id, repo_type="dataset", folder_path=a.release_dir, revision=B.BRANCH,
-                                   ignore_patterns=[".DS_Store", "**/.DS_Store"], commit_message=COMMIT_MESSAGE, commit_description=COMMIT_DESCRIPTION)
+                                   ignore_patterns=[".DS_Store", "**/.DS_Store"], delete_patterns=list(B.INHERITED_DELETE), commit_message=COMMIT_MESSAGE, commit_description=COMMIT_DESCRIPTION)
     except BaseException as e:
         print(f"\nUPLOAD FAILED after the branch was created ({hfb._err(e)}). Branch {B.BRANCH} exists as a copy of main and was NOT deleted.", file=sys.stderr)
         raise
@@ -104,7 +120,7 @@ def cmd_upload(a):
     sha = getattr(commit, "oid", None) or after[B.BRANCH]
     changed = {k for k in before if after.get(k) != before[k]}
     receipt = {"repo": a.repo_id, "branch": B.BRANCH, "commit": sha, "main_before": before["main"], "main_after": after["main"], "other_branches_changed": sorted(changed),
-               "uploaded": _now(), "files": plan}
+               "uploaded": _now(), "files": plan, "deleted_on_branch": list(B.INHERITED_DELETE)}
     with open(os.path.abspath(a.release_dir).rstrip("/") + ".upload_receipt.json", "x", encoding="utf-8") as f:
         json.dump(receipt, f, indent=1)
     print(f"\nUploaded. Branch commit: {sha}\nbranches changed besides the new one: {sorted(changed) or 'none'}")
@@ -122,18 +138,20 @@ def cmd_verify_remote(a):
     heads = _heads(api, a.repo_id)
     if heads.get(B.BRANCH) != sha:
         problems.append(f"branch {B.BRANCH} is not at {sha}")
-    if heads.get("main") != B.BASE_COMMIT:
-        problems.append(f"main is at {heads.get('main')}, expected {B.BASE_COMMIT}")
+    problems += _main_problems(api, a.repo_id, heads)
     prov = json.load(open(os.path.join(a.release_dir, B.ROOT, "PROVENANCE.json")))
-    want = sorted(set(prov["files"]) | {f"{B.ROOT}/PROVENANCE.json"})
+    want = set(prov["files"]) | {f"{B.ROOT}/PROVENANCE.json", "README.md"}
     tree = {t.path: t for t in api.list_repo_tree(a.repo_id, repo_type="dataset", revision=sha, recursive=True) if getattr(t, "size", None) is not None}
     base_tree = {t.path for t in api.list_repo_tree(a.repo_id, repo_type="dataset", revision=B.BASE_COMMIT, recursive=True) if getattr(t, "size", None) is not None}
-    added = sorted(p for p in tree if p not in base_tree)
-    if added != want:
-        problems.append(f"files added on the branch differ from the plan: {sorted(set(added) ^ set(want))}")
-    missing_base = sorted(base_tree - set(tree))
-    if missing_base:
-        problems.append(f"files of main missing on the branch: {missing_base}")
+    expected = (base_tree - set(B.INHERITED_DELETE)) | want
+    expected_cmp = {p for p in expected if p != ".gitattributes"}
+    got = {p for p in tree if p != ".gitattributes"}
+    if got != expected_cmp:
+        problems.append(f"file set of the branch differs from the plan: unexpected {sorted(got - expected_cmp)}, missing {sorted(expected_cmp - got)}")
+    for f in B.INHERITED_DELETE:
+        if f in tree:
+            problems.append(f"inherited data file still on the branch: {f}")
+    want = sorted(want)
     cache = tempfile.mkdtemp(prefix="extv2_verify_")
     try:
         for name in want:

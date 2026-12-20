@@ -21,6 +21,11 @@ ARCHIVE_SHA256 = "c865bcf97c4af0b9d8355b80778bc04c60ece149ed0788356767f4ac7395db
 REPO_ID = "benchson-research/benchson-data-experiments"
 BRANCH = "extended-test-v2"
 BASE_COMMIT = "1e8aad270c7f0e1f82d139bbe1e32a345188b697"          # verified baseline `main` commit (same parent as the scale-only-7k branch)
+MAIN_AFTER_EVALUATION = "113fcf79d5e00f3129b63bd245dc040b26611e86"   # [R] later head of main (adds evaluation/); the new branch is created from BASE_COMMIT, not from it
+# Files of the baseline commit that the branch inherits and must NOT keep: the original 3,000-example training files and the 450-row historical test files.
+INHERITED_DELETE = tuple(f"{t}/{s}.jsonl" for t in ("create", "fix", "modify") for s in ("train", "test"))
+# Files of the baseline commit that the branch keeps: README.md is replaced by this release; the rest is attribution/provenance of the original copy.
+INHERITED_KEEP = ("ORIGINAL_DATASET_CARD.md", "NOTICE.md", "PROVENANCE.json")
 FAMILIES = ("create", "fix", "modify")
 DATASET_FILES = ("SHA256SUMS.txt", "create/test.jsonl", "example_index.jsonl", "excluded_original_examples.json", "features_raw.jsonl", "fix/test.jsonl",
                  "manifest.json", "modify/test.jsonl", "provenance.jsonl", "rejection_stats.json")
@@ -221,6 +226,11 @@ Configs `create`, `fix` and `modify` have different columns, so each is its own 
 - Structure-only overlap (same structure after ignoring annotation keywords) with R0/R1 train/validation: {st['structure_only_flagged']} retained original rows (Glaiveai2K 9, Kubernetes 5) remain and are flagged `structure_only_match_with_train_val` in `example_index.jsonl`; they are short, structurally simple and none is in a Hard-9 task. Structure-only overlap is **not zero**.
 - New examples: 0 of the 1,664 are flagged for structure-only overlap in `example_index.jsonl`. No overlap with the reserved external evaluation pool was reported by the final validation (22 checks passed; reported by the generation job, not re-run for this release).
 
+## Inherited files (branch created from the baseline commit)
+
+The branch is created from the verified baseline copy of the original Benchson dataset (commit `{BASE_COMMIT}` of this repository). The upload commit **deletes on this branch only** the six inherited data files `create|fix|modify/train.jsonl` and `create|fix|modify/test.jsonl` (the original 3,000-example training data and the 450-row historical test split), so that the branch holds no training data and no second test set; they remain unchanged on `main`.
+The branch keeps `ORIGINAL_DATASET_CARD.md`, `NOTICE.md` and `PROVENANCE.json` at its root (attribution and the record of the baseline copy; they describe the original dataset, not this one) and replaces the root `README.md` by this card. The folder `evaluation/` of later `main` commits is not inherited. The data of this release is only under `{ROOT}/`.
+
 ## Limitations and licensing
 
 - License: MIT, as declared by the card of the original dataset (card of `aviv1ron1/Benchson`); JSONSchemaBench and JSONSchemaStore are MIT per that card. The licenses of the underlying schema sources (GitHub, Kubernetes, SchemaStore, Snowplow, Glaive) are not audited separately; the same unresolved caveat as the original Benchson applies.
@@ -293,6 +303,7 @@ def main(argv=None):
             "archive_sha256": ARCHIVE_SHA256, "n_examples": 2100, "counts": {"create": 700, "fix": 700, "modify": 700, "original": 436, "new": 1664},
             "frozen_group_sums_sha256": sha256_file(os.path.join(out, ROOT, "groups", "SHA256SUMS.txt")), "evaluation_only": True, "visibility_required": "private",
             "created": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "inherited_files_deleted_on_branch": list(INHERITED_DELETE), "inherited_files_kept_on_branch": list(INHERITED_KEEP), "main_head_after_evaluation_upload_reported": MAIN_AFTER_EVALUATION,
             "publication_commit": None, "note": "publication_commit is recorded in the upload receipt after upload and remote verification; it cannot be known before the commit exists",
             "files": {}}
     for k, v in sorted(prov_files.items()):
