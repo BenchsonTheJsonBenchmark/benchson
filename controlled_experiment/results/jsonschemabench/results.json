@@ -1,0 +1,365 @@
+{
+ "bootstrap": {
+  "B": 10000,
+  "cluster": "canonical schema content hash",
+  "interval": "95% percentile",
+  "seed": 20261220
+ },
+ "families": {
+  "S1": [
+   {
+    "both": 706,
+    "budget": 4096,
+    "ci95": [
+     -0.029768467475192944,
+     0.007717750826901874
+    ],
+    "contrast": "R0-Base",
+    "difference": -0.011025358324145534,
+    "first_only": 31,
+    "mean_first": 0.8125689084895259,
+    "mean_second": 0.8235942668136714,
+    "metric": "schema_compliance",
+    "n_clusters": 907,
+    "n_examples": 907,
+    "neither": 129,
+    "p_bootstrap": 0.25577442255774424,
+    "p_holm": 0.5115488451154885,
+    "population": "strict_unseen",
+    "second_only": 41,
+    "subset": "all"
+   },
+   {
+    "both": 708,
+    "budget": 4096,
+    "ci95": [
+     -0.020948180815876516,
+     0.017640573318632856
+    ],
+    "contrast": "R1-Base",
+    "difference": -0.0011025358324145535,
+    "first_only": 38,
+    "mean_first": 0.8224917309812569,
+    "mean_second": 0.8235942668136714,
+    "metric": "schema_compliance",
+    "n_clusters": 907,
+    "n_examples": 907,
+    "neither": 122,
+    "p_bootstrap": 0.9515048495150485,
+    "p_holm": 0.9515048495150485,
+    "population": "strict_unseen",
+    "second_only": 39,
+    "subset": "all"
+   }
+  ],
+  "S2": [
+   {
+    "both": 755,
+    "budget": 4096,
+    "ci95": [
+     -0.005,
+     0.032
+    ],
+    "contrast": "R1-R0",
+    "difference": 0.013,
+    "first_only": 52,
+    "mean_first": 0.807,
+    "mean_second": 0.794,
+    "metric": "schema_compliance",
+    "n_clusters": 1000,
+    "n_examples": 1000,
+    "neither": 154,
+    "p_bootstrap": 0.1797820217978202,
+    "p_holm": 0.1797820217978202,
+    "population": "training_clean",
+    "second_only": 39,
+    "subset": "all"
+   },
+   {
+    "both": 1067,
+    "budget": 4096,
+    "ci95": [
+     0.030739045127534337,
+     0.06592689295039164
+    ],
+    "contrast": "R1-R0",
+    "difference": 0.048334421946440234,
+    "first_only": 129,
+    "mean_first": 0.7811887655127367,
+    "mean_second": 0.7328543435662965,
+    "metric": "schema_compliance",
+    "n_clusters": 1528,
+    "n_examples": 1531,
+    "neither": 280,
+    "p_bootstrap": 0.00019998000199980003,
+    "p_holm": 0.00039996000399960006,
+    "population": "official",
+    "second_only": 55,
+    "subset": "all"
+   }
+  ],
+  "S3": [
+   {
+    "both": 684,
+    "budget": 256,
+    "ci95": [
+     -0.007717750826901874,
+     0.029768467475192944
+    ],
+    "contrast": "R1-R0",
+    "difference": 0.011025358324145534,
+    "first_only": 43,
+    "mean_first": 0.8015435501653804,
+    "mean_second": 0.7905181918412348,
+    "metric": "schema_compliance",
+    "n_clusters": 907,
+    "n_examples": 907,
+    "neither": 147,
+    "p_bootstrap": 0.28577142285771423,
+    "p_holm": 0.8573142685731427,
+    "population": "strict_unseen",
+    "second_only": 33,
+    "subset": "all"
+   },
+   {
+    "both": 685,
+    "budget": 256,
+    "ci95": [
+     -0.022050716648291068,
+     0.013230429988974642
+    ],
+    "contrast": "R0-Base",
+    "difference": -0.004410143329658214,
+    "first_only": 32,
+    "mean_first": 0.7905181918412348,
+    "mean_second": 0.794928335170893,
+    "metric": "schema_compliance",
+    "n_clusters": 907,
+    "n_examples": 907,
+    "neither": 154,
+    "p_bootstrap": 0.6587341265873413,
+    "p_holm": 1.0,
+    "population": "strict_unseen",
+    "second_only": 36,
+    "subset": "all"
+   },
+   {
+    "both": 686,
+    "budget": 256,
+    "ci95": [
+     -0.012127894156560088,
+     0.025358324145534728
+    ],
+    "contrast": "R1-Base",
+    "difference": 0.006615214994487321,
+    "first_only": 41,
+    "mean_first": 0.8015435501653804,
+    "mean_second": 0.794928335170893,
+    "metric": "schema_compliance",
+    "n_clusters": 907,
+    "n_examples": 907,
+    "neither": 145,
+    "p_bootstrap": 0.531946805319468,
+    "p_holm": 1.0,
+    "population": "strict_unseen",
+    "second_only": 35,
+    "subset": "all"
+   }
+  ],
+  "S4": [
+   {
+    "both": 866,
+    "budget": 4096,
+    "ci95": [
+     -0.029768467475192944,
+     -0.0033076074972436605
+    ],
+    "contrast": "R1-R0",
+    "difference": -0.016538037486218304,
+    "first_only": 11,
+    "mean_first": 0.9669239250275634,
+    "mean_second": 0.9834619625137817,
+    "metric": "json_validity",
+    "n_clusters": 907,
+    "n_examples": 907,
+    "neither": 4,
+    "p_bootstrap": 0.016998300169983,
+    "p_holm": 0.033996600339966,
+    "population": "strict_unseen",
+    "second_only": 26,
+    "subset": "all"
+   },
+   {
+    "both": 888,
+    "budget": 4096,
+    "ci95": [
+     -0.018743109151047408,
+     -0.0011025358324145535
+    ],
+    "contrast": "R0-Base",
+    "difference": -0.009922822491730982,
+    "first_only": 4,
+    "mean_first": 0.9834619625137817,
+    "mean_second": 0.9933847850055126,
+    "metric": "json_validity",
+    "n_clusters": 907,
+    "n_examples": 907,
+    "neither": 2,
+    "p_bootstrap": 0.031996800319968,
+    "p_holm": 0.033996600339966,
+    "population": "strict_unseen",
+    "second_only": 13,
+    "subset": "all"
+   },
+   {
+    "both": 873,
+    "budget": 4096,
+    "ci95": [
+     -0.03858875413450937,
+     -0.014332965821389196
+    ],
+    "contrast": "R1-Base",
+    "difference": -0.026460859977949284,
+    "first_only": 4,
+    "mean_first": 0.9669239250275634,
+    "mean_second": 0.9933847850055126,
+    "metric": "json_validity",
+    "n_clusters": 907,
+    "n_examples": 907,
+    "neither": 2,
+    "p_bootstrap": 0.00019998000199980003,
+    "p_holm": 0.0005999400059994001,
+    "population": "strict_unseen",
+    "second_only": 28,
+    "subset": "all"
+   }
+  ],
+  "S5": [
+   {
+    "both": 427,
+    "budget": 4096,
+    "ci95": [
+     -0.025,
+     0.020833333333333332
+    ],
+    "contrast": "R1-R0",
+    "difference": -0.0020833333333333333,
+    "first_only": 16,
+    "mean_first": 0.9229166666666667,
+    "mean_second": 0.925,
+    "metric": "schema_compliance",
+    "n_clusters": 480,
+    "n_examples": 480,
+    "neither": 20,
+    "p_bootstrap": 0.9287071292870713,
+    "p_holm": 0.9287071292870713,
+    "population": "strict_unseen",
+    "second_only": 17,
+    "subset": "Github_easy"
+   },
+   {
+    "both": 271,
+    "budget": 4096,
+    "ci95": [
+     -0.012853470437017995,
+     0.05141388174807198
+    ],
+    "contrast": "R1-R0",
+    "difference": 0.02056555269922879,
+    "first_only": 25,
+    "mean_first": 0.7609254498714653,
+    "mean_second": 0.7403598971722365,
+    "metric": "schema_compliance",
+    "n_clusters": 389,
+    "n_examples": 389,
+    "neither": 76,
+    "p_bootstrap": 0.2505749425057494,
+    "p_holm": 0.7517248275172482,
+    "population": "strict_unseen",
+    "second_only": 17,
+    "subset": "Github_medium"
+   },
+   {
+    "both": 4,
+    "budget": 4096,
+    "ci95": [
+     -0.05263157894736842,
+     0.15789473684210525
+    ],
+    "contrast": "R1-R0",
+    "difference": 0.05263157894736842,
+    "first_only": 3,
+    "mean_first": 0.18421052631578946,
+    "mean_second": 0.13157894736842105,
+    "metric": "schema_compliance",
+    "n_clusters": 38,
+    "n_examples": 38,
+    "neither": 30,
+    "p_bootstrap": 0.4403559644035596,
+    "p_holm": 0.8807119288071192,
+    "population": "strict_unseen",
+    "second_only": 1,
+    "subset": "Github_hard"
+   }
+  ]
+ },
+ "ibm_comparison_note": "descriptive only; protocol of the IBM numbers incompletely documented (256 is the lm-eval default, not a confirmed IBM setting); V1/V2 are not R0/R1; no statistical control",
+ "overlap_groups": {
+  "by_subset": {
+   "demonstration": {
+    "Github_easy": 1
+   },
+   "duplicate_of_clean": {
+    "Github_easy": 1,
+    "Github_medium": 1
+   },
+   "prior_evaluation_only": {
+    "Github_easy": 15,
+    "Github_hard": 49,
+    "Github_medium": 29
+   },
+   "strict_unseen": {
+    "Github_easy": 480,
+    "Github_hard": 38,
+    "Github_medium": 389
+   },
+   "train_overlap": {
+    "Github_easy": 80,
+    "Github_hard": 281,
+    "Github_medium": 167
+   }
+  },
+  "counts": {
+   "demonstration": 1,
+   "duplicate_of_clean": 2,
+   "prior_evaluation_only": 93,
+   "strict_unseen": 907,
+   "train_overlap": 528
+  },
+  "definition": "hierarchical first match: train_overlap (any train id/content/structure flag) > prior_evaluation_only > demonstration > duplicate_of_clean > strict_unseen; mutually exclusive, verified in integrity_checks.json"
+ },
+ "prespecified_source": "analysis/analysis.json of the downloaded results (analyze_jsb.py), re-run as a cross-check in integrity_checks.json",
+ "primary": {
+  "both": 702,
+  "budget": 4096,
+  "ci95": [
+   -0.009922822491730982,
+   0.02866593164277839
+  ],
+  "contrast": "R1-R0",
+  "difference": 0.009922822491730982,
+  "first_only": 44,
+  "id": "P",
+  "mean_first": 0.8224917309812569,
+  "mean_second": 0.8125689084895259,
+  "metric": "schema_compliance",
+  "n_clusters": 907,
+  "n_examples": 907,
+  "neither": 126,
+  "p_bootstrap": 0.34536546345365465,
+  "population": "strict_unseen",
+  "second_only": 35,
+  "subset": "all"
+ },
+ "status": "descriptive/exploratory unless marked pre-specified"
+}

@@ -1,0 +1,7 @@
+source,easy,medium,hard,n
+"this work: Base (Official, 256)",93.8,69.8,19.0,577/586/368
+"this work: R0 (Official, 256)",92.4,70.0,17.7,577/586/368
+"this work: R1 (Official, 256)",91.7,73.2,27.7,577/586/368
+IBM A2 historical: Base (values from the project brief),93.6,70.7,19.6,not available
+IBM A2 historical: V1 (values from the project brief),93.1,68.1,23.6,not available
+IBM A2 historical: V2 (values from the project brief),92.4,71.0,16.9,not available

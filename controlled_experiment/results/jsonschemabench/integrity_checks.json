@@ -1,0 +1,354 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "detail": "[('base', 256), ('base', 4096), ('r0', 256), ('r0', 4096), ('r1', 256), ('r1', 4096)]",
+   "name": "six runs present (3 models x 2 budgets)",
+   "ok": true
+  },
+  {
+   "detail": "status=COMPLETED smoke=False checks=8",
+   "name": "[Base/256] full run: status COMPLETED, smoke false, no sample limit, all recorded checks ok",
+   "ok": true
+  },
+  {
+   "detail": "1531 rows, 1531 unique",
+   "name": "[Base/256] exactly 1,531 rows with 1,531 unique example keys",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "[Base/256] all rows smoke=False, correct run id, kind and budget",
+   "ok": true
+  },
+  {
+   "detail": "status=COMPLETED smoke=False checks=8",
+   "name": "[Base/4096] full run: status COMPLETED, smoke false, no sample limit, all recorded checks ok",
+   "ok": true
+  },
+  {
+   "detail": "1531 rows, 1531 unique",
+   "name": "[Base/4096] exactly 1,531 rows with 1,531 unique example keys",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "[Base/4096] all rows smoke=False, correct run id, kind and budget",
+   "ok": true
+  },
+  {
+   "detail": "status=COMPLETED smoke=False checks=8",
+   "name": "[R0/256] full run: status COMPLETED, smoke false, no sample limit, all recorded checks ok",
+   "ok": true
+  },
+  {
+   "detail": "1531 rows, 1531 unique",
+   "name": "[R0/256] exactly 1,531 rows with 1,531 unique example keys",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "[R0/256] all rows smoke=False, correct run id, kind and budget",
+   "ok": true
+  },
+  {
+   "detail": "status=COMPLETED smoke=False checks=8",
+   "name": "[R0/4096] full run: status COMPLETED, smoke false, no sample limit, all recorded checks ok",
+   "ok": true
+  },
+  {
+   "detail": "1531 rows, 1531 unique",
+   "name": "[R0/4096] exactly 1,531 rows with 1,531 unique example keys",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "[R0/4096] all rows smoke=False, correct run id, kind and budget",
+   "ok": true
+  },
+  {
+   "detail": "status=COMPLETED smoke=False checks=8",
+   "name": "[R1/256] full run: status COMPLETED, smoke false, no sample limit, all recorded checks ok",
+   "ok": true
+  },
+  {
+   "detail": "1531 rows, 1531 unique",
+   "name": "[R1/256] exactly 1,531 rows with 1,531 unique example keys",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "[R1/256] all rows smoke=False, correct run id, kind and budget",
+   "ok": true
+  },
+  {
+   "detail": "status=COMPLETED smoke=False checks=8",
+   "name": "[R1/4096] full run: status COMPLETED, smoke false, no sample limit, all recorded checks ok",
+   "ok": true
+  },
+  {
+   "detail": "1531 rows, 1531 unique",
+   "name": "[R1/4096] exactly 1,531 rows with 1,531 unique example keys",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "[R1/4096] all rows smoke=False, correct run id, kind and budget",
+   "ok": true
+  },
+  {
+   "detail": "key sets equal=True; differing fields={}",
+   "name": "[Base/256] example keys, content/prompt/doc/target hashes, difficulty, populations and manifest sha equal those of Base/256",
+   "ok": true
+  },
+  {
+   "detail": "key sets equal=True; differing fields={}",
+   "name": "[Base/4096] example keys, content/prompt/doc/target hashes, difficulty, populations and manifest sha equal those of Base/256",
+   "ok": true
+  },
+  {
+   "detail": "key sets equal=True; differing fields={}",
+   "name": "[R0/256] example keys, content/prompt/doc/target hashes, difficulty, populations and manifest sha equal those of Base/256",
+   "ok": true
+  },
+  {
+   "detail": "key sets equal=True; differing fields={}",
+   "name": "[R0/4096] example keys, content/prompt/doc/target hashes, difficulty, populations and manifest sha equal those of Base/256",
+   "ok": true
+  },
+  {
+   "detail": "key sets equal=True; differing fields={}",
+   "name": "[R1/256] example keys, content/prompt/doc/target hashes, difficulty, populations and manifest sha equal those of Base/256",
+   "ok": true
+  },
+  {
+   "detail": "key sets equal=True; differing fields={}",
+   "name": "[R1/4096] example keys, content/prompt/doc/target hashes, difficulty, populations and manifest sha equal those of Base/256",
+   "ok": true
+  },
+  {
+   "detail": "0 examples differ",
+   "name": "prompt hash of every example is identical across all six runs",
+   "ok": true
+  },
+  {
+   "detail": "ebe781baed83e697",
+   "name": "frozen manifest.jsonl sha256 equals the pinned value",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "frozen populations.json sha256 equals the pinned value",
+   "ok": true
+  },
+  {
+   "detail": "['manifest.jsonl', 'populations.json']",
+   "name": "manifest directory files match its SHA256SUMS.txt",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "every row of every run carries the frozen manifest sha256",
+   "ok": true
+  },
+  {
+   "detail": "{'official': 1531, 'training_clean': 1000, 'strict_unseen': 907}",
+   "name": "frozen population counts: Official 1531, Training-Clean 1000, Strict Unseen 907",
+   "ok": true
+  },
+  {
+   "detail": "{'official': (577, 586, 368), 'training_clean': (495, 418, 87), 'strict_unseen': (480, 389, 38)}",
+   "name": "difficulty distributions: Official 577/586/368, Training-Clean 495/418/87, Strict 480/389/38",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "nesting: Strict Unseen within Training-Clean within Official",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "run population flags equal the manifest for every row of every run",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "populations.json counts, waterfall and ids agree with manifest.jsonl",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "[Base/256] base model identity (Granite 4.1 3B @ pinned revision) and no adapter anywhere",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "[Base/4096] base model identity (Granite 4.1 3B @ pinned revision) and no adapter anywhere",
+   "ok": true
+  },
+  {
+   "detail": "adapter sha 09c1a1c4df84",
+   "name": "[R0/256] base revision, adapter path and adapter_model.safetensors sha256 equal the frozen R0 identity",
+   "ok": true
+  },
+  {
+   "detail": "adapter sha 09c1a1c4df84",
+   "name": "[R0/4096] base revision, adapter path and adapter_model.safetensors sha256 equal the frozen R0 identity",
+   "ok": true
+  },
+  {
+   "detail": "adapter sha 0d7042036d1b",
+   "name": "[R1/256] base revision, adapter path and adapter_model.safetensors sha256 equal the frozen R1 identity",
+   "ok": true
+  },
+  {
+   "detail": "adapter sha 0d7042036d1b",
+   "name": "[R1/4096] base revision, adapter path and adapter_model.safetensors sha256 equal the frozen R1 identity",
+   "ok": true
+  },
+  {
+   "detail": "{'do_sample': False, 'max_gen_toks': 256, 'temperature': 0.0, 'until': ['\\n\\n']}",
+   "name": "[Base/256] generation: greedy, temperature 0, max_gen_toks = budget, stop string \\n\\n, batch size 8, chat template, few-shot multiturn, bf16-capable GPU, lm-eval 0.4.10",
+   "ok": true
+  },
+  {
+   "detail": "{'do_sample': False, 'max_gen_toks': 4096, 'temperature': 0.0, 'until': ['\\n\\n']}",
+   "name": "[Base/4096] generation: greedy, temperature 0, max_gen_toks = budget, stop string \\n\\n, batch size 8, chat template, few-shot multiturn, bf16-capable GPU, lm-eval 0.4.10",
+   "ok": true
+  },
+  {
+   "detail": "{'do_sample': False, 'max_gen_toks': 256, 'temperature': 0.0, 'until': ['\\n\\n']}",
+   "name": "[R0/256] generation: greedy, temperature 0, max_gen_toks = budget, stop string \\n\\n, batch size 8, chat template, few-shot multiturn, bf16-capable GPU, lm-eval 0.4.10",
+   "ok": true
+  },
+  {
+   "detail": "{'do_sample': False, 'max_gen_toks': 4096, 'temperature': 0.0, 'until': ['\\n\\n']}",
+   "name": "[R0/4096] generation: greedy, temperature 0, max_gen_toks = budget, stop string \\n\\n, batch size 8, chat template, few-shot multiturn, bf16-capable GPU, lm-eval 0.4.10",
+   "ok": true
+  },
+  {
+   "detail": "{'do_sample': False, 'max_gen_toks': 256, 'temperature': 0.0, 'until': ['\\n\\n']}",
+   "name": "[R1/256] generation: greedy, temperature 0, max_gen_toks = budget, stop string \\n\\n, batch size 8, chat template, few-shot multiturn, bf16-capable GPU, lm-eval 0.4.10",
+   "ok": true
+  },
+  {
+   "detail": "{'do_sample': False, 'max_gen_toks': 4096, 'temperature': 0.0, 'until': ['\\n\\n']}",
+   "name": "[R1/4096] generation: greedy, temperature 0, max_gen_toks = budget, stop string \\n\\n, batch size 8, chat template, few-shot multiturn, bf16-capable GPU, lm-eval 0.4.10",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "derived lm-eval task definitions are identical across the three models at budget 256",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "derived lm-eval task definitions are identical across the three models at budget 4096",
+   "ok": true
+  },
+  {
+   "detail": "7ca20576cbe480a2",
+   "name": "metric implementation: tasks/metrics.py of all six runs is byte-identical to the frozen upstream lm-eval 0.4.10 metrics.py",
+   "ok": true
+  },
+  {
+   "detail": "jsonschema 4.26.0, formats ['date', 'email', 'idn-email', 'idn-hostname', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']",
+   "name": "jsonschema FormatChecker inventory is identical in all six runs",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "populations recorded in status.json equal the frozen counts",
+   "ok": true
+  },
+  {
+   "detail": "0 differences",
+   "name": "aggregates.json of every run equals the means recomputed from the raw predictions (3 populations x 4 subset levels x 2 metrics x 6 runs)",
+   "ok": true
+  },
+  {
+   "detail": "diff 0.009923 p 0.3454",
+   "name": "pre-specified analysis re-run reproduces the stored primary result (difference, CI, p) exactly",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "all secondary families S1-S5 re-run reproduce the stored differences, intervals and Holm-adjusted p-values",
+   "ok": true
+  },
+  {
+   "detail": "{'strict_unseen': 907, 'train_overlap': 528, 'prior_evaluation_only': 93, 'duplicate_of_clean': 2, 'demonstration': 1}",
+   "name": "overlap groups are mutually exclusive and cover all 1,531 Official examples",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "group strict_unseen equals the frozen Strict Unseen population",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "name": "train_overlap + duplicate_of_clean + demonstration + strict_unseen equals the complement of ... Training-Clean partly: Training-Clean = strict_unseen + prior_evaluation_only",
+   "ok": true
+  },
+  {
+   "detail": "{'strict_unseen': 907, 'train_overlap': 528, 'prior_evaluation_only': 93, 'duplicate_of_clean': 2, 'demonstration': 1}",
+   "name": "first-cause waterfall counts reproduced: 528 training overlap, 93 prior evaluation, 1 demonstration, 2 duplicates, 907 kept",
+   "ok": true
+  },
+  {
+   "detail": "1531",
+   "name": "every Official example has its schema in the pinned parquet files",
+   "ok": true
+  },
+  {
+   "detail": "9186 predictions; validity mismatches 0; compliance mismatches 0",
+   "name": "independent re-scoring of all 9,186 predictions with the frozen upstream metric functions reproduces stored json_validity and schema_compliance",
+   "ok": true
+  }
+ ],
+ "downloaded_artifact_sha256": {
+  "analysis/analysis.json": "d638e4538ba72617bf2314d9f6573f46ad2f538edebea88d257ee6f928fe6a70",
+  "analysis/analysis.md": "f749e48c12025a17e5223ad5ce1b6bf3088b96a8f2f8cfc49d8ab5f26970c6f0",
+  "jsb-base-b256-25724179-r1/aggregates.json": "4dde82a2d2b7068eb7c7f3634acc319a40336ff7aedc47250aeef36305727d52",
+  "jsb-base-b256-25724179-r1/command.json": "ce212e583100668717f1b46020f9dab05f25f87e01301eb3c7a7493a4d7ecc01",
+  "jsb-base-b256-25724179-r1/lm_eval.log": "f4e2b4577d6fd00cb5eca06c2be3aa3569448d22c99945c9df19d14e43e29b1b",
+  "jsb-base-b256-25724179-r1/predictions.jsonl": "5053908d0683978dfc980ffb9b9be985b03290416a5c93586c0f5eb683c210ea",
+  "jsb-base-b256-25724179-r1/status.json": "4d47f81ef1d7de588c5d34549772aff6d0e3fc32db5ac2eee733f6c6081004eb",
+  "jsb-base-b256-25724179-r1/tasks/metrics.py": "7ca20576cbe480a2f30aca1837d6ed22a45eb2609dbfa21137089ea05bc35534",
+  "jsb-base-b4096-25724180-r3/aggregates.json": "724c1f2c0515b0ee2ca8b353832400b812482f0a7f9dba5a09b39fd9a70e6971",
+  "jsb-base-b4096-25724180-r3/command.json": "ad605346b20bc120fb0f264551c12f6d1d32aa8ce6e321405535785053e04ed3",
+  "jsb-base-b4096-25724180-r3/lm_eval.log": "efce2f66bddfade5bfa0c357764b75be2ae7af6ad92bfbd44e1452e81e5edd4b",
+  "jsb-base-b4096-25724180-r3/predictions.jsonl": "688c77becaefe64fdababa22825771c8d9d9510faac0f31cc83c254f29b5ab31",
+  "jsb-base-b4096-25724180-r3/status.json": "ab3c31d122366828f1a42078f656411bc4b8b9f898483e433ee0aa6a4aeca4bc",
+  "jsb-base-b4096-25724180-r3/tasks/metrics.py": "7ca20576cbe480a2f30aca1837d6ed22a45eb2609dbfa21137089ea05bc35534",
+  "jsb-r0-b256-25724181-r0/aggregates.json": "2152c38f66cae5a41576705ee693b7af5229177d1581c1c1009a4fa06db5fac3",
+  "jsb-r0-b256-25724181-r0/command.json": "01d59a71cd29db5210c5d5bd2af1c5f483dcf415321d99dd19636201ac7bc830",
+  "jsb-r0-b256-25724181-r0/lm_eval.log": "429896477d8caadd12ee6e709e1e34e2e27ff7fcfc8e1e6428415d895b8142db",
+  "jsb-r0-b256-25724181-r0/predictions.jsonl": "e1fec1dd0e20ee0975f45ffe713ded513acf26146e5be5e82dcdcdddb7e11b05",
+  "jsb-r0-b256-25724181-r0/status.json": "a7d1bbddf218751f2547e0382df1cf010a89f16654d328b76bf765296d51ad0e",
+  "jsb-r0-b256-25724181-r0/tasks/metrics.py": "7ca20576cbe480a2f30aca1837d6ed22a45eb2609dbfa21137089ea05bc35534",
+  "jsb-r0-b4096-25724182-r3/aggregates.json": "f2465e89b201850d466e562e17f4680706fce10e1f8cbe7ce7f90149e09ff331",
+  "jsb-r0-b4096-25724182-r3/command.json": "ef7193527b2969d669d1a56965c97a6b0d4d6149a080cdd7abe7180ffd1b42c3",
+  "jsb-r0-b4096-25724182-r3/lm_eval.log": "6431b7de8b4a38865a6f79f5f66ed3ade0e2c92fa57c073544dc12046fe1614e",
+  "jsb-r0-b4096-25724182-r3/predictions.jsonl": "1d9e58c2599a2ab5b56998ce3e72383945e8bec9832c773f80295196d1d9f55e",
+  "jsb-r0-b4096-25724182-r3/status.json": "62218cdd07819017ec82e567c611f1eb071446dd43ac52402319c84a4ba53c77",
+  "jsb-r0-b4096-25724182-r3/tasks/metrics.py": "7ca20576cbe480a2f30aca1837d6ed22a45eb2609dbfa21137089ea05bc35534",
+  "jsb-r1-b256-25724183-r2/aggregates.json": "039a77ee968e91101754a83cbbe1cebbeb7eb871eaf3f9533f06da04c01f70c0",
+  "jsb-r1-b256-25724183-r2/command.json": "39274fd7b0fe9163ef39b0d16116f64b32e9ab458576865e4f9c72ebdfeed22d",
+  "jsb-r1-b256-25724183-r2/lm_eval.log": "81cbc7bc3eb363ef404f26a4e5c030a42f0d967965c80d4dc466578dcfac88e0",
+  "jsb-r1-b256-25724183-r2/predictions.jsonl": "3d1b752e2235a3ed13413960bacf09881c53929c09db8e7e8159b13056eb93f4",
+  "jsb-r1-b256-25724183-r2/status.json": "b29339937780932b383d795747abfd3f39d2c38778c054b960ded1a2d5945cfe",
+  "jsb-r1-b256-25724183-r2/tasks/metrics.py": "7ca20576cbe480a2f30aca1837d6ed22a45eb2609dbfa21137089ea05bc35534",
+  "jsb-r1-b4096-25724184-r1/aggregates.json": "03db0ec497444d73e60096be15a8bdfde58df4723b9e3e4cffe25ebd3f180cc5",
+  "jsb-r1-b4096-25724184-r1/command.json": "487617f9d6e99335c252e433fff3c39742f82fc854022b523e2bd37a5abe8dd1",
+  "jsb-r1-b4096-25724184-r1/lm_eval.log": "01cbfc9e3527ddf824c96ae21f65bbb55c9648304afbee4baaa1cf0609e9ac16",
+  "jsb-r1-b4096-25724184-r1/predictions.jsonl": "8a07a94e7e34b515594d074e06b8562ef306d5025352dd5908fa7d8a0da46860",
+  "jsb-r1-b4096-25724184-r1/status.json": "ad3a4aefad52b6cc95b12436828ba7481281ec8e6a978c6216b0b9af1f032b9e",
+  "jsb-r1-b4096-25724184-r1/tasks/metrics.py": "7ca20576cbe480a2f30aca1837d6ed22a45eb2609dbfa21137089ea05bc35534"
+ },
+ "rescore_mismatches": {
+  "compliance_mismatch": [],
+  "validity_mismatch": []
+ }
+}

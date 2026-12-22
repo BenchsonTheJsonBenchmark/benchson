@@ -1,0 +1,7 @@
+model,population,inferred_finish,n,json_validity_pct,schema_compliance_pct
+Base,official,length,339,2.06,0.88
+Base,official,stop_or_eos,1192,99.83,85.32
+R0,official,length,331,0.91,0.3
+R0,official,stop_or_eos,1200,98.75,83.92
+R1,official,length,295,1.02,0.68
+R1,official,stop_or_eos,1236,97.9,85.6

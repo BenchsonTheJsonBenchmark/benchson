@@ -1,0 +1,13 @@
+contrast,metric,budget,official_minus_strict,total_pp,within_difficulty_pp,composition_pp,check_sum_pp,status
+R1-R0,schema_compliance,256,pooled difference gap,2.29,0.34,1.95,2.29,descriptive
+R0-Base,schema_compliance,256,pooled difference gap,-0.34,-0.28,-0.07,-0.34,descriptive
+R1-Base,schema_compliance,256,pooled difference gap,1.95,0.07,1.89,1.95,descriptive
+R1-R0,json_validity,256,pooled difference gap,2.29,0.2,2.09,2.29,descriptive
+R0-Base,json_validity,256,pooled difference gap,0.51,0.2,0.31,0.51,descriptive
+R1-Base,json_validity,256,pooled difference gap,2.81,0.41,2.4,2.81,descriptive
+R1-R0,schema_compliance,4096,pooled difference gap,3.84,0.78,3.06,3.84,descriptive
+R0-Base,schema_compliance,4096,pooled difference gap,-2.36,-0.59,-1.76,-2.36,descriptive
+R1-Base,schema_compliance,4096,pooled difference gap,1.48,0.19,1.29,1.48,descriptive
+R1-R0,json_validity,4096,pooled difference gap,0.48,0.17,0.31,0.48,descriptive
+R0-Base,json_validity,4096,pooled difference gap,-1.62,-0.09,-1.53,-1.62,descriptive
+R1-Base,json_validity,4096,pooled difference gap,-1.14,0.08,-1.22,-1.14,descriptive
